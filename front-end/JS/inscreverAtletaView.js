@@ -1,6 +1,5 @@
 import { AtletaController } from "../../controllers/atletaController.js";
 import { CompeticaoController } from "../../controllers/competicaoController.js";
-import { AtletaController } from "../../controllers/atletaController.js";
 
 // Obtém os campos e os resumos exibidos na tela de inscrição.
 const selecaoAtleta = document.querySelector("#enrollment-athlete");
