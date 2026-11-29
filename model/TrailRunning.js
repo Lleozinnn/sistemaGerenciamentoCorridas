@@ -1,4 +1,4 @@
-import Competicao from "./Competicao.js";
+import { Competicao } from "./Competicao.js";
 
 export class TrailRunning extends Competicao {
     #tipoTerreno;
@@ -18,14 +18,15 @@ export class TrailRunning extends Competicao {
         nivelDificuldade = "Médio",
         quantidadeCheckpoints = 1,
         localizacaoCheckpoints = "",
-        tipoProva = "Velocidade"
+        tipoProva = "Velocidade",
+        id
     ) {
-        super(nome, local, dataHorario, distanciaKm, valorInscricao, limiteVagas);
-        this.tipoTerreno = tipoTerreno;
-        this.nivelDificuldade = nivelDificuldade;
-        this.quantidadeCheckpoints = quantidadeCheckpoints;
-        this.localizacaoCheckpoints = localizacaoCheckpoints;
-        this.tipoProva = tipoProva;
+        super(nome, local, dataHorario, distanciaKm, valorInscricao, limiteVagas, id);
+        this.#tipoTerreno = tipoTerreno;
+        this.#nivelDificuldade = nivelDificuldade;
+        this.#quantidadeCheckpoints = quantidadeCheckpoints;
+        this.#localizacaoCheckpoints = localizacaoCheckpoints;
+        this.#tipoProva = tipoProva;
     }
 
     get tipoTerreno() {
@@ -47,4 +48,17 @@ export class TrailRunning extends Competicao {
     get tipoProva() {
         return this.#tipoProva;
     }
+    get modalidade() {
+        return "Trail Running";
+    }
+    get opMod() {
+        return {
+            tipoTerreno: this.#tipoTerreno,
+            nivel: this.#nivelDificuldade,
+            quantidadeCheckpoints: this.#quantidadeCheckpoints,
+            localizacaoCheckpoints: this.#localizacaoCheckpoints,
+            tipoProva: this.#tipoProva,
+        };
+}
+    
 }

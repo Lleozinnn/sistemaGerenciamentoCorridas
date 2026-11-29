@@ -1,4 +1,12 @@
-import Atleta  from "./Atleta.js";
+import { Atleta } from "./Atleta.js";
+
+export class ErroValidacaoInscricao extends Error {
+    constructor(mensagem, etapa) {
+        super(mensagem);
+        this.name = "ErroValidacaoInscricao";
+        this.etapa = etapa;
+    }
+}
 
 export class Competicao {
     static #qtCompeticoes = 0;
@@ -12,16 +20,21 @@ export class Competicao {
     #status;
     #atletasInscritos;
 
-    constructor(nome, local, dataHorario, distanciaKm = 0.0, valorInscricao = 0.0, limiteVagas = 1) {
-        this.nome = nome;
-        this.local = local;
-        this.dataHorario = dataHorario;
-        this.distanciaKm = distanciaKm;
-        this.valorInscricao = valorInscricao;
-        this.limiteVagas = limiteVagas;
+    constructor(nome, local, dataHorario, distanciaKm = 0.0, valorInscricao = 0.0, limiteVagas = 1, id) {
+        this.#nome = nome;
+        this.#local = local;
+        this.#dataHorario = dataHorario;
+        this.#distanciaKm = distanciaKm;
+        this.#valorInscricao = valorInscricao;
+        this.#limiteVagas = limiteVagas;
         this.#status = "Aberta";
         this.#atletasInscritos = [];
-    } 
+        this.#id = Number.isSafeInteger(Number(id)) && Number(id) > 0
+            ? Number(id)
+            : ++Competicao.#qtCompeticoes;
+        Competicao.#qtCompeticoes = Math.max(Competicao.#qtCompeticoes, this.#id);
+        this.atualizarStatusCompeticao();
+    }
     get id() {
         return this.#id;
     }
@@ -47,29 +60,73 @@ export class Competicao {
         return this.#status;
     }
     get atletasInscritos() {
-        return this.#atletasInscritos;
+        return this.#atletasInscritos.slice();
     }
     set nome(nome) {
         this.#nome = nome;
     }
+    set local(local) {
+        this.#local = local;
+    }
     set dataHorario(dataHorario) {
         this.#dataHorario = dataHorario;
+    }
+    set distanciaKm(distanciaKm) {
+        this.#distanciaKm = distanciaKm;
     }
     set valorInscricao(valorInscricao) {
         this.#valorInscricao = valorInscricao;
     }
     set limiteVagas(limiteVagas) {
         this.#limiteVagas = limiteVagas;
+        this.atualizarStatusCompeticao();
     }
     set status(status) {
         this.#status = status;
     }
 
-    inscreverAtleta (atleta) {
-        if () {
-            
+    vagasDisponiveis() {
+        return this.#limiteVagas - this.#atletasInscritos.length;
+    }
+
+    atualizarStatusCompeticao() {
+        if (this.vagasDisponiveis() <= 0) {
+            this.#status = "Vagas Esgotadas";
+        } else {
+            this.#status = "Aberta";
         }
-        this.#atletasInscritos.push(atleta);
-        return true;
+    }
+
+    quantidadeAtletasInscritos() {
+        return this.#atletasInscritos.length;
+    }
+
+    listarAtletasInscritos() {
+        return this.#atletasInscritos.slice();
+    }
+
+    gerarRelatorioAtletasInscritos() {
+        if (this.#atletasInscritos.length === 0) {
+            return "Nenhum atleta inscrito nesta competição.";
+        }
+
+        let relatorio = `Relatório de Atletas Inscritos na Competição: ${this.#nome}\n`;
+        relatorio += "--------------------------------------------------\n";
+        this.#atletasInscritos.forEach((atleta, index) => {
+            relatorio += `${index + 1}. Nome: ${atleta.nome}, CPF: ${atleta.cpf}, Modalidade: ${atleta.modalidade}\n`;
+        });
+        relatorio += "--------------------------------------------------\n";
+        relatorio += `Total de Atletas Inscritos: ${this.#atletasInscritos.length}\n`;
+
+        return relatorio;
+    }
+    inscreverAtleta (atleta) {
+        if (atleta instanceof Atleta) {
+            const jaInscrito = this.#atletasInscritos.find(atletaInscr => atletaInscr.cpf == atleta.cpf);
+            if (jaInscrito == undefined) {
+                this.#atletasInscritos.push(atleta);
+                return true;
+            }
+        }
     }
 }  
