@@ -6,8 +6,9 @@ export class Atleta {
     #dtNascimento;
     #nacionalidade;
     #modalidade;
-    constructor(nome, cpf, dtNascimento, nacionalidade, modalidade) {
-        this.#id = ++Atleta.qtAtletas;
+    constructor(nome, cpf, dtNascimento, nacionalidade, modalidade, id) {
+        this.#id = id ?? ++Atleta.qtAtletas;
+        Atleta.qtAtletas = Math.max(Atleta.qtAtletas, this.#id);
         this.#nome = nome;
         this.#cpf = cpf;
         this.#dtNascimento = dtNascimento;
