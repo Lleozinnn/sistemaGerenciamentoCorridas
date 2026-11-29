@@ -160,6 +160,7 @@ export class AtletaController {
             tipo: "SUCESSO",
             mensagem: "Atletas encontrados com sucesso!",
             atletas: atletasFiltrados.map((atleta) => ({
+                id: atleta.id,
                 nome: atleta.nome,
                 cpf: atleta.cpf,
                 dtNascimento: atleta.dtNascimento,
@@ -170,6 +171,7 @@ export class AtletaController {
     }
     salvarAtletas() {
         const atletas = this.#vetAtletas.map((atleta) => ({
+            id: atleta.id,
             nome: atleta.nome,
             cpf: atleta.cpf,
             dtNascimento: atleta.dtNascimento,
@@ -181,7 +183,7 @@ export class AtletaController {
     carregarAtletas() {
         const atletas = JSON.parse(localStorage.getItem("atletas")) || [];
         this.#vetAtletas = atletas.map((atleta) =>
-            new Atleta(atleta.nome, atleta.cpf, atleta.dtNascimento, atleta.nacionalidade, atleta.modalidade)
+            new Atleta( atleta.nome, atleta.cpf, atleta.dtNascimento, atleta.nacionalidade, atleta.modalidade, atleta.id)
         );
     }
 }
