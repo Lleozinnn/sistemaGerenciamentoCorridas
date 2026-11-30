@@ -4,19 +4,21 @@ import { CompeticaoController } from "../../controllers/competicaoController.js"
 const atletaController = new AtletaController();
 const competicaoController = new CompeticaoController();
 
-const mensagem = document.querySelector("#inscricoes-mensagem");
-const resumoAtleta = document.querySelector("#resumo-atleta");
-const nomeAtleta = document.querySelector("#nome-atleta");
-const cpfAtleta = document.querySelector("#cpf-atleta");
-const modalidadeAtleta = document.querySelector("#modalidade-atleta");
-const quantidadeInscricoes = document.querySelector("#quantidade-inscricoes");
-const legendaCompeticoes = document.querySelector("#legenda-competicoes");
-const listaCompeticoes = document.querySelector("#lista-competicoes");
-const rodapeCompeticoes = document.querySelector("#rodape-competicoes");
+const mensagem = document.querySelector("#mensagemInscricoes");
+const resumoAtleta = document.querySelector("#resumoAtletaInscricoes");
+const nomeAtleta = document.querySelector("#nomeAtletaInscricoes");
+const cpfAtleta = document.querySelector("#cpfAtletaInscricoes");
+const modalidadeAtleta = document.querySelector("#modalidadeAtletaInscricoes");
+const quantidadeInscricoes = document.querySelector("#quantidadeInscricoesAtivas");
+const legendaCompeticoes = document.querySelector("#legendaCompeticoesAtivas");
+const listaCompeticoes = document.querySelector("#listaCompeticoesAtivas");
+const rodapeCompeticoes = document.querySelector("#rodapeCompeticoesAtivas");
 
+// Traduz o nome da modalidade para o formato usado na interface.
 const formatarModalidade = (modalidade) =>
     modalidade === "Urbano" ? "Maratona Urbana" : modalidade || "Não identificada";
 
+// Mostra uma mensagem de orientação ou erro na página.
 const exibirMensagem = (texto) => {
     mensagem.textContent = texto;
     mensagem.hidden = false;
@@ -33,7 +35,9 @@ if (!cpf) {
         exibirMensagem(resultadoConsulta.mensagem);
     } else {
         const atleta = resultadoConsulta.atleta;
-        const competicoesInscrito = competicaoController.listarCompeticoes().filter(
+        // Usa o CPF para cruzar as inscrições confirmadas com as competições existentes.
+        // Mantém somente as competições em que o CPF do atleta consta entre os inscritos.
+        const competicoesComInscricao = competicaoController.listarCompeticoes().filter(
             (competicao) =>
                 competicaoController
                     .listarInscricoesCompeticao(competicao.id)
@@ -44,15 +48,15 @@ if (!cpf) {
         nomeAtleta.textContent = atleta.nome;
         cpfAtleta.textContent = atleta.cpf;
         modalidadeAtleta.textContent = formatarModalidade(atleta.modalidade);
-        quantidadeInscricoes.textContent = String(competicoesInscrito.length);
+        quantidadeInscricoes.textContent = String(competicoesComInscricao.length);
         legendaCompeticoes.textContent =
-            `${competicoesInscrito.length} de ${competicoesInscrito.length} competições • Apenas inscrições ativas de ${atleta.nome}`;
+            `${competicoesComInscricao.length} de ${competicoesComInscricao.length} competições • Apenas inscrições ativas de ${atleta.nome}`;
 
-        if (competicoesInscrito.length === 0) {
+        if (competicoesComInscricao.length === 0) {
             listaCompeticoes.innerHTML =
                 '<tr><td colspan="4">Este atleta não possui inscrições ativas.</td></tr>';
         } else {
-            competicoesInscrito.forEach((competicao) => {
+            competicoesComInscricao.forEach((competicao) => {
                 const linha = document.createElement("tr");
                 const celulaNome = document.createElement("td");
                 const celulaModalidade = document.createElement("td");
@@ -80,6 +84,6 @@ if (!cpf) {
         }
 
         rodapeCompeticoes.textContent =
-            `Todas as ${competicoesInscrito.length} inscrições ativas estão sendo exibidas.`;
+            `Todas as ${competicoesComInscricao.length} inscrições ativas estão sendo exibidas.`;
     }
 }

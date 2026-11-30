@@ -19,7 +19,6 @@
             <div class="site-nav__menu">
               <a href="consultarCompeticoes.html">Consultar competições</a>
               <a href="cadastroCompeticao.html">Cadastrar competição</a>
-              <a href="consultarCompeticoes.html">Editar Competição</a>
               <a href="inscricoesVagas.html">Inscrições e vagas</a>
             </div>
           </details>
@@ -54,16 +53,16 @@
 
       <div class="columns-layout athlete-registration-layout">
         <!-- JS: validar os dados e chamar atletaController.cadastrarAtleta(...) -->
-        <form class="panel athlete-registration-form" id="athlete-registration-form">
+        <form class="panel athlete-registration-form" id="formularioCadastroAtleta">
           <div class="form-heading">
             <h2>Dados do atleta</h2>
             <small>Todos os campos são obrigatórios</small>
           </div>
 
           <div class="field field--wide">
-            <label for="athlete-name">Nome completo *</label>
+            <label for="nomeAtleta">Nome completo *</label>
             <input
-              id="athlete-name"
+              id="nomeAtleta"
               name="nome"
               type="text"
               autocomplete="name"
@@ -72,9 +71,9 @@
           </div>
 
           <div class="field">
-            <label for="athlete-cpf">CPF *</label>
+            <label for="cpfAtleta">CPF *</label>
             <input
-              id="athlete-cpf"
+              id="cpfAtleta"
               name="cpf"
               type="text"
               inputmode="numeric"
@@ -85,18 +84,18 @@
           </div>
 
           <div class="field">
-            <label for="athlete-birth-date">Data de nascimento *</label>
+            <label for="dataNascimentoAtleta">Data de nascimento *</label>
             <input
-              id="athlete-birth-date"
-              name="dtNascimento"
+              id="dataNascimentoAtleta"
+              name="dataNascimento"
               type="date"
             />
           </div>
 
           <div class="field field--wide">
-            <label for="athlete-nationality">Nacionalidade *</label>
+            <label for="nacionalidadeAtleta">Nacionalidade *</label>
             <input
-              id="athlete-nationality"
+              id="nacionalidadeAtleta"
               name="nacionalidade"
               type="text"
               autocomplete="country-name"
@@ -108,9 +107,9 @@
             <legend>Modalidade *</legend>
             <p>Selecione uma modalidade.</p>
             <div class="modality-options">
-              <label class="modality-option" for="modality-urban">
+              <label class="modality-option" for="modalidadeUrbana">
                 <input
-                  id="modality-urban"
+                  id="modalidadeUrbana"
                   name="modalidade"
                   type="radio"
                   value="Urbano"
@@ -120,9 +119,9 @@
                   <small>Corridas em vias urbanas e circuito de rua</small>
                 </span>
               </label>
-              <label class="modality-option" for="modality-trail">
+              <label class="modality-option" for="modalidadeTrailRunning">
                 <input
-                  id="modality-trail"
+                  id="modalidadeTrailRunning"
                   name="modalidade"
                   type="radio"
                   value="Trail Running"
@@ -137,7 +136,7 @@
 
           <div class="form-actions field--wide">
             <button class="button button--secondary" type="reset">Cancelar</button>
-            <button id = "btCadastrar" class="button button--primary" type="submit">Cadastrar atleta</button>
+            <button id = "botaoCadastrar" class="button button--primary" type="submit">Cadastrar atleta</button>
           </div>
 
           <div

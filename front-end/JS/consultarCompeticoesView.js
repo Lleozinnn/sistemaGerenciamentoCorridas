@@ -1,15 +1,16 @@
 import { CompeticaoController } from "../../controllers/competicaoController.js";
 
 const competicaoController = new CompeticaoController();
-const tabelaCompeticoes = document.querySelector("#tabela-competicoes");
-const legendaCompeticoes = document.querySelector("#competicoes-caption");
-const resumoCompeticoes = document.querySelector("#competicoes-footer");
-const formularioFiltro = document.querySelector("#competition-filter-form");
-const campoPesquisa = document.querySelector("#competition-search");
-const seletorModalidade = document.querySelector("#competition-modality");
-const legendaFiltro = document.querySelector("#competition-filter-caption");
+const tabelaCompeticoes = document.querySelector("#tabelaCompeticoes");
+const legendaCompeticoes = document.querySelector("#legendaCompeticoes");
+const resumoCompeticoes = document.querySelector("#rodapeCompeticoes");
+const formularioFiltro = document.querySelector("#formularioFiltroCompeticoes");
+const campoPesquisa = document.querySelector("#pesquisaCompeticao");
+const seletorModalidade = document.querySelector("#modalidadeCompeticao");
+const legendaFiltro = document.querySelector("#legendaFiltroCompeticoes");
 const competicoes = competicaoController.listarCompeticoes();
 
+// Cria uma lista semântica de rótulos e valores para os detalhes da competição.
 function criarListaDetalhes(detalhes) {
     const lista = document.createElement("dl");
     lista.className = "competition-detail-list";
@@ -32,6 +33,7 @@ function criarListaDetalhes(detalhes) {
     return lista;
 }
 
+// Converte a data da competição para o formato local de exibição.
 function formatarDataHorario(dataHorario) {
     const data = new Date(dataHorario);
     if (Number.isNaN(data.getTime())) {
@@ -44,6 +46,7 @@ function formatarDataHorario(dataHorario) {
     }).format(data);
 }
 
+// Seleciona os campos adicionais de acordo com a modalidade da competição.
 function obterDetalhesModalidade(competicao) {
     const opcoes = competicao.opMod || {};
 
@@ -65,6 +68,7 @@ function obterDetalhesModalidade(competicao) {
     ];
 }
 
+// Monta uma célula de tabela com um valor principal e detalhes complementares.
 function criarCelulaDetalhada(dadosPrincipais, detalhes) {
     const celula = document.createElement("td");
     const valorPrincipal = document.createElement("strong");
@@ -75,6 +79,7 @@ function criarCelulaDetalhada(dadosPrincipais, detalhes) {
     return celula;
 }
 
+// Renderiza as competições filtradas e atualiza os totais e mensagens da tabela.
 function renderizarCompeticoes(competicoesExibidas) {
     tabelaCompeticoes.innerHTML = "";
 
@@ -164,13 +169,16 @@ function renderizarCompeticoes(competicoesExibidas) {
         : `Exibindo ${competicoesExibidas.length} de ${competicoes.length} competições`;
 }
 
+// Normaliza o texto removendo acentos e diferenças entre maiúsculas e minúsculas.
 function normalizarTexto(texto) {
+    // Remove acentos para que a busca encontre nomes mesmo com grafia simplificada.
     return texto
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .toLowerCase();
 }
 
+// Filtra as competições pelo nome e pela modalidade selecionada.
 function filtrarCompeticoes() {
     const nomePesquisado = normalizarTexto(campoPesquisa.value.trim());
     const modalidadeSelecionada = seletorModalidade.value;
@@ -201,8 +209,9 @@ function filtrarCompeticoes() {
     renderizarCompeticoes(competicoesFiltradas);
 }
 
-formularioFiltro.addEventListener("submit", (event) => {
-    event.preventDefault();
+// Impede o envio tradicional do formulário e aplica os filtros na página.
+formularioFiltro.addEventListener("submit", (evento) => {
+    evento.preventDefault();
     filtrarCompeticoes();
 });
 

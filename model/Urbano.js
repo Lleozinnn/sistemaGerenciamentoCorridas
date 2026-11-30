@@ -5,6 +5,7 @@ export class Urbano extends Competicao {
     #percursoUrbano;
     #descricaoTrajeto;
     #pontosLargadaChegada;
+    // Cria uma competição urbana com as características do trajeto.
     constructor(
         nome,
         local,
@@ -24,22 +25,29 @@ export class Urbano extends Competicao {
         this.#descricaoTrajeto = descricaoTrajeto;
         this.#pontosLargadaChegada = pontosLargadaChegada;
     }
+    // Retorna a altimetria acumulada do percurso.
     get altimetriaAcumulada() {
         return this.#altimetriaAcumulada;
     }
+    // Retorna a descrição do percurso urbano.
     get percursoUrbano() {
         return this.#percursoUrbano;
     }
+    // Retorna a descrição detalhada do trajeto.
     get descricaoTrajeto() {
         return this.#descricaoTrajeto;
     }
+    // Retorna os pontos de largada e chegada.
     get pontosLargadaChegada() {
         return this.#pontosLargadaChegada;
     }
+    // Identifica a modalidade desta competição.
     get modalidade() {
     return "Urbano";
     }
+    // Retorna as opções específicas da modalidade em formato serializável.
     get opMod() {
+        // Mantém o formato de opções consumido pelo controller e pelo armazenamento.
         return {
             altimetria: this.#altimetriaAcumulada,
             percursoUrbano: this.#percursoUrbano,

@@ -915,8 +915,8 @@ tbody tr {
   outline: 2px solid rgb(24 174 162 / 15%);
 }
 
-#relatorioGeralContainer,
-#relatorioCompeticaoContainer {
+#conteinerRelatorioGeral,
+#conteinerRelatorioCompeticao {
   min-width: 0;
   margin-top: 20px;
 }

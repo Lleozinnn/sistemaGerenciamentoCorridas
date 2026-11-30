@@ -19,7 +19,6 @@
             <div class="site-nav__menu">
               <a href="consultarCompeticoes.html">Consultar competições</a>
               <a href="cadastroCompeticao.html">Cadastrar competição</a>
-              <a href="consultarCompeticoes.html">Editar Competição</a>
               <a href="inscricoesVagas.html">Inscrições e vagas</a>
             </div>
           </details>
@@ -46,38 +45,38 @@
       </div>
     </header>
 
-    <main class="screen" id="competition-edit-page" hidden>
+    <main class="screen" id="paginaEdicaoCompeticao" hidden>
       <div class="screen-heading">
         <h1>Editar competição</h1>
         <p>Atualize as informações gerais da competição selecionada.</p>
       </div>
 
       <div class="columns-layout competition-edit-layout">
-        <form class="panel competition-edit-form" id="competition-edit-form">
+        <form class="panel competition-edit-form" id="formularioEdicaoCompeticao">
           <div class="competition-edit-form__heading">
             <h2>Dados da competição</h2>
             <small>Os campos marcados com * são obrigatórios.</small>
           </div>
 
           <div class="field">
-            <label for="competition-name">Nome da competição *</label>
-            <input id="competition-name" name="nome" type="text" required />
+            <label for="nomeCompeticao">Nome da competição *</label>
+            <input id="nomeCompeticao" name="nome" type="text" required />
           </div>
 
           <div class="field">
-            <label for="competition-location">Local / Endereço *</label>
-            <input id="competition-location" name="local" type="text" required />
+            <label for="localCompeticao">Local / Endereço *</label>
+            <input id="localCompeticao" name="local" type="text" required />
           </div>
 
           <div class="field">
-            <label for="competition-date">Data e horário *</label>
-            <input id="competition-date" name="data" type="datetime-local" required />
+            <label for="dataHorarioCompeticao">Data e horário *</label>
+            <input id="dataHorarioCompeticao" name="data" type="datetime-local" required />
           </div>
 
           <div class="field">
-            <label for="competition-distance">Distância (km) *</label>
+            <label for="distanciaCompeticao">Distância (km) *</label>
             <input
-              id="competition-distance"
+              id="distanciaCompeticao"
               name="distancia"
               type="number"
               min="0.01"
@@ -87,9 +86,9 @@
           </div>
 
           <div class="field">
-            <label for="competition-capacity">Número máximo de vagas *</label>
+            <label for="limiteVagasCompeticao">Número máximo de vagas *</label>
             <input
-              id="competition-capacity"
+              id="limiteVagasCompeticao"
               name="limite"
               type="number"
               min="1"
@@ -99,9 +98,9 @@
           </div>
 
           <div class="field">
-            <label for="registration-fee">Valor da inscrição (R$) *</label>
+            <label for="valorInscricao">Valor da inscrição (R$) *</label>
             <input
-              id="registration-fee"
+              id="valorInscricao"
               name="valorInscricao"
               type="number"
               min="0"
@@ -111,14 +110,14 @@
           </div>
 
           <div class="field">
-            <label for="competition-modality">Modalidade *</label>
-            <input id="competition-modality" type="text" readonly />
+            <label for="modalidadeCompeticao">Modalidade *</label>
+            <input id="modalidadeCompeticao" type="text" readonly />
           </div>
 
           <div class="field">
-            <label for="competition-status">Status da competição *</label>
+            <label for="statusCompeticao">Status da competição *</label>
             <input
-              id="competition-status"
+              id="statusCompeticao"
               name="status"
               type="text"
               placeholder="Ex.: Aberta, Encerrada ou Cancelada"
@@ -126,11 +125,11 @@
             />
           </div>
 
-          <p class="competition-edit-message" id="competition-edit-message" role="status" aria-live="polite" hidden></p>
+          <p class="competition-edit-message" id="mensagemEdicaoCompeticao" role="status" aria-live="polite" hidden></p>
 
           <div class="competition-edit-form__actions">
             <a class="button button--secondary" href="consultarCompeticoes.html">Cancelar</a>
-            <button class="button button--danger" id="delete-competition" type="button">Excluir competição</button>
+            <button class="button button--danger" id="botaoExcluirCompeticao" type="button">Excluir competição</button>
             <button class="button button--primary" type="submit">Salvar alterações</button>
           </div>
         </form>
@@ -147,9 +146,9 @@
         </aside>
       </div>
     </main>
-    <main class="screen competition-edit-error" id="competition-edit-error" role="alert" hidden>
+    <main class="screen competition-edit-error" id="erroEdicaoCompeticao" role="alert" hidden>
       <h1>Não foi possível abrir a edição</h1>
-      <p id="competition-edit-error-message"></p>
+      <p id="mensagemErroEdicaoCompeticao"></p>
       <a class="button button--secondary" href="consultarCompeticoes.html">Voltar às competições</a>
     </main>
     <script type="module" src="../JS/editarCompeticaoView.js"></script>

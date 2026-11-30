@@ -19,7 +19,6 @@
             <div class="site-nav__menu">
               <a href="consultarCompeticoes.html">Consultar competições</a>
               <a href="cadastroCompeticao.html">Cadastrar competição</a>
-              <a href="consultarCompeticoes.html">Editar Competição</a>
               <a href="inscricoesVagas.html">Inscrições e vagas</a>
             </div>
           </details>
@@ -53,21 +52,21 @@
       </div>
 
       <div class="columns-layout athlete-registration-layout">
-        <form class="panel athlete-registration-form" id="athlete-edit-form">
+        <form class="panel athlete-registration-form" id="formularioEdicaoAtleta">
           <div class="form-heading">
             <h2>Dados editáveis</h2>
             <small>Somente nome e nacionalidade podem ser alterados</small>
           </div>
 
           <div class="field field--wide">
-            <label for="athlete-edit-cpf">CPF (identificação)</label>
-            <input id="athlete-edit-cpf" type="text" readonly />
+            <label for="cpfAtletaEdicao">CPF (identificação)</label>
+            <input id="cpfAtletaEdicao" type="text" readonly />
           </div>
 
           <div class="field field--wide">
-            <label for="athlete-edit-name">Nome completo *</label>
+            <label for="nomeAtletaEdicao">Nome completo *</label>
             <input
-              id="athlete-edit-name"
+              id="nomeAtletaEdicao"
               name="nome"
               type="text"
               autocomplete="name"
@@ -76,9 +75,9 @@
           </div>
 
           <div class="field field--wide">
-            <label for="athlete-edit-nationality">Nacionalidade *</label>
+            <label for="nacionalidadeAtletaEdicao">Nacionalidade *</label>
             <input
-              id="athlete-edit-nationality"
+              id="nacionalidadeAtletaEdicao"
               name="nacionalidade"
               type="text"
               autocomplete="country-name"
@@ -88,7 +87,7 @@
 
           <div class="form-actions field--wide">
             <a class="button button--secondary" href="consultarAtletas.html">Cancelar</a>
-            <button id="btSalvarEdicao" class="button button--primary" type="submit">Salvar alterações</button>
+            <button id="botaoSalvarEdicao" class="button button--primary" type="submit">Salvar alterações</button>
           </div>
 
           <div

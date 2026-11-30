@@ -21,7 +21,6 @@
           <div class="site-nav__menu">
             <a href="consultarCompeticoes.html">Consultar competições</a>
             <a href="cadastroCompeticao.html">Cadastrar competição</a>
-            <a href="consultarCompeticoes.html">Editar Competição</a>
             <a href="inscricoesVagas.html">Inscrições e vagas</a>
           </div>
         </details>
@@ -52,19 +51,19 @@
     <a class="text-link" href="consultarAtletas.html">Voltar para atletas</a>
 
     <!-- JS: preencher o resumo com os dados do atleta consultado. -->
-    <p id="inscricoes-mensagem" class="notice notice--neutral" role="status" aria-live="polite" hidden></p>
+    <p id="mensagemInscricoes" class="notice notice--neutral" role="status" aria-live="polite" hidden></p>
 
-    <section class="athlete-banner" id="resumo-atleta" hidden>
-      <h2 id="nome-atleta"></h2>
-      <p>CPF: <span id="cpf-atleta"></span> <span aria-hidden="true">•</span> <span id="modalidade-atleta"></span></p>
-      <strong><span id="quantidade-inscricoes">0</span> inscrições ativas <span aria-hidden="true">•</span> Todas as competições estão listadas abaixo</strong>
+    <section class="athlete-banner" id="resumoAtletaInscricoes" hidden>
+      <h2 id="nomeAtletaInscricoes"></h2>
+      <p>CPF: <span id="cpfAtletaInscricoes"></span> <span aria-hidden="true">•</span> <span id="modalidadeAtletaInscricoes"></span></p>
+      <strong><span id="quantidadeInscricoesAtivas">0</span> inscrições ativas <span aria-hidden="true">•</span> Todas as competições estão listadas abaixo</strong>
     </section>
 
     <section class="table-card">
       <div class="card-heading">
         <div>
           <h2>Competições com inscrição ativa</h2>
-          <p id="legenda-competicoes"></p>
+          <p id="legendaCompeticoesAtivas"></p>
         </div>
       </div>
       <div class="table-wrap">
@@ -77,10 +76,10 @@
               <th>Ações</th>
             </tr>
           </thead>
-          <tbody id="lista-competicoes"></tbody>
+          <tbody id="listaCompeticoesAtivas"></tbody>
         </table>
       </div>
-      <div class="table-footer"><span id="rodape-competicoes"></span></div>
+      <div class="table-footer"><span id="rodapeCompeticoesAtivas"></span></div>
     </section>
   </main>
   <script type="module" src="../JS/inscricoesAtivasView.js"></script>
