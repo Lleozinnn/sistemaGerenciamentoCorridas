@@ -159,14 +159,13 @@ function renderizarCompeticoes(competicoesExibidas) {
     if (competicoes.length === 0) {
         legendaCompeticoes.textContent = "Nenhuma competição cadastrada.";
         resumoCompeticoes.textContent = "Nenhuma competição para exibir.";
-        return;
+    } else {
+        legendaCompeticoes.textContent =
+            `${competicoesExibidas.length} ${competicoesExibidas.length === 1 ? "competição encontrada" : "competições encontradas"}`;
+        resumoCompeticoes.textContent = competicoesExibidas.length === competicoes.length
+            ? `Exibindo todas as ${competicoes.length} competições`
+            : `Exibindo ${competicoesExibidas.length} de ${competicoes.length} competições`;
     }
-
-    legendaCompeticoes.textContent =
-        `${competicoesExibidas.length} ${competicoesExibidas.length === 1 ? "competição encontrada" : "competições encontradas"}`;
-    resumoCompeticoes.textContent = competicoesExibidas.length === competicoes.length
-        ? `Exibindo todas as ${competicoes.length} competições`
-        : `Exibindo ${competicoesExibidas.length} de ${competicoes.length} competições`;
 }
 
 // Normaliza o texto removendo acentos e diferenças entre maiúsculas e minúsculas.

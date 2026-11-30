@@ -61,69 +61,69 @@ function atualizarOcupacao() {
             "Selecione uma competição para consultar seu status.";
         tabelaInscricoesCompeticao.replaceChildren();
         horarioAtualizacao.textContent = new Date().toLocaleTimeString("pt-BR");
-        return;
-    }
-
-    const competicao = resultado.competicao;
-    const inscritos = competicao.quantidadeAtletasInscritos();
-    const limite = competicao.limiteVagas;
-    const vagasDisponiveis = Math.max(0, limite - inscritos);
-    // Limita a barra a 100% e trata uma competição sem limite definido como lotada.
-    const ocupacao = limite > 0
-        ? Math.min(100, (inscritos / limite) * 100)
-        : 100;
-    const vagasEsgotadas = competicao.status === "Vagas Esgotadas";
-    const status = vagasEsgotadas ? "Vagas Esgotadas" : "Vagas disponíveis";
-    const modalidade = competicao.modalidade === "Urbano"
-        ? "Maratona Urbana"
-        : competicao.modalidade;
-
-    nomeCompeticaoVagas.textContent = competicao.nome;
-    modalidadeCompeticaoVagas.textContent = `${modalidade} • ${competicao.local}`;
-    quantidadeInscritosVagas.textContent = `${inscritos} / ${limite} inscritos`;
-    resumoOcupacaoVagas.textContent =
-        `${ocupacao.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}% da capacidade • ` +
-        (vagasEsgotadas
-            ? "nenhuma vaga disponível"
-            : `${vagasDisponiveis} ${vagasDisponiveis === 1 ? "vaga disponível" : "vagas disponíveis"}`);
-    barraProgressoVagas.style.width = `${ocupacao}%`;
-    trilhoProgresso.setAttribute("aria-valuenow", String(ocupacao));
-    mensagemVagas.textContent = vagasEsgotadas
-        ? "O limite de inscrições foi atingido."
-        : "As inscrições permanecem abertas enquanto houver capacidade disponível.";
-    cartaoStatusCompeticao.classList.toggle("status-card--danger", vagasEsgotadas);
-    cartaoStatusCompeticao.classList.toggle("status-card--ok", !vagasEsgotadas);
-    statusVagas.textContent = status;
-    descricaoStatusCompeticao.textContent = vagasEsgotadas
-        ? "A prova atingiu o limite máximo de inscrições."
-        : `A prova aceita novas inscrições. Restam ${vagasDisponiveis} ` +
-          `${vagasDisponiveis === 1 ? "vaga" : "vagas"} para atingir o limite.`;
-
-    const inscritosAtuais = competicao.listarAtletasInscritos();
-    tabelaInscricoesCompeticao.replaceChildren();
-    if (inscritosAtuais.length === 0) {
-        const linha = document.createElement("tr");
-        const celula = document.createElement("td");
-        celula.colSpan = 2;
-        celula.textContent = "Nenhum atleta inscrito nesta competição.";
-        linha.appendChild(celula);
-        tabelaInscricoesCompeticao.appendChild(linha);
     } else {
-        inscritosAtuais.forEach((atleta) => {
-            const linha = document.createElement("tr");
-            const celulaNome = document.createElement("td");
-            const celulaStatus = document.createElement("td");
-            const statusInscricao = document.createElement("span");
-            celulaNome.textContent = atleta.nome;
-            statusInscricao.className = "status status--ok";
-            statusInscricao.textContent = "Confirmada";
-            celulaStatus.appendChild(statusInscricao);
-            linha.append(celulaNome, celulaStatus);
-            tabelaInscricoesCompeticao.appendChild(linha);
-        });
-    }
 
-    horarioAtualizacao.textContent = new Date().toLocaleTimeString("pt-BR");
+        const competicao = resultado.competicao;
+        const inscritos = competicao.quantidadeAtletasInscritos();
+        const limite = competicao.limiteVagas;
+        const vagasDisponiveis = Math.max(0, limite - inscritos);
+        // Limita a barra a 100% e trata uma competição sem limite definido como lotada.
+        const ocupacao = limite > 0
+            ? Math.min(100, (inscritos / limite) * 100)
+            : 100;
+        const vagasEsgotadas = competicao.status === "Vagas Esgotadas";
+        const status = vagasEsgotadas ? "Vagas Esgotadas" : "Vagas disponíveis";
+        const modalidade = competicao.modalidade === "Urbano"
+            ? "Maratona Urbana"
+            : competicao.modalidade;
+
+        nomeCompeticaoVagas.textContent = competicao.nome;
+        modalidadeCompeticaoVagas.textContent = `${modalidade} • ${competicao.local}`;
+        quantidadeInscritosVagas.textContent = `${inscritos} / ${limite} inscritos`;
+        resumoOcupacaoVagas.textContent =
+            `${ocupacao.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}% da capacidade • ` +
+            (vagasEsgotadas
+                ? "nenhuma vaga disponível"
+                : `${vagasDisponiveis} ${vagasDisponiveis === 1 ? "vaga disponível" : "vagas disponíveis"}`);
+        barraProgressoVagas.style.width = `${ocupacao}%`;
+        trilhoProgresso.setAttribute("aria-valuenow", String(ocupacao));
+        mensagemVagas.textContent = vagasEsgotadas
+            ? "O limite de inscrições foi atingido."
+            : "As inscrições permanecem abertas enquanto houver capacidade disponível.";
+        cartaoStatusCompeticao.classList.toggle("status-card--danger", vagasEsgotadas);
+        cartaoStatusCompeticao.classList.toggle("status-card--ok", !vagasEsgotadas);
+        statusVagas.textContent = status;
+        descricaoStatusCompeticao.textContent = vagasEsgotadas
+            ? "A prova atingiu o limite máximo de inscrições."
+            : `A prova aceita novas inscrições. Restam ${vagasDisponiveis} ` +
+              `${vagasDisponiveis === 1 ? "vaga" : "vagas"} para atingir o limite.`;
+
+        const inscritosAtuais = competicao.listarAtletasInscritos();
+        tabelaInscricoesCompeticao.replaceChildren();
+        if (inscritosAtuais.length === 0) {
+            const linha = document.createElement("tr");
+            const celula = document.createElement("td");
+            celula.colSpan = 2;
+            celula.textContent = "Nenhum atleta inscrito nesta competição.";
+            linha.appendChild(celula);
+            tabelaInscricoesCompeticao.appendChild(linha);
+        } else {
+            inscritosAtuais.forEach((atleta) => {
+                const linha = document.createElement("tr");
+                const celulaNome = document.createElement("td");
+                const celulaStatus = document.createElement("td");
+                const statusInscricao = document.createElement("span");
+                celulaNome.textContent = atleta.nome;
+                statusInscricao.className = "status status--ok";
+                statusInscricao.textContent = "Confirmada";
+                celulaStatus.appendChild(statusInscricao);
+                linha.append(celulaNome, celulaStatus);
+                tabelaInscricoesCompeticao.appendChild(linha);
+            });
+        }
+
+        horarioAtualizacao.textContent = new Date().toLocaleTimeString("pt-BR");
+    }
 }
 
 seletorCompeticaoVagas.addEventListener("change", atualizarOcupacao);
