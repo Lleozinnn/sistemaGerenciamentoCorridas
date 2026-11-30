@@ -28,6 +28,7 @@ const botaoCadastrar = document.querySelector("#botaoCadastrar");
 
 const competicaoController = new CompeticaoController();
 
+// Exibe apenas os campos específicos da modalidade selecionada.
 function atualizarCamposModalidade() {
     const modalidade = seletorModalidade.value;
     const mostrarCamposUrbanos = modalidade === "Urbano";
@@ -51,6 +52,7 @@ seletorModalidade.addEventListener("change", atualizarCamposModalidade);
 
 atualizarCamposModalidade();
 
+// Valida os campos comuns e específicos e retorna os dados prontos para cadastro.
 function validarCadastro() {
     const nomeCompeticao = campoNomeCompeticao.value.trim();
     const localCompeticao = campoLocalCompeticao.value.trim();
@@ -59,6 +61,7 @@ function validarCadastro() {
     const valorInscricao = Number(campoValorInscricao.value);
     const modalidade = seletorModalidade.value;
     const dataHorario = new Date(campoDataHorario.value);
+    // Mostra a mensagem de validação e direciona o foco ao campo correspondente.
     function exibirErro(mensagem, campo) {
         mensagemFormulario.textContent = mensagem;
         mensagemFormulario.className = "form-message form-message--error";
@@ -200,6 +203,7 @@ function validarCadastro() {
     return null;
 }
 
+// Cria a competição com os dados validados e atualiza o resultado na tela.
 function cadastrar() {
     const dadosCompeticao = validarCadastro();
 
@@ -231,6 +235,7 @@ function cadastrar() {
 
 botaoCadastrar.addEventListener("click", cadastrar);
 
+// Limpa o formulário e remove mensagens de validação ao solicitar a limpeza.
 botaoLimpar.addEventListener("click", () => {
     formularioCadastroCompeticao.reset();
     atualizarCamposModalidade();

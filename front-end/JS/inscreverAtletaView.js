@@ -13,6 +13,7 @@ botaoInscricao.disabled = false;
 const competicaoController = new CompeticaoController();
 const atletaController = new AtletaController();
 
+// Atualiza o resumo da modalidade do atleta e habilita a inscrição se houver seleção.
 function atualizarResumoAtleta() {
     const opcaoSelecionada = seletorAtleta.selectedOptions[0];
     const modalidade = opcaoSelecionada.dataset.modalidade;
@@ -27,6 +28,7 @@ function atualizarResumoAtleta() {
         botaoInscricao.style.backgroundColor = "rgb(24, 174, 162)";
     }
 }
+// Atualiza os dados da competição e lista atletas elegíveis ainda não inscritos.
 function atualizarResumoCompeticao() {
     botaoInscricao.disabled = true;
     botaoInscricao.style.backgroundColor = "grey";
@@ -91,6 +93,7 @@ atualizarResumoAtleta();
 atualizarResumoCompeticao();
 
 
+// Exibe o retorno da inscrição e informa se ela foi concluída.
 function exibirResultadoInscricao(resultadoControlador) {
     const inscricaoRealizada = resultadoControlador.tipo === "SUCESSO";
     const mensagem = resultadoControlador.mensagem;
@@ -104,6 +107,7 @@ function exibirResultadoInscricao(resultadoControlador) {
     return { inscricaoRealizada, mensagem };
 }
 
+// Envia a inscrição selecionada e atualiza a tela conforme o resultado.
 function inscrever(evento) {
     evento.preventDefault();
     const opcaoSelecionadaCompeticao = seletorCompeticao.selectedOptions[0];

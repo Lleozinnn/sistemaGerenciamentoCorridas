@@ -1,3 +1,4 @@
+// Carrega dados de demonstração somente quando ainda não há dados salvos.
 export async function carregarDadosMockados() {
     // Os mocks só preenchem chaves vazias; dados já salvos pelo usuário são preservados.
     if (!localStorage.getItem("atletas")) {

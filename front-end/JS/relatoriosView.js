@@ -9,6 +9,7 @@ class VisualizacaoRelatorios {
     #conteinerRelatorioGeral;
     #conteinerRelatorioCompeticao;
 
+    // Obtém os elementos da tela e prepara a geração inicial dos relatórios.
     constructor() {
         this.#competicaoController = new CompeticaoController();
         this.#atletaController = new AtletaController();
@@ -21,10 +22,12 @@ class VisualizacaoRelatorios {
         this.#inicializar();
     }
 
+    // Registra os eventos da interface e exibe os relatórios iniciais.
     #inicializar() {
         this.#carregarSeletorCompeticoes();
         this.#gerarRelatorioGeral();
 
+        // Atualiza o relatório individual quando outra competição é selecionada.
         this.#seletorCompeticaoRelatorio?.addEventListener('change', (evento) => {
             const idCompeticao = evento.target.value;
 
@@ -36,6 +39,7 @@ class VisualizacaoRelatorios {
             }
         });
 
+        // Regenera os relatórios usando os dados atuais dos controllers e do armazenamento.
         this.#botaoGerarRelatorioGeral?.addEventListener('click', () => {
             const competicaoSelecionada = this.#seletorCompeticaoRelatorio?.value || '';
             this.#carregarSeletorCompeticoes(competicaoSelecionada);
@@ -47,6 +51,7 @@ class VisualizacaoRelatorios {
         });
     }
 
+    // Lê uma lista do armazenamento local, registrando erros de JSON inválido.
     #lerListaLocalStorage(chave) {
         try {
             const dados = JSON.parse(localStorage.getItem(chave) || '[]');
@@ -58,6 +63,7 @@ class VisualizacaoRelatorios {
         }
     }
 
+    // Combina dados persistidos e dados dos controllers para uso nos relatórios.
     #obterDados() {
         // Combina os registros detalhados do armazenamento com os resumos calculados pelos controllers.
         const competicoesSalvas = this.#lerListaLocalStorage('competicoes');
@@ -115,6 +121,7 @@ class VisualizacaoRelatorios {
         return { competicoes, atletas };
     }
 
+    // Escapa caracteres especiais para inserir valores com segurança em HTML.
     #escaparHtml(valor) {
         // Os relatórios usam templates em innerHTML; os dados precisam ser escapados antes da interpolação.
         return String(valor ?? '')
@@ -125,10 +132,12 @@ class VisualizacaoRelatorios {
             .replace(/'/g, '&#39;');
     }
 
+    // Remove caracteres que não sejam dígitos do CPF.
     #normalizarCpf(cpf) {
         return String(cpf ?? '').replace(/\D/g, '');
     }
 
+    // Localiza um atleta usando CPFs normalizados para comparação.
     #buscarAtletaPorCpf(atletas, cpf) {
         const cpfNormalizado = this.#normalizarCpf(cpf);
 
@@ -141,6 +150,7 @@ class VisualizacaoRelatorios {
         );
     }
 
+    // Recupera inscrições e complementa os dados de cada atleta pelo cadastro.
     #obterAtletasInscritos(competicao, atletas) {
         let inscricoes = Array.isArray(competicao.inscritos)
             ? competicao.inscritos
@@ -172,6 +182,7 @@ class VisualizacaoRelatorios {
         });
     }
 
+    // Obtém o total de inscritos priorizando os registros detalhados disponíveis.
     #calcularInscritos(competicao) {
         // Prefere a lista detalhada; usa a contagem resumida em registros sem essa lista.
         if (Array.isArray(competicao.inscritos)) {
@@ -182,17 +193,20 @@ class VisualizacaoRelatorios {
         return Number.isFinite(totalInscritos) ? Math.max(0, totalInscritos) : 0;
     }
 
+    // Retorna o limite de vagas como um número não negativo.
     #obterLimiteVagas(competicao) {
         const limiteVagas = Number(competicao.limiteVagas ?? 0);
         return Number.isFinite(limiteVagas) ? Math.max(0, limiteVagas) : 0;
     }
 
+    // Retorna a data e o horário da competição ou um marcador quando ausentes.
     #formatarDataHorario(competicao) {
         return competicao.dataHorario
             ? String(competicao.dataHorario)
             : '-';
     }
 
+    // Formata a distância da competição para apresentação no relatório.
     #formatarDistancia(competicao) {
         if (competicao.distanciaKm === undefined || competicao.distanciaKm === null || competicao.distanciaKm === '') {
             return '-';
@@ -201,6 +215,7 @@ class VisualizacaoRelatorios {
         return `${this.#escaparHtml(competicao.distanciaKm)} km`;
     }
 
+    // Calcula a idade a partir de datas ISO ou brasileiras.
     #calcularIdade(dataNascimentoAtleta) {
         if (!dataNascimentoAtleta) {
             return '-';
@@ -255,6 +270,7 @@ class VisualizacaoRelatorios {
         return idade >= 0 ? idade : '-';
     }
 
+    // Preenche o seletor com as competições e restaura a opção selecionada.
     #carregarSeletorCompeticoes(competicaoSelecionada = '') {
         if (!this.#seletorCompeticaoRelatorio) {
             return;
@@ -277,6 +293,7 @@ class VisualizacaoRelatorios {
         });
     }
 
+    // Calcula e renderiza os indicadores gerais de todas as competições.
     #gerarRelatorioGeral() {
         if (!this.#conteinerRelatorioGeral) {
             return;
@@ -353,6 +370,7 @@ class VisualizacaoRelatorios {
         `;
     }
 
+    // Gera as linhas da tabela-resumo ou uma mensagem quando não há competições.
     #renderizarTabelaResumoCompeticoes(competicoes) {
         if (competicoes.length === 0) {
             return '<p>Nenhuma competição cadastrada até o momento.</p>';
@@ -401,6 +419,7 @@ class VisualizacaoRelatorios {
         `;
     }
 
+    // Monta o relatório detalhado da competição indicada.
     #gerarRelatorioPorCompeticao(idCompeticao) {
         if (!this.#conteinerRelatorioCompeticao) {
             return false;
@@ -476,6 +495,7 @@ class VisualizacaoRelatorios {
     }
 }
 
+// Inicializa a interface após a árvore do documento estar disponível.
 document.addEventListener('DOMContentLoaded', () => {
     new VisualizacaoRelatorios();
 });

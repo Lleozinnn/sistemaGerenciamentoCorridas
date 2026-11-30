@@ -19,6 +19,7 @@ const textoErroPagina = document.querySelector(
 
 const competicaoController = new CompeticaoController();
 
+// Apresenta a mensagem de sucesso ou erro no formulário de edição.
 function exibirMensagemEdicao(tipo, mensagem) {
     mensagemEdicao.textContent = mensagem;
     mensagemEdicao.className =
@@ -28,6 +29,7 @@ function exibirMensagemEdicao(tipo, mensagem) {
     mensagemEdicao.hidden = false;
 }
 
+// Exibe o erro de navegação quando o ID informado não permite abrir a competição.
 function exibirErroPagina(mensagem) {
     textoErroPagina.textContent = mensagem;
     mensagemErroPagina.hidden = false;
@@ -65,6 +67,7 @@ if (
                 ? "Maratona Urbana"
                 : competicao.modalidade;
 
+        // Valida os campos e salva as alterações da competição existente.
         formularioEdicaoCompeticao.addEventListener("submit", (evento) => {
             evento.preventDefault();
 
@@ -132,6 +135,7 @@ if (
             }
         });
 
+        // Solicita confirmação antes de remover a competição e retornar à listagem.
         botaoExcluirCompeticao.addEventListener("click", () => {
             if (window.confirm("Tem certeza de que deseja excluir esta competição?")) {
                 const resultadoExclusao =

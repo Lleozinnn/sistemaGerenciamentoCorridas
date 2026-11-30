@@ -13,6 +13,7 @@ const mensagemAtleta = document.querySelector("#mensagemAtleta");
 const tituloMensagemAtleta = document.querySelector("#mensagemAtletaTitulo");
 const textoMensagemAtleta = document.querySelector("#mensagemAtletaTexto");
 
+// Exibe uma mensagem de retorno no formulário de cadastro ou edição.
 const exibirMensagem = (tipo, titulo, texto) => {
     mensagemAtleta.hidden = false;
     mensagemAtleta.className =
@@ -22,6 +23,7 @@ const exibirMensagem = (tipo, titulo, texto) => {
 };
 
 if (formCadastroAtleta) {
+    // Valida os campos e envia os dados do formulário para o controller.
     formCadastroAtleta.addEventListener("submit", (evento) => {
         evento.preventDefault();
         const nome = campoNome.value.trim();
@@ -87,6 +89,7 @@ if (formularioEdicaoAtleta) {
         botaoSalvarEdicao.disabled = true;
     }
 
+    // Valida os campos de edição e envia as alterações do atleta ao controller.
     formularioEdicaoAtleta.addEventListener("submit", (evento) => {
         evento.preventDefault();
 
@@ -141,6 +144,7 @@ if (formularioFiltroAtletas) {
     // Permite localizar o mesmo CPF com ou sem pontuação.
     const removerFormatacaoCpf = (cpf) => cpf.replace(/\D/g, "");
 
+    // Localiza um atleta comparando CPFs sem pontuação.
     const encontrarPorCpf = (cpf) => {
         const cpfPesquisado = removerFormatacaoCpf(cpf);
 
@@ -149,6 +153,7 @@ if (formularioFiltroAtletas) {
         );
     };
 
+    // Atualiza as linhas da tabela e seus indicadores de quantidade.
     const renderizarAtletas = (atletas) => {
         corpoTabelaAtletas.innerHTML = "";
 
@@ -200,6 +205,7 @@ if (formularioFiltroAtletas) {
         }
     });
 
+    // Aplica o filtro por CPF ou modalidade e atualiza os detalhes exibidos.
     formularioFiltroAtletas.addEventListener("submit", (evento) => {
         evento.preventDefault();
 

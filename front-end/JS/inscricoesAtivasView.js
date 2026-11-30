@@ -14,9 +14,11 @@ const legendaCompeticoes = document.querySelector("#legendaCompeticoesAtivas");
 const listaCompeticoes = document.querySelector("#listaCompeticoesAtivas");
 const rodapeCompeticoes = document.querySelector("#rodapeCompeticoesAtivas");
 
+// Traduz o nome da modalidade para o formato usado na interface.
 const formatarModalidade = (modalidade) =>
     modalidade === "Urbano" ? "Maratona Urbana" : modalidade || "Não identificada";
 
+// Mostra uma mensagem de orientação ou erro na página.
 const exibirMensagem = (texto) => {
     mensagem.textContent = texto;
     mensagem.hidden = false;
@@ -34,6 +36,7 @@ if (!cpf) {
     } else {
         const atleta = resultadoConsulta.atleta;
         // Usa o CPF para cruzar as inscrições confirmadas com as competições existentes.
+        // Mantém somente as competições em que o CPF do atleta consta entre os inscritos.
         const competicoesComInscricao = competicaoController.listarCompeticoes().filter(
             (competicao) =>
                 competicaoController

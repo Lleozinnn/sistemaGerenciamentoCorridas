@@ -8,10 +8,12 @@ export class CompeticaoController {
     #modalidadesAceitas = ["Urbano", "Trail Running"];
     #atletaController = new AtletaController();
 
+    // Inicializa as competições a partir dos dados persistidos.
     constructor() {
         this.#carregarDados();
     }
 
+    // Inscreve um atleta se ambos existirem e a competição ainda aceitar inscrições.
     inscreverAtleta(idCompeticao, cpfAtleta) {
         const atleta = this.#atletaController.buscarCpf(cpfAtleta);
         console.log(atleta)
@@ -50,6 +52,7 @@ export class CompeticaoController {
             mensagem: "Competição ou atleta não encontrado",
         };
     }
+    // Cria uma competição da modalidade escolhida e salva seus dados.
     cadastrarCompeticao(
         nome,
         local,
@@ -119,6 +122,7 @@ export class CompeticaoController {
             };
         }
     }
+    // Valida e atualiza o status da competição.
     atualizarStatusCompeticao(competicao, status) {
         const resultadoBusca = this.buscarCompeticaoPorId(competicao.id);
         if (resultadoBusca.tipo === "ERRO") {
@@ -138,6 +142,7 @@ export class CompeticaoController {
             mensagem: "Status da competição atualizado com sucesso.",
         };
     }
+    // Retorna os dados básicos dos atletas inscritos na competição.
     listarInscricoesCompeticao(idCompeticao) {
         const resultadoBusca = this.buscarCompeticaoPorId(idCompeticao);
 
@@ -151,6 +156,7 @@ export class CompeticaoController {
             dtNascimento: atleta.dtNascimento,
         }));
     }
+    // Consulta a quantidade de vagas ainda disponíveis na competição.
     vagasDisponiveis(idCompeticao) {
         let resultadoBusca = this.buscarCompeticaoPorId(idCompeticao);
         if (resultadoBusca.tipo == "SUCESSO") {
@@ -167,6 +173,7 @@ export class CompeticaoController {
         }
     }
 
+    // Localiza uma competição pelo identificador e informa o resultado da busca.
     buscarCompeticaoPorId(idCompeticao) {
         let competicao = this.#competicoes.find(
             (competicao) => competicao.id == idCompeticao,
@@ -184,6 +191,7 @@ export class CompeticaoController {
             };
         }
     }
+    // Atualiza os dados gerais e o status de uma competição existente.
     editarCompeticao(
         idCompeticao,
         nome,
@@ -221,6 +229,7 @@ export class CompeticaoController {
             competicao,
         };
     }
+    // Exclui uma competição pelo identificador e persiste a lista atualizada.
     excluirCompeticao(idCompeticao) {
         const indiceCompeticao = this.#competicoes.findIndex(
             (competicao) => competicao.id == idCompeticao,
@@ -239,6 +248,7 @@ export class CompeticaoController {
             mensagem: "Competição excluída com sucesso.",
         };
     }
+    // Retorna um resumo das competições para exibição nas telas.
     listarCompeticoes() {
         return this.#competicoes.map((competicao) => ({
             id: competicao.id,
@@ -256,6 +266,7 @@ export class CompeticaoController {
         }));
     }
 
+    // Recupera competições salvas, restaura inscrições e converte dados antigos.
     #carregarDados() {
         const competicoes = JSON.parse(
             localStorage.getItem("competicoes") || "[]",
@@ -324,6 +335,7 @@ export class CompeticaoController {
         });
         this.#salvarDados();
     }
+    // Gera um identificador acima dos valores já salvos ou presentes em memória.
     #proximoIdCompeticao() {
         const ultimoIdSalvo = Number(
             localStorage.getItem("ultimoIdCompeticao") || 0,
@@ -336,6 +348,7 @@ export class CompeticaoController {
         return Math.max(ultimoIdSalvo, maiorIdEmMemoria) + 1;
     }
 
+    // Localiza o atleta e lança erro de validação se ele não estiver cadastrado.
     #validarCadastroAtleta(cpfAtleta) {
         const atleta = this.#atletaController.buscarCpf(cpfAtleta);
         if (atleta === undefined) {
@@ -347,6 +360,7 @@ export class CompeticaoController {
         return atleta;
     }
 
+    // Localiza a competição e lança erro de validação se ela não existir.
     #buscarCompeticaoParaInscricao(idCompeticao) {
         const competicao = this.#competicoes.find(
             (competicao) => competicao.id == idCompeticao,
@@ -360,6 +374,7 @@ export class CompeticaoController {
         return competicao;
     }
 
+    // Converte as instâncias de competição em dados serializáveis e os persiste.
     #salvarDados() {
         let competicoes = this.#competicoes.map((competicao) => {
             let objetoCompeticao = {

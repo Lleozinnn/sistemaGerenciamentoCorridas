@@ -16,6 +16,7 @@ const tabelaInscricoesCompeticao = document.querySelector("#tabelaInscricoesComp
 
 let competicaoController = new CompeticaoController();
 
+// Recarrega as competições e preserva a seleção quando ela ainda existe.
 function carregarCompeticoes(idSelecionado = "") {
     competicaoController = new CompeticaoController();
     const competicoes = competicaoController.listarCompeticoes();
@@ -38,6 +39,7 @@ function carregarCompeticoes(idSelecionado = "") {
     atualizarOcupacao();
 }
 
+// Atualiza os indicadores de vagas, status e atletas inscritos da competição selecionada.
 function atualizarOcupacao() {
     const idCompeticao = Number(seletorCompeticaoVagas.value);
     const resultado = competicaoController.buscarCompeticaoPorId(idCompeticao);
@@ -131,6 +133,7 @@ window.addEventListener("storage", (evento) => {
         carregarCompeticoes(seletorCompeticaoVagas.value);
     }
 });
+// Também recarrega a tela quando esta aplicação dispara uma atualização local.
 window.addEventListener("competicoesAtualizadas", () => {
     carregarCompeticoes(seletorCompeticaoVagas.value);
 });

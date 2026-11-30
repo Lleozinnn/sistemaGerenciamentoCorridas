@@ -5,10 +5,12 @@ await carregarDadosMockados();
 
 export class AtletaController {
     #atletas;
+    // Prepara a lista de atletas e recupera os dados persistidos.
     constructor() {
         this.#atletas = [];
         this.carregarAtletas();
     }
+    // Valida e registra um atleta, persistindo a lista após o cadastro.
     cadastrarAtleta(nome, cpf, dataNascimento, nacionalidade, modalidade) {
         if (this.buscarCpf(cpf) !== undefined) {
             return {
@@ -36,9 +38,11 @@ export class AtletaController {
             mensagem: "Novo atleta cadastrado com sucesso"
         };
     }
+    // Localiza um atleta pelo CPF.
     buscarCpf(cpf) {
         return this.#atletas.find((atleta) => atleta.cpf === cpf);
     }
+    // Retorna os dados básicos de todos os atletas.
     listarAtletas() {
         return this.#atletas.map((atleta) => ({
             nome: atleta.nome,
@@ -47,6 +51,7 @@ export class AtletaController {
             cpf: atleta.cpf,
         }));
     }
+    // Busca um atleta e retorna seus dados cadastrais, incluindo a idade calculada.
     consultarAtleta(cpf) {
         let atleta = this.buscarCpf(cpf);
         if (atleta === undefined) {
@@ -69,6 +74,7 @@ export class AtletaController {
             }
         };
     }
+    // Atualiza nome e nacionalidade do atleta identificado pelo CPF.
     editarAtleta(cpf, nome, nacionalidade) {
         let atleta = this.buscarCpf(cpf);
         if (atleta == undefined) {
@@ -96,6 +102,7 @@ export class AtletaController {
 
         }
     }
+    // Remove o atleta identificado pelo CPF e persiste a alteração.
     excluirAtleta(cpf) {
         let indiceAtletaExcluido = this.#atletas.findIndex(
             (atleta) => atleta.cpf == cpf
@@ -114,6 +121,7 @@ export class AtletaController {
         };
     }
 
+    // Lista as competições em que o atleta está inscrito.
     listarCompeticoesAtleta(cpf) {
         const atleta = this.#atletas.find((atleta) => atleta.cpf === cpf);
         if (atleta !== undefined) {
@@ -143,6 +151,7 @@ export class AtletaController {
             }
         }
     }
+    // Retorna os dados dos atletas que pertencem à modalidade informada.
     listarAtletasPorModalidade(modalidade) {
         const modalidades = ["Urbano", "Trail Running"];
         if (!modalidades.includes(modalidade)) {
@@ -166,6 +175,7 @@ export class AtletaController {
             }))
         };
     }
+    // Serializa os atletas e grava a lista no armazenamento local.
     salvarAtletas() {
         const atletas = this.#atletas.map((atleta) => ({
             id: atleta.id,
@@ -177,6 +187,7 @@ export class AtletaController {
         }));
         localStorage.setItem("atletas", JSON.stringify(atletas));
     }
+    // Lê os atletas salvos e recria suas instâncias de modelo.
     carregarAtletas() {
         const atletas = JSON.parse(localStorage.getItem("atletas")) || [];
         // O JSON guarda apenas dados; recriar as instâncias restaura os métodos do modelo.
