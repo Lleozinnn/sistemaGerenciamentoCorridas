@@ -33,6 +33,7 @@ if (!cpf) {
         exibirMensagem(resultadoConsulta.mensagem);
     } else {
         const atleta = resultadoConsulta.atleta;
+        // Usa o CPF para cruzar as inscrições confirmadas com as competições existentes.
         const competicoesComInscricao = competicaoController.listarCompeticoes().filter(
             (competicao) =>
                 competicaoController

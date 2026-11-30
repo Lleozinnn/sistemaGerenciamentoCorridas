@@ -52,12 +52,14 @@ class VisualizacaoRelatorios {
             const dados = JSON.parse(localStorage.getItem(chave) || '[]');
             return Array.isArray(dados) ? dados : [];
         } catch (erro) {
+            // Um armazenamento inválido é registrado e tratado como lista vazia para esta leitura.
             console.error(`Não foi possível ler a chave "${chave}" do localStorage.`, erro);
             return [];
         }
     }
 
     #obterDados() {
+        // Combina os registros detalhados do armazenamento com os resumos calculados pelos controllers.
         const competicoesSalvas = this.#lerListaLocalStorage('competicoes');
         const atletasSalvos = this.#lerListaLocalStorage('atletas');
 
@@ -114,6 +116,7 @@ class VisualizacaoRelatorios {
     }
 
     #escaparHtml(valor) {
+        // Os relatórios usam templates em innerHTML; os dados precisam ser escapados antes da interpolação.
         return String(valor ?? '')
             .replace(/&/g, '&amp;')
             .replace(/</g, '&lt;')
@@ -154,6 +157,7 @@ class VisualizacaoRelatorios {
             }
         }
 
+        // Normaliza inscrições salvas como CPF ou como objeto e completa os dados pelo cadastro do atleta.
         return inscricoes.map((inscricao) => {
             const dadosInscricao = typeof inscricao === 'object' && inscricao !== null
                 ? inscricao
@@ -169,6 +173,7 @@ class VisualizacaoRelatorios {
     }
 
     #calcularInscritos(competicao) {
+        // Prefere a lista detalhada; usa a contagem resumida em registros sem essa lista.
         if (Array.isArray(competicao.inscritos)) {
             return competicao.inscritos.length;
         }
@@ -203,6 +208,7 @@ class VisualizacaoRelatorios {
 
         const dataEmTexto = String(dataNascimentoAtleta).trim();
         let dataNascimento;
+        // Aceita datas ISO e brasileiras; a construção local evita deslocamentos de fuso horário.
         let componentesData = dataEmTexto.match(/^(\d{4})-(\d{2})-(\d{2})/);
 
         if (componentesData) {
@@ -258,6 +264,7 @@ class VisualizacaoRelatorios {
         this.#seletorCompeticaoRelatorio.innerHTML = '<option value="">Selecione uma competição...</option>';
 
         competicoes.forEach((competicao, indice) => {
+            // Alguns registros legados não têm ID; o índice serve apenas como identificador de exibição.
             const identificador = competicao.id ?? indice;
             const nome = competicao.nome || `Competição #${indice + 1}`;
             const modalidade = competicao.modalidade || 'Geral';

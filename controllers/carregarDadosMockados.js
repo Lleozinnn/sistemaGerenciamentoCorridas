@@ -1,4 +1,5 @@
 export async function carregarDadosMockados() {
+    // Os mocks só preenchem chaves vazias; dados já salvos pelo usuário são preservados.
     if (!localStorage.getItem("atletas")) {
         const respostaAtletas = await fetch(
             new URL("../front-end/data/atletasMockados.json", import.meta.url),

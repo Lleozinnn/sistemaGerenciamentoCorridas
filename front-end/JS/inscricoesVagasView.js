@@ -28,6 +28,7 @@ function carregarCompeticoes(idSelecionado = "") {
         seletorCompeticaoVagas.appendChild(opcao);
     });
 
+    // Preserva a seleção após uma atualização; se ela não existir mais, seleciona a primeira prova.
     if (competicoes.some((competicao) => String(competicao.id) === idSelecionado)) {
         seletorCompeticaoVagas.value = idSelecionado;
     } else if (competicoes.length > 0) {
@@ -65,6 +66,7 @@ function atualizarOcupacao() {
     const inscritos = competicao.quantidadeAtletasInscritos();
     const limite = competicao.limiteVagas;
     const vagasDisponiveis = Math.max(0, limite - inscritos);
+    // Limita a barra a 100% e trata uma competição sem limite definido como lotada.
     const ocupacao = limite > 0
         ? Math.min(100, (inscritos / limite) * 100)
         : 100;
@@ -123,6 +125,7 @@ function atualizarOcupacao() {
 }
 
 seletorCompeticaoVagas.addEventListener("change", atualizarOcupacao);
+// Atualiza a tela quando outra aba altera as competições no armazenamento compartilhado.
 window.addEventListener("storage", (evento) => {
     if (evento.key === "competicoes") {
         carregarCompeticoes(seletorCompeticaoVagas.value);

@@ -165,6 +165,7 @@ function renderizarCompeticoes(competicoesExibidas) {
 }
 
 function normalizarTexto(texto) {
+    // Remove acentos para que a busca encontre nomes mesmo com grafia simplificada.
     return texto
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")

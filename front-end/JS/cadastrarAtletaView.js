@@ -24,7 +24,6 @@ const exibirMensagem = (tipo, titulo, texto) => {
 if (formCadastroAtleta) {
     formCadastroAtleta.addEventListener("submit", (evento) => {
         evento.preventDefault();
-        // trim() remove os espaços em branco do início e do fim da string
         const nome = campoNome.value.trim();
         const cpf = campoCpf.value.trim();
         const nacionalidade = campoNacionalidade.value.trim();
@@ -119,6 +118,7 @@ if (formularioFiltroAtletas) {
     const competicaoController = new CompeticaoController();
     const inscricoesAtivasPorCpf = new Map();
 
+    // Conta as inscrições por CPF para exibir o total de provas de cada atleta.
     competicaoController.listarCompeticoes().forEach((competicao) => {
         const inscricoes = competicaoController.listarInscricoesCompeticao(competicao.id);
 
@@ -138,6 +138,7 @@ if (formularioFiltroAtletas) {
     const nomeDetalhesAtleta = document.querySelector("#nomeDetalhesAtleta");
     const informacoesDetalhesAtleta = document.querySelector("#informacoesDetalhesAtleta");
 
+    // Permite localizar o mesmo CPF com ou sem pontuação.
     const removerFormatacaoCpf = (cpf) => cpf.replace(/\D/g, "");
 
     const encontrarPorCpf = (cpf) => {
@@ -182,6 +183,7 @@ if (formularioFiltroAtletas) {
             `${atletas.length} ${atletas.length === 1 ? "atleta listado" : "atletas listados"}`;
     };
 
+    // O listener no tbody também atende aos botões criados novamente ao renderizar a tabela.
     corpoTabelaAtletas.addEventListener("click", (evento) => {
         const botao = evento.target.closest("[data-excluir-atleta]");
 

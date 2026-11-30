@@ -12,7 +12,6 @@ export class CompeticaoController {
         this.#carregarDados();
     }
 
-    // Métodos
     inscreverAtleta(idCompeticao, cpfAtleta) {
         const atleta = this.#atletaController.buscarCpf(cpfAtleta);
         console.log(atleta)
@@ -66,6 +65,7 @@ export class CompeticaoController {
         if (this.#modalidadesAceitas.includes(modalidade)) {
             let competicao;
             const idCompeticao = id ?? this.#proximoIdCompeticao();
+            // Cada subclasse recebe somente as opções específicas da modalidade escolhida.
             switch (modalidade) {
                 case "Trail Running":
                     competicao = new TrailRunning(
@@ -74,12 +74,12 @@ export class CompeticaoController {
                         dataHorario,
                         distanciaKm,
                         valorInscricao,
-                        limiteVagas, // Até aqui é Superclasse
+                        limiteVagas,
                         opcoesModalidade.tipoTerreno,
                         opcoesModalidade.nivelDificuldade,
                         opcoesModalidade.quantidadeCheckpoints,
                         opcoesModalidade.localizacaoCheckpoints,
-                        opcoesModalidade.tipoProva, // Aqui já é subclasse
+                        opcoesModalidade.tipoProva,
                         idCompeticao,
                     );
                     break;
@@ -90,11 +90,11 @@ export class CompeticaoController {
                         dataHorario,
                         distanciaKm,
                         valorInscricao,
-                        limiteVagas, // Até aqui é Superclasse
+                        limiteVagas,
                         opcoesModalidade.altimetria,
                         opcoesModalidade.percursoUrbano,
                         opcoesModalidade.descricaoTrajeto,
-                        opcoesModalidade.pontosLargadaChegada, // Aqui já é subclasse
+                        opcoesModalidade.pontosLargadaChegada,
                         idCompeticao,
                     );
                     break;
@@ -267,6 +267,7 @@ export class CompeticaoController {
                 competicao.modalidade === "Trail Running" &&
                 opcoesModalidade.nivelDificuldade === undefined
             ) {
+                // Registros antigos armazenavam o nível com a chave "nivel".
                 opcoesModalidade.nivelDificuldade = opcoesModalidade.nivel;
             }
 
@@ -289,6 +290,7 @@ export class CompeticaoController {
                 ? competicao.inscritos
                 : [];
 
+            // Inscrições antigas podem conter apenas o CPF; as atuais guardam o atleta completo.
             inscritosSalvos.forEach((inscrito) => {
                 const dadosAtleta =
                     typeof inscrito === "object" && inscrito !== null
@@ -326,6 +328,7 @@ export class CompeticaoController {
         const ultimoIdSalvo = Number(
             localStorage.getItem("ultimoIdCompeticao") || 0,
         );
+        // Considera armazenamento e memória para evitar reutilizar um ID já existente.
         const maiorIdEmMemoria = this.#competicoes.reduce(
             (maiorId, competicao) => Math.max(maiorId, competicao.id),
             0,
@@ -377,6 +380,7 @@ export class CompeticaoController {
                 })),
             };
             objetoCompeticao.opMod = {};
+            // Mantém no armazenamento as opções próprias de cada tipo de competição.
             if (competicao instanceof Urbano) {
                 objetoCompeticao.modalidade = "Urbano";
                 objetoCompeticao.opMod.altimetria = competicao.altimetriaAcumulada;

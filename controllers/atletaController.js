@@ -45,7 +45,6 @@ export class AtletaController {
             id: atleta.id,
             modalidade: atleta.modalidade,
             cpf: atleta.cpf,
-            // inscricoesAtivas: atleta.listarCompeticoes().length
         }));
     }
     consultarAtleta(cpf) {
@@ -116,12 +115,10 @@ export class AtletaController {
     }
 
     listarCompeticoesAtleta(cpf) {
-        //Primeiro passo: buscar atleta
         const atleta = this.#atletas.find((atleta) => atleta.cpf === cpf);
         if (atleta !== undefined) {
-            //Segundo passo: pegar as competições do atleta
             const competicoes = atleta.listarCompeticoes();
-            //Terceiro Passo: listar as competições do atleta
+            // Retorna dados simples das competições para não expor as instâncias do modelo.
             let competicoesDoAtleta = [];
             competicoes.forEach(competicao => {
                 return competicoesDoAtleta.push({
@@ -182,6 +179,7 @@ export class AtletaController {
     }
     carregarAtletas() {
         const atletas = JSON.parse(localStorage.getItem("atletas")) || [];
+        // O JSON guarda apenas dados; recriar as instâncias restaura os métodos do modelo.
         this.#atletas = atletas.map((atleta) =>
             new Atleta( atleta.nome, atleta.cpf, atleta.dtNascimento, atleta.nacionalidade, atleta.modalidade, atleta.id)
         );

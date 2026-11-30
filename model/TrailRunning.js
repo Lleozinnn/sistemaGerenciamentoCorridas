@@ -52,6 +52,7 @@ export class TrailRunning extends Competicao {
         return "Trail Running";
     }
     get opMod() {
+        // Mantém o formato de opções consumido pelo controller e pelo armazenamento.
         return {
             tipoTerreno: this.#tipoTerreno,
             nivel: this.#nivelDificuldade,

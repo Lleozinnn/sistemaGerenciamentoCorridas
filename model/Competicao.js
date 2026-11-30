@@ -29,6 +29,7 @@ export class Competicao {
         this.#limiteVagas = limiteVagas;
         this.#status = "Aberta";
         this.#atletasInscritos = [];
+        // Reutiliza o ID persistido ou avança o contador para uma competição nova.
         this.#id = Number.isSafeInteger(Number(id)) && Number(id) > 0
             ? Number(id)
             : ++Competicao.#quantidadeCompeticoes;
@@ -122,6 +123,7 @@ export class Competicao {
     }
     inscreverAtleta (atleta) {
         if (atleta instanceof Atleta) {
+            // A inscrição é única por CPF; true indica que o atleta foi incluído.
             const jaInscrito = this.#atletasInscritos.find(atletaInscrito => atletaInscrito.cpf == atleta.cpf);
             if (jaInscrito == undefined) {
                 this.#atletasInscritos.push(atleta);

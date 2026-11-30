@@ -1,5 +1,3 @@
-// Esta é a View.
-
 import { CompeticaoController } from "../../controllers/competicaoController.js";
 
 const formularioEdicaoCompeticao = document.querySelector("#formularioEdicaoCompeticao");
@@ -38,6 +36,7 @@ function exibirErroPagina(mensagem) {
 const identificadorInformado = new URLSearchParams(window.location.search).get("id");
 const idCompeticao = Number(identificadorInformado);
 
+// Valida o identificador antes de consultar o controller para tratar URLs incompletas ou inválidas.
 if (
     identificadorInformado === null ||
     identificadorInformado.trim() === "" ||

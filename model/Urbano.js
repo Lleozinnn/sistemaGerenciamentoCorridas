@@ -40,6 +40,7 @@ export class Urbano extends Competicao {
     return "Urbano";
     }
     get opMod() {
+        // Mantém o formato de opções consumido pelo controller e pelo armazenamento.
         return {
             altimetria: this.#altimetriaAcumulada,
             percursoUrbano: this.#percursoUrbano,

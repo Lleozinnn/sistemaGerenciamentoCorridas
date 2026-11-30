@@ -1,8 +1,4 @@
-// Esta é a View.
-
 import { CompeticaoController } from "../../controllers/competicaoController.js";
-
-// Instancie aqui todos os elementos html da página que irá utilizar para manipular.
 
 const campoNomeCompeticao = document.querySelector("#nomeCompeticao");
 const campoLocalCompeticao = document.querySelector("#localCompeticao");
@@ -33,8 +29,6 @@ const botaoCadastrar = document.querySelector("#botaoCadastrar");
 const competicaoController = new CompeticaoController();
 
 function atualizarCamposModalidade() {
-    // Lógica de solicitar campos diferentes de acordo com a modalidade selecionada.
-
     const modalidade = seletorModalidade.value;
     const mostrarCamposUrbanos = modalidade === "Urbano";
     const mostrarCamposTrail = modalidade === "Trail Running";
@@ -44,6 +38,7 @@ function atualizarCamposModalidade() {
     camposTrail.hidden = !mostrarCamposTrail;
     tituloModalidade.textContent = mostrarCamposUrbanos ? "Maratona Urbana" : "Trail Running";
 
+    // Campos ocultos são desativados para que seus atributos required não bloqueiem o formulário.
     camposUrbanos.querySelectorAll("input, textarea, select").forEach(campo => {
         campo.disabled = !mostrarCamposUrbanos;
     });
@@ -72,6 +67,7 @@ function validarCadastro() {
     };
     let opcoesModalidade;
 
+    // Valida primeiro os dados comuns e só monta as opções depois de validar o tipo escolhido.
     if (nomeCompeticao === "") {
         exibirErro("Informe o nome da competição.", campoNomeCompeticao);
     } else if (localCompeticao === "") {

@@ -45,6 +45,7 @@ export class Atleta {
         const dataNascimento = new Date(this.#dataNascimento);
         let idade = hoje.getFullYear() - dataNascimento.getFullYear();
         const mes = hoje.getMonth() - dataNascimento.getMonth();
+        // Ajusta a diferença de anos quando o aniversário ainda não ocorreu neste ano.
         if (mes < 0 || (mes === 0 && hoje.getDate() < dataNascimento.getDate())) {
             idade--;
         }
@@ -52,8 +53,8 @@ export class Atleta {
     }
 
     validarCPF() {
-        // Implementar lógica de validação de CPF
-        return true; // Retornar true se o CPF for válido, false caso contrário
+        // TODO: implementar a validação real do CPF.
+        return true;
     }
 
     toString() {
