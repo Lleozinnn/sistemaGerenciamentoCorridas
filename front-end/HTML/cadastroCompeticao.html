@@ -62,32 +62,32 @@
         </article>
 
         <div class="nomeComp">
-          <label for="competition-name">Nome da competição</label>
+          <label for="nomeCompeticao">Nome da competição</label>
           <input
-            id="competition-name"
+            id="nomeCompeticao"
             type="text"
             placeholder="Ex.: Corrida da Cidade 2027"
             required
           />
         </div>
         <div class="localComp">
-          <label for="competition-location">Local / Endereço</label>
+          <label for="localCompeticao">Local / Endereço</label>
           <input
-            id="competition-location"
+            id="localCompeticao"
             type="text"
             placeholder="Informe o local, a rua, o número e a cidade"
             required
           />
         </div>
         <div>
-          <label for="competition-date">Data e Horário</label>
-          <input id="competition-date" type="datetime-local" required />
+          <label for="dataHorarioCompeticao">Data e Horário</label>
+          <input id="dataHorarioCompeticao" type="datetime-local" required />
           <small>Deve ser posterior ao momento do cadastro.</small>
         </div>
         <div>
-          <label for="competition-distance">Distância</label>
+          <label for="distanciaCompeticao">Distância</label>
           <input
-            id="competition-distance"
+            id="distanciaCompeticao"
             type="number"
             min="0.01"
             step="any"
@@ -97,9 +97,9 @@
           <span>KM</span>
         </div>
         <div>
-          <label for="competition-capacity">Número máximo de vagas</label>
+          <label for="limiteVagasCompeticao">Número máximo de vagas</label>
           <input
-            id="competition-capacity"
+            id="limiteVagasCompeticao"
             type="number"
             min="1"
             step="1"
@@ -110,9 +110,9 @@
           <span>Vagas</span>
         </div>
         <div>
-          <label for="registration-fee">Valor da inscrição</label>
+          <label for="valorInscricao">Valor da inscrição</label>
           <input
-            id="registration-fee"
+            id="valorInscricao"
             type="number"
             min="0"
             step="any"
@@ -123,26 +123,26 @@
           <span>R$</span>
         </div>
         <div class="field modality-select">
-            <label for="modality">Modalidade *</label>
+            <label for="modalidade">Modalidade *</label>
             <!-- JS: carregar as modalidades disponíveis e atualizar os campos específicos ao selecionar. -->
-            <select id="modality" name="modality" required>
+            <select id="modalidade" name="modalidade" required>
               <option value="" selected disabled>Selecionar modalidade</option>
               <option value="Urbano">Maratona Urbana</option>
               <option value="Trail Running">Trail Running</option>
             </select>
         </div>
-        <section class="specific-fields" aria-labelledby="modality-title" hidden>
+        <section class="specific-fields" aria-labelledby="tituloModalidade" hidden>
             <div class="section-heading">
-              <h3 id="modality-title"></h3>
+              <h3 id="tituloModalidade"></h3>
               <p>Campos exibidos para esta modalidade. Todos são obrigatórios.</p>
             </div>
 
-            <div class="modality-fields" id="urban-fields" hidden>
+            <div class="modality-fields" id="camposUrbanos" hidden>
               <div class="field">
-                <label for="elevation">Altimetria acumulada (m) *</label>
+                <label for="altimetriaAcumulada">Altimetria acumulada (m) *</label>
                 <input
-                  id="elevation"
-                  name="elevation"
+                  id="altimetriaAcumulada"
+                  name="altimetriaAcumulada"
                   type="number"
                   min="0"
                   step="any"
@@ -153,10 +153,10 @@
               </div>
 
               <div class="field">
-                <label for="route">Percurso Urbano (vias/ruas principais) *</label>
+                <label for="percursoUrbano">Percurso Urbano (vias/ruas principais) *</label>
                 <input
-                  id="route"
-                  name="route"
+                  id="percursoUrbano"
+                  name="percursoUrbano"
                   type="text"
                   placeholder="Informe as avenidas, ruas e vias principais"
                   required
@@ -165,10 +165,10 @@
               </div>
 
               <div class="field">
-                <label for="route-description">Descrição detalhada do trajeto *</label>
+                <label for="descricaoTrajeto">Descrição detalhada do trajeto *</label>
                 <textarea
-                  id="route-description"
-                  name="route-description"
+                  id="descricaoTrajeto"
+                  name="descricaoTrajeto"
                   rows="3"
                   placeholder="Descreva o trajeto da largada à chegada, incluindo cruzamentos, curvas, retornos e características do piso."
                   required
@@ -177,10 +177,10 @@
 
               <div class="field-pair">
                 <div class="field">
-                  <label for="start-point">Ponto de largada *</label>
+                  <label for="pontoLargada">Ponto de largada *</label>
                   <input
-                    id="start-point"
-                    name="start-point"
+                    id="pontoLargada"
+                    name="pontoLargada"
                     type="text"
                     placeholder="Informe o ponto e o endereço"
                     required
@@ -188,10 +188,10 @@
                   <small>Indique o posicionamento inicial para saída fluida.</small>
                 </div>
                 <div class="field">
-                  <label for="finish-point">Linha de chegada *</label>
+                  <label for="pontoChegada">Linha de chegada *</label>
                   <input
-                    id="finish-point"
-                    name="finish-point"
+                    id="pontoChegada"
+                    name="pontoChegada"
                     type="text"
                     placeholder="Informe o ponto e o endereço"
                     required
@@ -201,7 +201,7 @@
               </div>
             </div>
 
-            <div class="modality-fields" id="trail-fields" hidden>
+            <div class="modality-fields" id="camposTrailRunning" hidden>
               <div class="field">
                 <label for="tipoTerreno">Tipo de terreno *</label>
                 <input
@@ -264,15 +264,15 @@
             </div>
           </section>
         <p
-          id="competition-form-message"
+          id="mensagemFormularioCompeticao"
           class="form-message"
           role="status"
           aria-live="polite"
           hidden
         ></p>
         <div class="actions">
-          <button id="btLimpar" type="button">Limpar</button>
-          <button id="btCadastrar" type="button">Cadastrar Competição</button>
+          <button id="botaoLimpar" type="button">Limpar</button>
+          <button id="botaoCadastrar" type="button">Cadastrar Competição</button>
         </div>
       </form>
       <!-- JS: substituir as mensagens fixas pelo retorno da criação ou por erros de validação. -->

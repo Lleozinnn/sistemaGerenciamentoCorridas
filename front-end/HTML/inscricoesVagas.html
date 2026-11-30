@@ -46,7 +46,7 @@
     </div>
   </header>
 
-  <main class="screen screen--wide" id="capacity-dashboard">
+  <main class="screen screen--wide" id="painelVagas">
     <div class="screen-heading">
       <h1>Inscrições e vagas</h1>
       <p>Acompanhe a adesão dos atletas e a capacidade disponível da competição em tempo real.</p>
@@ -54,30 +54,30 @@
 
     <div class="columns-layout capacity-layout">
       <section class="panel capacity-main">
-        <label class="sr-only" for="capacity-competition">Competição</label>
-        <select id="capacity-competition">
+        <label class="sr-only" for="seletorCompeticaoVagas">Competição</label>
+        <select id="seletorCompeticaoVagas">
           <option value="">Selecione uma competição</option>
         </select>
-        <h2 id="capacity-name">Selecione uma competição</h2>
-        <p id="capacity-modality"></p>
-        <strong class="capacity-count" id="capacity-count">0 / 0 inscritos</strong>
-        <p id="capacity-summary">A ocupação será exibida após selecionar uma competição.</p>
+        <h2 id="nomeCompeticaoVagas">Selecione uma competição</h2>
+        <p id="modalidadeCompeticaoVagas"></p>
+        <strong class="capacity-count" id="quantidadeInscritosVagas">0 / 0 inscritos</strong>
+        <p id="resumoOcupacaoVagas">A ocupação será exibida após selecionar uma competição.</p>
         <div class="progress-track" role="progressbar" aria-label="Ocupação de vagas" aria-valuemin="0"
           aria-valuemax="100" aria-valuenow="0">
-          <span id="capacity-progress"></span>
+          <span id="barraProgressoVagas"></span>
         </div>
-        <p class="capacity-message" id="capacity-message">Selecione uma competição para acompanhar as vagas.</p>
+        <p class="capacity-message" id="mensagemVagas">Selecione uma competição para acompanhar as vagas.</p>
       </section>
 
       <aside class="side-stack">
-        <section class="status-card status-card--ok" id="capacity-status-card">
+        <section class="status-card status-card--ok" id="cartaoStatusCompeticao">
           <h2>Status da prova</h2>
-          <span class="status-pill" id="capacity-status">Não selecionada</span>
-          <p id="capacity-status-description">Selecione uma competição para consultar seu status.</p>
+          <span class="status-pill" id="statusVagas">Não selecionada</span>
+          <p id="descricaoStatusCompeticao">Selecione uma competição para consultar seu status.</p>
         </section>
         <section class="panel update-panel">
           <h2>Atualização automática</h2>
-          <p>Última atualização: <time id="capacity-updated-at">--:--:--</time></p>
+          <p>Última atualização: <time id="horarioAtualizacao">--:--:--</time></p>
           <small>Contagem e status acompanham as inscrições confirmadas, sem atualização manual.</small>
         </section>
       </aside>
@@ -98,7 +98,7 @@
               <th>Status</th>
             </tr>
           </thead>
-          <tbody id="capacity-registrations"></tbody>
+          <tbody id="tabelaInscricoesCompeticao"></tbody>
         </table>
       </div>
     </section>

@@ -50,14 +50,14 @@
     </div>
 
     <!-- JS: aplicar o texto e a modalidade selecionada à consulta. -->
-    <form class="filter-panel filter-panel--inline" id="competition-filter-form" action="">
+    <form class="filter-panel filter-panel--inline" id="formularioFiltroCompeticoes" action="">
       <div class="filter-field">
-        <label for="competition-search">Pesquisar competição</label>
-        <input id="competition-search" type="search" placeholder="Nome da competição" />
+        <label for="pesquisaCompeticao">Pesquisar competição</label>
+        <input id="pesquisaCompeticao" type="search" placeholder="Nome da competição" />
       </div>
       <div class="filter-field">
-        <label for="competition-modality">Modalidade</label>
-        <select id="competition-modality">
+        <label for="modalidadeCompeticao">Modalidade</label>
+        <select id="modalidadeCompeticao">
           <option value="">Todas as modalidades</option>
           <option value="Urbano">Maratona Urbana</option>
           <option value="Trail Running">Trail Running</option>
@@ -65,14 +65,14 @@
       </div>
       <button class="button button--primary" type="submit">Pesquisar</button>
       <a class="button button--secondary" href="consultarCompeticoes.html">Limpar filtros</a>
-      <p class="filter-caption" id="competition-filter-caption">Nenhum filtro aplicado</p>
+      <p class="filter-caption" id="legendaFiltroCompeticoes">Nenhum filtro aplicado</p>
     </form>
 
     <section class="table-card">
       <div class="card-heading">
         <div>
           <h2>Competições encontradas</h2>
-          <p id="competicoes-caption">Carregando competições...</p>
+          <p id="legendaCompeticoes">Carregando competições...</p>
         </div>
       </div>
       <div class="tabela-competicoes">
@@ -86,10 +86,10 @@
               <th>Ações</th>
             </tr>
           </thead>
-          <tbody id="tabela-competicoes"></tbody>
+          <tbody id="tabelaCompeticoes"></tbody>
         </table>
       </div>
-      <div class="table-footer"><span id="competicoes-footer"></span></div>
+      <div class="table-footer"><span id="rodapeCompeticoes"></span></div>
     </section>
   </main>
   <script type="module" src="/front-end/JS/consultarCompeticoesView.js"></script>

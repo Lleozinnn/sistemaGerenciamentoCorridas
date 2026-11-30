@@ -4,38 +4,38 @@ import { CompeticaoController } from "../../controllers/competicaoController.js"
 
 // Instancie aqui todos os elementos html da página que irá utilizar para manipular.
 
-const inNomeCompeticao = document.querySelector("#competition-name");
-const inLocalCompeticao = document.querySelector("#competition-location");
-const inDataHorario = document.querySelector("#competition-date");
-const inDistancia = document.querySelector("#competition-distance");
-const inNumeroMaximoVagas = document.querySelector("#competition-capacity");
-const inValorInscricao = document.querySelector("#registration-fee");
-const selectModalidade = document.querySelector("#modality");
-const inAltimetriaAcumulada = document.querySelector("#elevation");
-const inPercursoUrbano = document.querySelector("#route");
-const areaDescricaoTrajeto = document.querySelector("#route-description");
-const inPontoLargada = document.querySelector("#start-point");
-const inLinhaChegada = document.querySelector("#finish-point");
-const inTipoTerreno = document.querySelector("#tipoTerreno");
-const inNivelDificuldade = document.querySelector("#nivelDificuldade");
-const inQuantidadeCheckpoints = document.querySelector("#quantidadeCheckpoints");
-const areaLocalizacaoCheckpoints = document.querySelector("#localizacaoCheckpoints");
-const inTipoProva = document.querySelector("#tipoProva");
+const campoNomeCompeticao = document.querySelector("#nomeCompeticao");
+const campoLocalCompeticao = document.querySelector("#localCompeticao");
+const campoDataHorario = document.querySelector("#dataHorarioCompeticao");
+const campoDistancia = document.querySelector("#distanciaCompeticao");
+const campoLimiteVagas = document.querySelector("#limiteVagasCompeticao");
+const campoValorInscricao = document.querySelector("#valorInscricao");
+const seletorModalidade = document.querySelector("#modalidade");
+const campoAltimetriaAcumulada = document.querySelector("#altimetriaAcumulada");
+const campoPercursoUrbano = document.querySelector("#percursoUrbano");
+const campoDescricaoTrajeto = document.querySelector("#descricaoTrajeto");
+const campoPontoLargada = document.querySelector("#pontoLargada");
+const campoPontoChegada = document.querySelector("#pontoChegada");
+const campoTipoTerreno = document.querySelector("#tipoTerreno");
+const campoNivelDificuldade = document.querySelector("#nivelDificuldade");
+const campoQuantidadeCheckpoints = document.querySelector("#quantidadeCheckpoints");
+const campoLocalizacaoCheckpoints = document.querySelector("#localizacaoCheckpoints");
+const campoTipoProva = document.querySelector("#tipoProva");
 const secaoCamposEspecificos = document.querySelector(".specific-fields");
-const tituloModalidade = document.querySelector("#modality-title");
-const camposUrbanos = document.querySelector("#urban-fields");
-const camposTrail = document.querySelector("#trail-fields");
-const formCadastro = document.querySelector("main form");
-const mensagemFormulario = document.querySelector("#competition-form-message");
-const btLimpar = document.querySelector("#btLimpar");
-const btCadastrar = document.querySelector("#btCadastrar");
+const tituloModalidade = document.querySelector("#tituloModalidade");
+const camposUrbanos = document.querySelector("#camposUrbanos");
+const camposTrail = document.querySelector("#camposTrailRunning");
+const formularioCadastroCompeticao = document.querySelector("main form");
+const mensagemFormulario = document.querySelector("#mensagemFormularioCompeticao");
+const botaoLimpar = document.querySelector("#botaoLimpar");
+const botaoCadastrar = document.querySelector("#botaoCadastrar");
 
 const competicaoController = new CompeticaoController();
 
 function atualizarCamposModalidade() {
     // Lógica de solicitar campos diferentes de acordo com a modalidade selecionada.
 
-    const modalidade = selectModalidade.value;
+    const modalidade = seletorModalidade.value;
     const mostrarCamposUrbanos = modalidade === "Urbano";
     const mostrarCamposTrail = modalidade === "Trail Running";
 
@@ -52,18 +52,18 @@ function atualizarCamposModalidade() {
     });
 }
 
-selectModalidade.addEventListener("change", atualizarCamposModalidade);
+seletorModalidade.addEventListener("change", atualizarCamposModalidade);
 
 atualizarCamposModalidade();
 
 function validarCadastro() {
-    const nomeCompeticao = inNomeCompeticao.value.trim();
-    const localCompeticao = inLocalCompeticao.value.trim();
-    const distancia = Number(inDistancia.value);
-    const numeroMaximoVagas = Number(inNumeroMaximoVagas.value);
-    const valorInscricao = Number(inValorInscricao.value);
-    const modalidade = selectModalidade.value;
-    const dataHorario = new Date(inDataHorario.value);
+    const nomeCompeticao = campoNomeCompeticao.value.trim();
+    const localCompeticao = campoLocalCompeticao.value.trim();
+    const distancia = Number(campoDistancia.value);
+    const numeroMaximoVagas = Number(campoLimiteVagas.value);
+    const valorInscricao = Number(campoValorInscricao.value);
+    const modalidade = seletorModalidade.value;
+    const dataHorario = new Date(campoDataHorario.value);
     function exibirErro(mensagem, campo) {
         mensagemFormulario.textContent = mensagem;
         mensagemFormulario.className = "form-message form-message--error";
@@ -73,125 +73,125 @@ function validarCadastro() {
     let opcoesModalidade;
 
     if (nomeCompeticao === "") {
-        exibirErro("Informe o nome da competição.", inNomeCompeticao);
+        exibirErro("Informe o nome da competição.", campoNomeCompeticao);
     } else if (localCompeticao === "") {
-        exibirErro("Informe o local da competição.", inLocalCompeticao);
+        exibirErro("Informe o local da competição.", campoLocalCompeticao);
     } else if (
-        inDataHorario.value === "" ||
+        campoDataHorario.value === "" ||
         Number.isNaN(dataHorario.getTime()) ||
         dataHorario <= new Date()
     ) {
         exibirErro(
             "Informe uma data e horário posteriores ao momento atual.",
-            inDataHorario,
+            campoDataHorario,
         );
     } else if (
-        inDistancia.value === "" ||
+        campoDistancia.value === "" ||
         !Number.isFinite(distancia) ||
         distancia <= 0
     ) {
-        exibirErro("Informe uma distância maior que zero.", inDistancia);
+        exibirErro("Informe uma distância maior que zero.", campoDistancia);
     } else if (
-        inNumeroMaximoVagas.value === "" ||
+        campoLimiteVagas.value === "" ||
         !Number.isInteger(numeroMaximoVagas) ||
         numeroMaximoVagas <= 0
     ) {
         exibirErro(
             "Informe um número inteiro de vagas maior que zero.",
-            inNumeroMaximoVagas,
+            campoLimiteVagas,
         );
     } else if (
-        inValorInscricao.value === "" ||
+        campoValorInscricao.value === "" ||
         !Number.isFinite(valorInscricao) ||
         valorInscricao < 0
     ) {
         exibirErro(
             "Informe um valor de inscrição igual ou maior que zero.",
-            inValorInscricao,
+            campoValorInscricao,
         );
     } else if (modalidade === "") {
-        exibirErro("Selecione uma modalidade.", selectModalidade);
+        exibirErro("Selecione uma modalidade.", seletorModalidade);
     } else {
         let opcoesModalidade;
 
         if (modalidade === "Urbano") {
-            const altimetriaAcumulada = Number(inAltimetriaAcumulada.value);
+            const altimetriaAcumulada = Number(campoAltimetriaAcumulada.value);
 
             if (
-                inAltimetriaAcumulada.value === "" ||
+                campoAltimetriaAcumulada.value === "" ||
                 !Number.isFinite(altimetriaAcumulada) ||
                 altimetriaAcumulada < 0
             ) {
                 exibirErro(
                     "Informe uma altimetria igual ou maior que zero.",
-                    inAltimetriaAcumulada,
+                    campoAltimetriaAcumulada,
                 );
-            } else if (inPercursoUrbano.value.trim() === "") {
-                exibirErro("Informe o percurso urbano.", inPercursoUrbano);
-            } else if (areaDescricaoTrajeto.value.trim() === "") {
+            } else if (campoPercursoUrbano.value.trim() === "") {
+                exibirErro("Informe o percurso urbano.", campoPercursoUrbano);
+            } else if (campoDescricaoTrajeto.value.trim() === "") {
                 exibirErro(
                     "Informe a descrição detalhada do trajeto.",
-                    areaDescricaoTrajeto,
+                    campoDescricaoTrajeto,
                 );
-            } else if (inPontoLargada.value.trim() === "") {
-                exibirErro("Informe o ponto de largada.", inPontoLargada);
-            } else if (inLinhaChegada.value.trim() === "") {
-                exibirErro("Informe a linha de chegada.", inLinhaChegada);
+            } else if (campoPontoLargada.value.trim() === "") {
+                exibirErro("Informe o ponto de largada.", campoPontoLargada);
+            } else if (campoPontoChegada.value.trim() === "") {
+                exibirErro("Informe a linha de chegada.", campoPontoChegada);
             } else {
                 opcoesModalidade = {
                     altimetria: altimetriaAcumulada,
-                    percursoUrbano: inPercursoUrbano.value.trim(),
-                    descricaoTrajeto: areaDescricaoTrajeto.value.trim(),
+                    percursoUrbano: campoPercursoUrbano.value.trim(),
+                    descricaoTrajeto: campoDescricaoTrajeto.value.trim(),
                     pontosLargadaChegada:
-                        `Largada: ${inPontoLargada.value.trim()}; ` +
-                        `Chegada: ${inLinhaChegada.value.trim()}`,
+                        `Largada: ${campoPontoLargada.value.trim()}; ` +
+                        `Chegada: ${campoPontoChegada.value.trim()}`,
                 };
             }
         } else if (modalidade === "Trail Running") {
-            if (inTipoTerreno.value.trim() === "") {
-                exibirErro("Informe o tipo de terreno.", inTipoTerreno);
-            } else if (inNivelDificuldade.value.trim() === "") {
-                exibirErro("Informe o nível de dificuldade.", inNivelDificuldade);
+            if (campoTipoTerreno.value.trim() === "") {
+                exibirErro("Informe o tipo de terreno.", campoTipoTerreno);
+            } else if (campoNivelDificuldade.value.trim() === "") {
+                exibirErro("Informe o nível de dificuldade.", campoNivelDificuldade);
             } else {
                 const quantidadeCheckpoints =
-                    Number(inQuantidadeCheckpoints.value);
+                    Number(campoQuantidadeCheckpoints.value);
 
                 if (
-                    inQuantidadeCheckpoints.value === "" ||
+                    campoQuantidadeCheckpoints.value === "" ||
                     !Number.isInteger(quantidadeCheckpoints) ||
                     quantidadeCheckpoints <= 0
                 ) {
                     exibirErro(
                         "Informe uma quantidade inteira de checkpoints maior que zero.",
-                        inQuantidadeCheckpoints,
+                        campoQuantidadeCheckpoints,
                     );
-                } else if (areaLocalizacaoCheckpoints.value.trim() === "") {
+                } else if (campoLocalizacaoCheckpoints.value.trim() === "") {
                     exibirErro(
                         "Informe a localização dos checkpoints.",
-                        areaLocalizacaoCheckpoints,
+                        campoLocalizacaoCheckpoints,
                     );
-                } else if (inTipoProva.value.trim() === "") {
-                    exibirErro("Informe o tipo de prova.", inTipoProva);
+                } else if (campoTipoProva.value.trim() === "") {
+                    exibirErro("Informe o tipo de prova.", campoTipoProva);
                 } else {
                     opcoesModalidade = {
-                        tipoTerreno: inTipoTerreno.value.trim(),
-                        nivelDificuldade: inNivelDificuldade.value.trim(),
+                        tipoTerreno: campoTipoTerreno.value.trim(),
+                        nivelDificuldade: campoNivelDificuldade.value.trim(),
                         quantidadeCheckpoints,
                         localizacaoCheckpoints:
-                            areaLocalizacaoCheckpoints.value.trim(),
-                        tipoProva: inTipoProva.value.trim(),
+                            campoLocalizacaoCheckpoints.value.trim(),
+                        tipoProva: campoTipoProva.value.trim(),
                     };
                 }
             }
         } else {
-            exibirErro("Selecione uma modalidade válida.", selectModalidade);
+            exibirErro("Selecione uma modalidade válida.", seletorModalidade);
         }
 
         if (opcoesModalidade) {
             return {
                 nomeCompeticao,
                 localCompeticao,
-                dataHorario: inDataHorario.value,
+                dataHorario: campoDataHorario.value,
                 distancia,
                 numeroMaximoVagas,
                 valorInscricao,
@@ -227,16 +227,16 @@ function cadastrar() {
         mensagemFormulario.hidden = false;
 
         if (resultado.tipo === "SUCESSO") {
-            formCadastro.reset();
+            formularioCadastroCompeticao.reset();
             atualizarCamposModalidade();
         }
     }
 }
 
-btCadastrar.addEventListener("click", cadastrar);
+botaoCadastrar.addEventListener("click", cadastrar);
 
-btLimpar.addEventListener("click", () => {
-    formCadastro.reset();
+botaoLimpar.addEventListener("click", () => {
+    formularioCadastroCompeticao.reset();
     atualizarCamposModalidade();
     mensagemFormulario.textContent = "";
     mensagemFormulario.hidden = true;

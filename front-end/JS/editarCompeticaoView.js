@@ -2,21 +2,21 @@
 
 import { CompeticaoController } from "../../controllers/competicaoController.js";
 
-const formEdicaoCompeticao = document.querySelector("#competition-edit-form");
-const inNomeCompeticao = document.querySelector("#competition-name");
-const inLocalCompeticao = document.querySelector("#competition-location");
-const inDataHorario = document.querySelector("#competition-date");
-const inDistancia = document.querySelector("#competition-distance");
-const inNumeroMaximoVagas = document.querySelector("#competition-capacity");
-const inValorInscricao = document.querySelector("#registration-fee");
-const inModalidade = document.querySelector("#competition-modality");
-const inStatusCompeticao = document.querySelector("#competition-status");
-const btExcluirCompeticao = document.querySelector("#delete-competition");
-const mensagemEdicao = document.querySelector("#competition-edit-message");
-const paginaEdicao = document.querySelector("#competition-edit-page");
-const mensagemErroPagina = document.querySelector("#competition-edit-error");
+const formularioEdicaoCompeticao = document.querySelector("#formularioEdicaoCompeticao");
+const campoNomeCompeticao = document.querySelector("#nomeCompeticao");
+const campoLocalCompeticao = document.querySelector("#localCompeticao");
+const campoDataHorario = document.querySelector("#dataHorarioCompeticao");
+const campoDistancia = document.querySelector("#distanciaCompeticao");
+const campoLimiteVagas = document.querySelector("#limiteVagasCompeticao");
+const campoValorInscricao = document.querySelector("#valorInscricao");
+const campoModalidade = document.querySelector("#modalidadeCompeticao");
+const campoStatusCompeticao = document.querySelector("#statusCompeticao");
+const botaoExcluirCompeticao = document.querySelector("#botaoExcluirCompeticao");
+const mensagemEdicao = document.querySelector("#mensagemEdicaoCompeticao");
+const paginaEdicao = document.querySelector("#paginaEdicaoCompeticao");
+const mensagemErroPagina = document.querySelector("#erroEdicaoCompeticao");
 const textoErroPagina = document.querySelector(
-    "#competition-edit-error-message",
+    "#mensagemErroEdicaoCompeticao",
 );
 
 const competicaoController = new CompeticaoController();
@@ -35,12 +35,12 @@ function exibirErroPagina(mensagem) {
     mensagemErroPagina.hidden = false;
 }
 
-const idInformado = new URLSearchParams(window.location.search).get("id");
-const idCompeticao = Number(idInformado);
+const identificadorInformado = new URLSearchParams(window.location.search).get("id");
+const idCompeticao = Number(identificadorInformado);
 
 if (
-    idInformado === null ||
-    idInformado.trim() === "" ||
+    identificadorInformado === null ||
+    identificadorInformado.trim() === "" ||
     !Number.isSafeInteger(idCompeticao) ||
     idCompeticao <= 0
 ) {
@@ -54,64 +54,64 @@ if (
     } else {
         const competicao = resultadoBusca.competicao;
         paginaEdicao.hidden = false;
-        inNomeCompeticao.value = competicao.nome;
-        inLocalCompeticao.value = competicao.local;
-        inDataHorario.value = competicao.dataHorario;
-        inDistancia.value = competicao.distanciaKm;
-        inNumeroMaximoVagas.value = competicao.limiteVagas;
-        inValorInscricao.value = competicao.valorInscricao;
-        inStatusCompeticao.value = competicao.status;
-        inModalidade.value =
+        campoNomeCompeticao.value = competicao.nome;
+        campoLocalCompeticao.value = competicao.local;
+        campoDataHorario.value = competicao.dataHorario;
+        campoDistancia.value = competicao.distanciaKm;
+        campoLimiteVagas.value = competicao.limiteVagas;
+        campoValorInscricao.value = competicao.valorInscricao;
+        campoStatusCompeticao.value = competicao.status;
+        campoModalidade.value =
             competicao.modalidade === "Urbano"
                 ? "Maratona Urbana"
                 : competicao.modalidade;
 
-        formEdicaoCompeticao.addEventListener("submit", (event) => {
-            event.preventDefault();
+        formularioEdicaoCompeticao.addEventListener("submit", (evento) => {
+            evento.preventDefault();
 
-            const nome = inNomeCompeticao.value.trim();
-            const local = inLocalCompeticao.value.trim();
-            const dataHorario = inDataHorario.value;
-            const distancia = Number(inDistancia.value);
-            const numeroMaximoVagas = Number(inNumeroMaximoVagas.value);
-            const valorInscricao = Number(inValorInscricao.value);
-            const status = inStatusCompeticao.value.trim();
+            const nome = campoNomeCompeticao.value.trim();
+            const local = campoLocalCompeticao.value.trim();
+            const dataHorario = campoDataHorario.value;
+            const distancia = Number(campoDistancia.value);
+            const numeroMaximoVagas = Number(campoLimiteVagas.value);
+            const valorInscricao = Number(campoValorInscricao.value);
+            const status = campoStatusCompeticao.value.trim();
 
             let formularioValido = true;
 
             if (!nome) {
                 exibirMensagemEdicao("ERRO", "Informe o nome da competição.");
-                inNomeCompeticao.focus();
+                campoNomeCompeticao.focus();
                 formularioValido = false;
             } else if (!local) {
                 exibirMensagemEdicao("ERRO", "Informe o local da competição.");
-                inLocalCompeticao.focus();
+                campoLocalCompeticao.focus();
                 formularioValido = false;
             } else if (!dataHorario || Number.isNaN(new Date(dataHorario).getTime())) {
                 exibirMensagemEdicao("ERRO", "Informe uma data e horário válidos.");
-                inDataHorario.focus();
+                campoDataHorario.focus();
                 formularioValido = false;
             } else if (!Number.isFinite(distancia) || distancia <= 0) {
                 exibirMensagemEdicao("ERRO", "Informe uma distância maior que zero.");
-                inDistancia.focus();
+                campoDistancia.focus();
                 formularioValido = false;
             } else if (!Number.isInteger(numeroMaximoVagas) || numeroMaximoVagas <= 0) {
                 exibirMensagemEdicao(
                     "ERRO",
                     "Informe um número inteiro de vagas maior que zero.",
                 );
-                inNumeroMaximoVagas.focus();
+                campoLimiteVagas.focus();
                 formularioValido = false;
             } else if (!Number.isFinite(valorInscricao) || valorInscricao < 0) {
                 exibirMensagemEdicao(
                     "ERRO",
                     "Informe um valor de inscrição igual ou maior que zero.",
                 );
-                inValorInscricao.focus();
+                campoValorInscricao.focus();
                 formularioValido = false;
             } else if (!status) {
                 exibirMensagemEdicao("ERRO", "Informe o status da competição.");
-                inStatusCompeticao.focus();
+                campoStatusCompeticao.focus();
                 formularioValido = false;
             }
 
@@ -133,7 +133,7 @@ if (
             }
         });
 
-        btExcluirCompeticao.addEventListener("click", () => {
+        botaoExcluirCompeticao.addEventListener("click", () => {
             if (window.confirm("Tem certeza de que deseja excluir esta competição?")) {
                 const resultadoExclusao =
                     competicaoController.excluirCompeticao(idCompeticao);

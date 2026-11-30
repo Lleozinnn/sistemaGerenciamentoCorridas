@@ -1,13 +1,13 @@
 import { CompeticaoController } from "../../controllers/competicaoController.js";
 
 const competicaoController = new CompeticaoController();
-const tabelaCompeticoes = document.querySelector("#tabela-competicoes");
-const legendaCompeticoes = document.querySelector("#competicoes-caption");
-const resumoCompeticoes = document.querySelector("#competicoes-footer");
-const formularioFiltro = document.querySelector("#competition-filter-form");
-const campoPesquisa = document.querySelector("#competition-search");
-const seletorModalidade = document.querySelector("#competition-modality");
-const legendaFiltro = document.querySelector("#competition-filter-caption");
+const tabelaCompeticoes = document.querySelector("#tabelaCompeticoes");
+const legendaCompeticoes = document.querySelector("#legendaCompeticoes");
+const resumoCompeticoes = document.querySelector("#rodapeCompeticoes");
+const formularioFiltro = document.querySelector("#formularioFiltroCompeticoes");
+const campoPesquisa = document.querySelector("#pesquisaCompeticao");
+const seletorModalidade = document.querySelector("#modalidadeCompeticao");
+const legendaFiltro = document.querySelector("#legendaFiltroCompeticoes");
 const competicoes = competicaoController.listarCompeticoes();
 
 function criarListaDetalhes(detalhes) {
@@ -201,8 +201,8 @@ function filtrarCompeticoes() {
     renderizarCompeticoes(competicoesFiltradas);
 }
 
-formularioFiltro.addEventListener("submit", (event) => {
-    event.preventDefault();
+formularioFiltro.addEventListener("submit", (evento) => {
+    evento.preventDefault();
     filtrarCompeticoes();
 });
 

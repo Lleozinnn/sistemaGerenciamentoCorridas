@@ -9,7 +9,7 @@ export class ErroValidacaoInscricao extends Error {
 }
 
 export class Competicao {
-    static #qtCompeticoes = 0;
+    static #quantidadeCompeticoes = 0;
     #id;
     #nome;
     #local;
@@ -31,8 +31,8 @@ export class Competicao {
         this.#atletasInscritos = [];
         this.#id = Number.isSafeInteger(Number(id)) && Number(id) > 0
             ? Number(id)
-            : ++Competicao.#qtCompeticoes;
-        Competicao.#qtCompeticoes = Math.max(Competicao.#qtCompeticoes, this.#id);
+            : ++Competicao.#quantidadeCompeticoes;
+        Competicao.#quantidadeCompeticoes = Math.max(Competicao.#quantidadeCompeticoes, this.#id);
         this.atualizarStatusCompeticao();
     }
     get id() {
@@ -112,8 +112,8 @@ export class Competicao {
 
         let relatorio = `Relatório de Atletas Inscritos na Competição: ${this.#nome}\n`;
         relatorio += "--------------------------------------------------\n";
-        this.#atletasInscritos.forEach((atleta, index) => {
-            relatorio += `${index + 1}. Nome: ${atleta.nome}, CPF: ${atleta.cpf}, Modalidade: ${atleta.modalidade}\n`;
+        this.#atletasInscritos.forEach((atleta, indice) => {
+            relatorio += `${indice + 1}. Nome: ${atleta.nome}, CPF: ${atleta.cpf}, Modalidade: ${atleta.modalidade}\n`;
         });
         relatorio += "--------------------------------------------------\n";
         relatorio += `Total de Atletas Inscritos: ${this.#atletasInscritos.length}\n`;
@@ -122,7 +122,7 @@ export class Competicao {
     }
     inscreverAtleta (atleta) {
         if (atleta instanceof Atleta) {
-            const jaInscrito = this.#atletasInscritos.find(atletaInscr => atletaInscr.cpf == atleta.cpf);
+            const jaInscrito = this.#atletasInscritos.find(atletaInscrito => atletaInscrito.cpf == atleta.cpf);
             if (jaInscrito == undefined) {
                 this.#atletasInscritos.push(atleta);
                 return true;

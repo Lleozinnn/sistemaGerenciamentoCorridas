@@ -1,44 +1,44 @@
 import { CompeticaoController } from '../../controllers/competicaoController.js';
 import { AtletaController } from '../../controllers/atletaController.js';
 
-class RelatoriosView {
+class VisualizacaoRelatorios {
     #competicaoController;
     #atletaController;
-    #selectCompeticao;
-    #btnGerarGeral;
-    #containerGeral;
-    #containerCompeticao;
+    #seletorCompeticaoRelatorio;
+    #botaoGerarRelatorioGeral;
+    #conteinerRelatorioGeral;
+    #conteinerRelatorioCompeticao;
 
     constructor() {
         this.#competicaoController = new CompeticaoController();
         this.#atletaController = new AtletaController();
 
-        this.#selectCompeticao = document.getElementById('selectCompeticao');
-        this.#btnGerarGeral = document.getElementById('btnRelatorioGeral');
-        this.#containerGeral = document.getElementById('relatorioGeralContainer');
-        this.#containerCompeticao = document.getElementById('relatorioCompeticaoContainer');
+        this.#seletorCompeticaoRelatorio = document.getElementById('seletorCompeticaoRelatorio');
+        this.#botaoGerarRelatorioGeral = document.getElementById('botaoRelatorioGeral');
+        this.#conteinerRelatorioGeral = document.getElementById('conteinerRelatorioGeral');
+        this.#conteinerRelatorioCompeticao = document.getElementById('conteinerRelatorioCompeticao');
 
         this.#inicializar();
     }
 
     #inicializar() {
-        this.#carregarSelectCompeticoes();
+        this.#carregarSeletorCompeticoes();
         this.#gerarRelatorioGeral();
 
-        this.#selectCompeticao?.addEventListener('change', (evento) => {
-            const competicaoId = evento.target.value;
+        this.#seletorCompeticaoRelatorio?.addEventListener('change', (evento) => {
+            const idCompeticao = evento.target.value;
 
-            if (competicaoId) {
-                this.#gerarRelatorioPorCompeticao(competicaoId);
-            } else if (this.#containerCompeticao) {
-                this.#containerCompeticao.innerHTML =
+            if (idCompeticao) {
+                this.#gerarRelatorioPorCompeticao(idCompeticao);
+            } else if (this.#conteinerRelatorioCompeticao) {
+                this.#conteinerRelatorioCompeticao.innerHTML =
                     '<p>Selecione uma competição para visualizar o relatório.</p>';
             }
         });
 
-        this.#btnGerarGeral?.addEventListener('click', () => {
-            const competicaoSelecionada = this.#selectCompeticao?.value || '';
-            this.#carregarSelectCompeticoes(competicaoSelecionada);
+        this.#botaoGerarRelatorioGeral?.addEventListener('click', () => {
+            const competicaoSelecionada = this.#seletorCompeticaoRelatorio?.value || '';
+            this.#carregarSeletorCompeticoes(competicaoSelecionada);
             this.#gerarRelatorioGeral();
 
             if (competicaoSelecionada) {
@@ -65,7 +65,7 @@ class RelatoriosView {
             ? this.#competicaoController.listarCompeticoes()
             : [];
 
-        const atletasController = typeof this.#atletaController.listarAtletas === 'function'
+        const atletasDoController = typeof this.#atletaController.listarAtletas === 'function'
             ? this.#atletaController.listarAtletas()
             : [];
 
@@ -75,7 +75,7 @@ class RelatoriosView {
 
         const atletas = atletasSalvos.length > 0
             ? atletasSalvos
-            : (Array.isArray(atletasController) ? atletasController : []);
+            : (Array.isArray(atletasDoController) ? atletasDoController : []);
 
         const competicoes = fonteCompeticoes.map((competicao) => {
             const competicaoResumo = Array.isArray(competicoesResumo)
@@ -196,32 +196,32 @@ class RelatoriosView {
         return `${this.#escaparHtml(competicao.distanciaKm)} km`;
     }
 
-    #calcularIdade(dtNascimento) {
-        if (!dtNascimento) {
+    #calcularIdade(dataNascimentoAtleta) {
+        if (!dataNascimentoAtleta) {
             return '-';
         }
 
-        const dataTexto = String(dtNascimento).trim();
+        const dataEmTexto = String(dataNascimentoAtleta).trim();
         let dataNascimento;
-        let partesData = dataTexto.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        let componentesData = dataEmTexto.match(/^(\d{4})-(\d{2})-(\d{2})/);
 
-        if (partesData) {
+        if (componentesData) {
             dataNascimento = new Date(
-                Number(partesData[1]),
-                Number(partesData[2]) - 1,
-                Number(partesData[3])
+                Number(componentesData[1]),
+                Number(componentesData[2]) - 1,
+                Number(componentesData[3])
             );
         } else {
-            partesData = dataTexto.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+            componentesData = dataEmTexto.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
 
-            if (partesData) {
+            if (componentesData) {
                 dataNascimento = new Date(
-                    Number(partesData[3]),
-                    Number(partesData[2]) - 1,
-                    Number(partesData[1])
+                    Number(componentesData[3]),
+                    Number(componentesData[2]) - 1,
+                    Number(componentesData[1])
                 );
             } else {
-                dataNascimento = new Date(dataTexto);
+                dataNascimento = new Date(dataEmTexto);
             }
         }
 
@@ -249,13 +249,13 @@ class RelatoriosView {
         return idade >= 0 ? idade : '-';
     }
 
-    #carregarSelectCompeticoes(competicaoSelecionada = '') {
-        if (!this.#selectCompeticao) {
+    #carregarSeletorCompeticoes(competicaoSelecionada = '') {
+        if (!this.#seletorCompeticaoRelatorio) {
             return;
         }
 
         const { competicoes } = this.#obterDados();
-        this.#selectCompeticao.innerHTML = '<option value="">Selecione uma competição...</option>';
+        this.#seletorCompeticaoRelatorio.innerHTML = '<option value="">Selecione uma competição...</option>';
 
         competicoes.forEach((competicao, indice) => {
             const identificador = competicao.id ?? indice;
@@ -266,12 +266,12 @@ class RelatoriosView {
             opcao.value = String(identificador);
             opcao.textContent = `${nome} (${modalidade})`;
             opcao.selected = String(identificador) === String(competicaoSelecionada);
-            this.#selectCompeticao.appendChild(opcao);
+            this.#seletorCompeticaoRelatorio.appendChild(opcao);
         });
     }
 
     #gerarRelatorioGeral() {
-        if (!this.#containerGeral) {
+        if (!this.#conteinerRelatorioGeral) {
             return;
         }
 
@@ -282,23 +282,23 @@ class RelatoriosView {
         let totalInscricoes = 0;
         let totalLimiteVagas = 0;
         let totalVagasDisponiveis = 0;
-        let competicoesUrbano = 0;
-        let competicoesTrail = 0;
+        let competicoesUrbanas = 0;
+        let competicoesTrailRunning = 0;
 
         competicoes.forEach((competicao) => {
-            const numeroInscritos = this.#calcularInscritos(competicao);
+            const quantidadeInscritos = this.#calcularInscritos(competicao);
             const limiteVagas = this.#obterLimiteVagas(competicao);
-            const vagasDisponiveis = Math.max(0, limiteVagas - numeroInscritos);
+            const vagasDisponiveis = Math.max(0, limiteVagas - quantidadeInscritos);
 
-            totalInscricoes += numeroInscritos;
+            totalInscricoes += quantidadeInscritos;
             totalLimiteVagas += limiteVagas;
             totalVagasDisponiveis += vagasDisponiveis;
 
             const modalidade = String(competicao.modalidade || '').toLowerCase();
             if (modalidade.includes('trail')) {
-                competicoesTrail += 1;
+                competicoesTrailRunning += 1;
             } else if (modalidade.includes('urbano')) {
-                competicoesUrbano += 1;
+                competicoesUrbanas += 1;
             }
         });
 
@@ -306,7 +306,7 @@ class RelatoriosView {
             ? ((totalInscricoes / totalLimiteVagas) * 100).toFixed(1)
             : '0.0';
 
-        this.#containerGeral.innerHTML = `
+        this.#conteinerRelatorioGeral.innerHTML = `
             <div class="relatorioCard relatorioGeral">
                 <h2>Relatório Geral das Competições</h2>
                 <div class="resumoMetricas">
@@ -316,11 +316,11 @@ class RelatoriosView {
                     </div>
                     <div class="metrica">
                         <strong>Modalidade Urbana:</strong>
-                        <span>${competicoesUrbano}</span>
+                        <span>${competicoesUrbanas}</span>
                     </div>
                     <div class="metrica">
                         <strong>Modalidade Trail Running:</strong>
-                        <span>${competicoesTrail}</span>
+                        <span>${competicoesTrailRunning}</span>
                     </div>
                     <div class="metrica">
                         <strong>Atletas Cadastrados:</strong>
@@ -357,9 +357,9 @@ class RelatoriosView {
             const dataHorario = this.#escaparHtml(this.#formatarDataHorario(competicao));
             const local = this.#escaparHtml(competicao.local || '-');
             const distancia = this.#formatarDistancia(competicao);
-            const numeroInscritos = this.#calcularInscritos(competicao);
+            const quantidadeInscritos = this.#calcularInscritos(competicao);
             const limiteVagas = this.#obterLimiteVagas(competicao);
-            const vagasDisponiveis = Math.max(0, limiteVagas - numeroInscritos);
+            const vagasDisponiveis = Math.max(0, limiteVagas - quantidadeInscritos);
 
             return `
                 <tr>
@@ -368,7 +368,7 @@ class RelatoriosView {
                     <td>${dataHorario}</td>
                     <td>${local}</td>
                     <td>${distancia}</td>
-                    <td>${numeroInscritos}</td>
+                    <td>${quantidadeInscritos}</td>
                     <td>${limiteVagas}</td>
                     <td>${vagasDisponiveis}</td>
                 </tr>
@@ -394,18 +394,18 @@ class RelatoriosView {
         `;
     }
 
-    #gerarRelatorioPorCompeticao(competicaoId) {
-        if (!this.#containerCompeticao) {
+    #gerarRelatorioPorCompeticao(idCompeticao) {
+        if (!this.#conteinerRelatorioCompeticao) {
             return false;
         }
 
         const { competicoes, atletas } = this.#obterDados();
         const competicaoEncontrada = competicoes.find(
-            (competicao) => String(competicao.id) === String(competicaoId)
+            (competicao) => String(competicao.id) === String(idCompeticao)
         );
 
         if (!competicaoEncontrada) {
-            this.#containerCompeticao.innerHTML = '<p>Competição não encontrada.</p>';
+            this.#conteinerRelatorioCompeticao.innerHTML = '<p>Competição não encontrada.</p>';
             return false;
         }
 
@@ -416,13 +416,13 @@ class RelatoriosView {
         const distancia = this.#formatarDistancia(competicaoEncontrada);
 
         const atletasInscritos = this.#obterAtletasInscritos(competicaoEncontrada, atletas);
-        const numeroAtualInscritos = atletasInscritos.length > 0
+        const quantidadeInscritosAtual = atletasInscritos.length > 0
             ? atletasInscritos.length
             : this.#calcularInscritos(competicaoEncontrada);
         const limiteVagas = this.#obterLimiteVagas(competicaoEncontrada);
-        const vagasDisponiveis = Math.max(0, limiteVagas - numeroAtualInscritos);
+        const vagasDisponiveis = Math.max(0, limiteVagas - quantidadeInscritosAtual);
         const percentualOcupacao = limiteVagas > 0
-            ? ((numeroAtualInscritos / limiteVagas) * 100).toFixed(1)
+            ? ((quantidadeInscritosAtual / limiteVagas) * 100).toFixed(1)
             : '0.0';
 
         const linhasAtletas = atletasInscritos.length > 0
@@ -436,7 +436,7 @@ class RelatoriosView {
             `).join('')
             : '<tr><td colspan="4">Nenhum atleta inscrito nesta competição.</td></tr>';
 
-        this.#containerCompeticao.innerHTML = `
+        this.#conteinerRelatorioCompeticao.innerHTML = `
             <div class="relatorioCard relatorioIndividual">
                 <h2>Relatório Individual: ${nome}</h2>
                 <ul class="dadosObrigatoriosCompeticao">
@@ -445,7 +445,7 @@ class RelatoriosView {
                     <li><strong>Data/Horário:</strong> ${dataHorario}</li>
                     <li><strong>Local:</strong> ${local}</li>
                     <li><strong>Distância:</strong> ${distancia}</li>
-                    <li><strong>Número atual de inscritos:</strong> ${numeroAtualInscritos}</li>
+                    <li><strong>Número atual de inscritos:</strong> ${quantidadeInscritosAtual}</li>
                     <li><strong>Limite de vagas:</strong> ${limiteVagas}</li>
                     <li><strong>Vagas disponíveis:</strong> ${vagasDisponiveis} (${percentualOcupacao}% de ocupação)</li>
                 </ul>
@@ -470,5 +470,5 @@ class RelatoriosView {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    new RelatoriosView();
+    new VisualizacaoRelatorios();
 });

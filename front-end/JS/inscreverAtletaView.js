@@ -2,14 +2,14 @@ import { AtletaController } from "../../controllers/atletaController.js";
 import { CompeticaoController } from "../../controllers/competicaoController.js";
 
 // Obtém os campos e os resumos exibidos na tela de inscrição.
-const selecaoAtleta = document.querySelector("#enrollment-athlete");
-const selecaoCompeticao = document.querySelector("#enrollment-competition");
-const resumoAtleta = document.querySelector("#athlete-summary");
-const resumoCompeticao = document.querySelector("#competition-summary");
-const formularioInscricao = document.querySelector("#enrollment-form");
-const mensagemInscricao = document.querySelector("#mensagem-inscricao");
-const btInscricao = document.querySelector("#btInscricao");
-btInscricao.disabled = false;
+const seletorAtleta = document.querySelector("#atletaInscricao");
+const seletorCompeticao = document.querySelector("#competicaoInscricao");
+const resumoAtleta = document.querySelector("#resumoAtleta");
+const resumoCompeticao = document.querySelector("#resumoCompeticao");
+const formularioInscricao = document.querySelector("#formularioInscricao");
+const mensagemInscricao = document.querySelector("#mensagemInscricao");
+const botaoInscricao = document.querySelector("#botaoInscricao");
+botaoInscricao.disabled = false;
 // Lê os atletas cadastrados e os adiciona à lista de seleção.
 
 
@@ -20,31 +20,31 @@ const atletaController = new AtletaController();
 
 // Atualiza o resumo e a validação conforme o atleta selecionado.
 function atualizarResumoAtleta() {
-    const opcaoSelecionada = selecaoAtleta.selectedOptions[0];
+    const opcaoSelecionada = seletorAtleta.selectedOptions[0];
     const modalidade = opcaoSelecionada.dataset.modalidade;
     if (!opcaoSelecionada || !opcaoSelecionada.value) {
         resumoAtleta.textContent = "Modalidade do atleta: não selecionada";
-        btInscricao.style.backgroundColor = "grey";
-        btInscricao.disabled = true;
+        botaoInscricao.style.backgroundColor = "grey";
+        botaoInscricao.disabled = true;
     } else {
         resumoAtleta.textContent = `Modalidade do atleta: ${modalidade}`;
 
         // Caso um atleta seja selecionado, ativa o botão de inscrição.
-        btInscricao.disabled = false;
-        btInscricao.style.backgroundColor = "rgb(24, 174, 162)";
+        botaoInscricao.disabled = false;
+        botaoInscricao.style.backgroundColor = "rgb(24, 174, 162)";
     }
 }
 // Atualiza o resumo da modalidade da competição selecionada.
 function atualizarResumoCompeticao() {
-    btInscricao.disabled = true;
-    btInscricao.style.backgroundColor = "grey";
-    const opcaoSelecionada = selecaoCompeticao.selectedOptions[0];
+    botaoInscricao.disabled = true;
+    botaoInscricao.style.backgroundColor = "grey";
+    const opcaoSelecionada = seletorCompeticao.selectedOptions[0];
     const modalidade = opcaoSelecionada.dataset.modalidade;
     if (!opcaoSelecionada || !opcaoSelecionada.value) {
         resumoCompeticao.textContent = "Modalidade da competição: não selecionada";
-        selecaoAtleta.innerHTML = "";
-        selecaoAtleta.innerHTML = "<option data-modalidade='não selecionada' value=''>Selecione um atleta</option>";
-        selecaoAtleta.disabled = true;
+        seletorAtleta.innerHTML = "";
+        seletorAtleta.innerHTML = "<option data-modalidade='não selecionada' value=''>Selecione um atleta</option>";
+        seletorAtleta.disabled = true;
     } else {
         // Exibe a modalidade de competição na tela
         resumoCompeticao.textContent = `Modalidade da competição: ${modalidade}`;
@@ -53,63 +53,63 @@ function atualizarResumoCompeticao() {
         const atletas = atletaController.listarAtletasPorModalidade(modalidade).atletas;
 
         // Listagem dos atletas compatíveis com a competição no dropdown
-        const numeroCompeticao = Number(opcaoSelecionada.value)
-        selecaoAtleta.innerHTML = "<option data-modalidade='não selecionada' value=''>Selecione um atleta</option>";
-        const inscricoes = competicaoController.listarInscricoesCompeticao(numeroCompeticao);
+        const idCompeticao = Number(opcaoSelecionada.value)
+        seletorAtleta.innerHTML = "<option data-modalidade='não selecionada' value=''>Selecione um atleta</option>";
+        const inscricoes = competicaoController.listarInscricoesCompeticao(idCompeticao);
         atletas.forEach((atleta) => {
             // Lista apenas os atletas que não estiverem inscritos
-            const inscrito = inscricoes.find(inscr => inscr.cpf == atleta.cpf)
+            const inscrito = inscricoes.find(inscricao => inscricao.cpf == atleta.cpf)
             if (inscrito == undefined) {
-                const option = document.createElement("option");
-                option.value = atleta.cpf;
-                option.textContent =
+                const opcao = document.createElement("option");
+                opcao.value = atleta.cpf;
+                opcao.textContent =
                     `${atleta.nome} • Atleta CPF ${atleta.cpf} • ${atleta.modalidade}`;
-                option.dataset.modalidade = atleta.modalidade;
-                option.dataset.nome = atleta.nome;
-                selecaoAtleta.appendChild(option);
+                opcao.dataset.modalidade = atleta.modalidade;
+                opcao.dataset.nome = atleta.nome;
+                seletorAtleta.appendChild(opcao);
             }
         });
         // Informa quando ainda não há atletas cadastrados.
         if (atletas.length === 0) {
-            const option = document.createElement("option");
-            option.value = "";
-            option.textContent = "Nenhum atleta cadastrado";
-            selecaoAtleta.innerHTML = "";
-            selecaoAtleta.disabled = true;
-            selecaoAtleta.appendChild(option);
+            const opcao = document.createElement("option");
+            opcao.value = "";
+            opcao.textContent = "Nenhum atleta cadastrado";
+            seletorAtleta.innerHTML = "";
+            seletorAtleta.disabled = true;
+            seletorAtleta.appendChild(opcao);
         }
-        selecaoAtleta.disabled = false;
+        seletorAtleta.disabled = false;
     }
 };
 // Carrega as competições disponíveis na lista de seleção.
 const competicoes = competicaoController.listarCompeticoes();
 
 competicoes.forEach((competicao) => {
-    const option = document.createElement("option");
-    option.textContent = `${competicao.nome} • ${competicao.modalidade}`;
+    const opcao = document.createElement("option");
+    opcao.textContent = `${competicao.nome} • ${competicao.modalidade}`;
     if (competicao.vagasDisponiveis == 0) {
-        option.textContent += " - Sem vagas";
-        option.disabled = true;
+        opcao.textContent += " - Sem vagas";
+        opcao.disabled = true;
     }
-    option.value = competicao.id;
+    opcao.value = competicao.id;
 
-    option.dataset.modalidade = competicao.modalidade;
-    selecaoCompeticao.appendChild(option);
+    opcao.dataset.modalidade = competicao.modalidade;
+    seletorCompeticao.appendChild(opcao);
 });
 
 // Recalcula os resumos sempre que uma opção for alterada
 
-selecaoAtleta.addEventListener("change", atualizarResumoAtleta);
-selecaoCompeticao.addEventListener("change", atualizarResumoCompeticao);
+seletorAtleta.addEventListener("change", atualizarResumoAtleta);
+seletorCompeticao.addEventListener("change", atualizarResumoCompeticao);
 
 // Apresenta os resumos iniciais ao abrir a tela.
 atualizarResumoAtleta();
 atualizarResumoCompeticao();
 
 
-function exibirResultadoInscricao(resultadoController) {
-    const inscricaoRealizada = resultadoController.tipo === "SUCESSO";
-    const mensagem = resultadoController.mensagem;
+function exibirResultadoInscricao(resultadoControlador) {
+    const inscricaoRealizada = resultadoControlador.tipo === "SUCESSO";
+    const mensagem = resultadoControlador.mensagem;
 
     mensagemInscricao.textContent =
         `${inscricaoRealizada ? "Inscrição realizada" : "Inscrição não realizada"}: ${mensagem}`;
@@ -122,17 +122,17 @@ function exibirResultadoInscricao(resultadoController) {
 
 function inscrever(evento) {
     evento.preventDefault();
-    const opcaoSelecionadaCompeticao = selecaoCompeticao.selectedOptions[0];
-    const opcaoSelecionadaAtleta = selecaoAtleta.selectedOptions[0];
+    const opcaoSelecionadaCompeticao = seletorCompeticao.selectedOptions[0];
+    const opcaoSelecionadaAtleta = seletorAtleta.selectedOptions[0];
 
     const idCompeticao = Number(opcaoSelecionadaCompeticao.value);
     const cpfAtleta = opcaoSelecionadaAtleta.value;
 
-    const resultadoController = competicaoController.inscreverAtleta(
+    const resultadoControlador = competicaoController.inscreverAtleta(
         idCompeticao,
         cpfAtleta,
     );
-    const resultado = exibirResultadoInscricao(resultadoController);
+    const resultado = exibirResultadoInscricao(resultadoControlador);
 
     if (resultado.inscricaoRealizada) {
         atualizarResumoCompeticao();

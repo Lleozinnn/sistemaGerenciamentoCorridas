@@ -4,12 +4,12 @@ import { carregarDadosMockados } from "./carregarDadosMockados.js";
 await carregarDadosMockados();
 
 export class AtletaController {
-    #vetAtletas;
+    #atletas;
     constructor() {
-        this.#vetAtletas = [];
+        this.#atletas = [];
         this.carregarAtletas();
     }
-    cadastrarAtleta(nome, cpf, dtNascimento, nacionalidade, modalidade) {
+    cadastrarAtleta(nome, cpf, dataNascimento, nacionalidade, modalidade) {
         if (this.buscarCpf(cpf) !== undefined) {
             return {
                 tipo: "ERRO",
@@ -25,11 +25,11 @@ export class AtletaController {
         }
         const novoAtleta = new Atleta(nome,
             cpf,
-            dtNascimento,
+            dataNascimento,
             nacionalidade,
             modalidade
         );
-        this.#vetAtletas.push(novoAtleta);
+        this.#atletas.push(novoAtleta);
         this.salvarAtletas();
         return {
             tipo: "SUCESSO",
@@ -37,10 +37,10 @@ export class AtletaController {
         };
     }
     buscarCpf(cpf) {
-        return this.#vetAtletas.find((atleta) => atleta.cpf === cpf);
+        return this.#atletas.find((atleta) => atleta.cpf === cpf);
     }
     listarAtletas() {
-        return this.#vetAtletas.map((atleta) => ({
+        return this.#atletas.map((atleta) => ({
             nome: atleta.nome,
             id: atleta.id,
             modalidade: atleta.modalidade,
@@ -98,11 +98,11 @@ export class AtletaController {
         }
     }
     excluirAtleta(cpf) {
-        let indAtletaExcluido = this.#vetAtletas.findIndex(
+        let indiceAtletaExcluido = this.#atletas.findIndex(
             (atleta) => atleta.cpf == cpf
         );
-        if (indAtletaExcluido != -1) {
-            this.#vetAtletas.splice(indAtletaExcluido, 1)
+        if (indiceAtletaExcluido != -1) {
+            this.#atletas.splice(indiceAtletaExcluido, 1)
             this.salvarAtletas();
             return {
                 tipo: "SUCESSO",
@@ -117,14 +117,14 @@ export class AtletaController {
 
     listarCompeticoesAtleta(cpf) {
         //Primeiro passo: buscar atleta
-        const atleta = this.#vetAtletas.find((atleta) => atleta.cpf === cpf);
+        const atleta = this.#atletas.find((atleta) => atleta.cpf === cpf);
         if (atleta !== undefined) {
             //Segundo passo: pegar as competições do atleta
             const competicoes = atleta.listarCompeticoes();
             //Terceiro Passo: listar as competições do atleta
-            let listaCompeticao = [];
+            let competicoesDoAtleta = [];
             competicoes.forEach(competicao => {
-                return listaCompeticao.push({
+                return competicoesDoAtleta.push({
                     nome: competicao.nome,
                     local: competicao.local,
                     dataHorario: competicao.dataHorario,
@@ -136,7 +136,7 @@ export class AtletaController {
             return {
                 tipo: "SUCESSO",
                 mensagem: "Atleta encontrado com sucesso",
-                listaCompeticaoAtleta: listaCompeticao
+                listaCompeticaoAtleta: competicoesDoAtleta
             }
 
         } else {
@@ -155,7 +155,7 @@ export class AtletaController {
                 atletas: []
             }
         }
-        const atletasFiltrados = this.#vetAtletas.filter((atleta) => atleta.modalidade === modalidade);
+        const atletasFiltrados = this.#atletas.filter((atleta) => atleta.modalidade === modalidade);
         return {
             tipo: "SUCESSO",
             mensagem: "Atletas encontrados com sucesso!",
@@ -170,7 +170,7 @@ export class AtletaController {
         };
     }
     salvarAtletas() {
-        const atletas = this.#vetAtletas.map((atleta) => ({
+        const atletas = this.#atletas.map((atleta) => ({
             id: atleta.id,
             nome: atleta.nome,
             cpf: atleta.cpf,
@@ -182,7 +182,7 @@ export class AtletaController {
     }
     carregarAtletas() {
         const atletas = JSON.parse(localStorage.getItem("atletas")) || [];
-        this.#vetAtletas = atletas.map((atleta) =>
+        this.#atletas = atletas.map((atleta) =>
             new Atleta( atleta.nome, atleta.cpf, atleta.dtNascimento, atleta.nacionalidade, atleta.modalidade, atleta.id)
         );
     }

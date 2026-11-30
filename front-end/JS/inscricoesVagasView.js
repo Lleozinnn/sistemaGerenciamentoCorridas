@@ -1,63 +1,63 @@
 import { CompeticaoController } from "../../controllers/competicaoController.js";
 
-const competitionSelect = document.querySelector("#capacity-competition");
-const capacityName = document.querySelector("#capacity-name");
-const capacityModality = document.querySelector("#capacity-modality");
-const capacityCount = document.querySelector("#capacity-count");
-const capacitySummary = document.querySelector("#capacity-summary");
-const capacityProgress = document.querySelector("#capacity-progress");
-const progressTrack = document.querySelector(".progress-track");
-const capacityMessage = document.querySelector("#capacity-message");
-const statusCard = document.querySelector("#capacity-status-card");
-const capacityStatus = document.querySelector("#capacity-status");
-const statusDescription = document.querySelector("#capacity-status-description");
-const updatedAt = document.querySelector("#capacity-updated-at");
-const registrationsTable = document.querySelector("#capacity-registrations");
+const seletorCompeticaoVagas = document.querySelector("#seletorCompeticaoVagas");
+const nomeCompeticaoVagas = document.querySelector("#nomeCompeticaoVagas");
+const modalidadeCompeticaoVagas = document.querySelector("#modalidadeCompeticaoVagas");
+const quantidadeInscritosVagas = document.querySelector("#quantidadeInscritosVagas");
+const resumoOcupacaoVagas = document.querySelector("#resumoOcupacaoVagas");
+const barraProgressoVagas = document.querySelector("#barraProgressoVagas");
+const trilhoProgresso = document.querySelector(".progress-track");
+const mensagemVagas = document.querySelector("#mensagemVagas");
+const cartaoStatusCompeticao = document.querySelector("#cartaoStatusCompeticao");
+const statusVagas = document.querySelector("#statusVagas");
+const descricaoStatusCompeticao = document.querySelector("#descricaoStatusCompeticao");
+const horarioAtualizacao = document.querySelector("#horarioAtualizacao");
+const tabelaInscricoesCompeticao = document.querySelector("#tabelaInscricoesCompeticao");
 
 let competicaoController = new CompeticaoController();
 
 function carregarCompeticoes(idSelecionado = "") {
     competicaoController = new CompeticaoController();
     const competicoes = competicaoController.listarCompeticoes();
-    competitionSelect.replaceChildren(
+    seletorCompeticaoVagas.replaceChildren(
         new Option("Selecione uma competição", ""),
     );
 
     competicoes.forEach((competicao) => {
-        const option = new Option(competicao.nome, String(competicao.id));
-        competitionSelect.appendChild(option);
+        const opcao = new Option(competicao.nome, String(competicao.id));
+        seletorCompeticaoVagas.appendChild(opcao);
     });
 
     if (competicoes.some((competicao) => String(competicao.id) === idSelecionado)) {
-        competitionSelect.value = idSelecionado;
+        seletorCompeticaoVagas.value = idSelecionado;
     } else if (competicoes.length > 0) {
-        competitionSelect.value = String(competicoes[0].id);
+        seletorCompeticaoVagas.value = String(competicoes[0].id);
     }
 
     atualizarOcupacao();
 }
 
 function atualizarOcupacao() {
-    const idCompeticao = Number(competitionSelect.value);
+    const idCompeticao = Number(seletorCompeticaoVagas.value);
     const resultado = competicaoController.buscarCompeticaoPorId(idCompeticao);
 
     if (resultado.tipo === "ERRO") {
-        capacityName.textContent = "Selecione uma competição";
-        capacityModality.textContent = "";
-        capacityCount.textContent = "0 / 0 inscritos";
-        capacitySummary.textContent =
+        nomeCompeticaoVagas.textContent = "Selecione uma competição";
+        modalidadeCompeticaoVagas.textContent = "";
+        quantidadeInscritosVagas.textContent = "0 / 0 inscritos";
+        resumoOcupacaoVagas.textContent =
             "A ocupação será exibida após selecionar uma competição.";
-        capacityProgress.style.width = "0%";
-        progressTrack.setAttribute("aria-valuenow", "0");
-        capacityMessage.textContent =
+        barraProgressoVagas.style.width = "0%";
+        trilhoProgresso.setAttribute("aria-valuenow", "0");
+        mensagemVagas.textContent =
             "Selecione uma competição para acompanhar as vagas.";
-        statusCard.classList.remove("status-card--danger");
-        statusCard.classList.add("status-card--ok");
-        capacityStatus.textContent = "Não selecionada";
-        statusDescription.textContent =
+        cartaoStatusCompeticao.classList.remove("status-card--danger");
+        cartaoStatusCompeticao.classList.add("status-card--ok");
+        statusVagas.textContent = "Não selecionada";
+        descricaoStatusCompeticao.textContent =
             "Selecione uma competição para consultar seu status.";
-        registrationsTable.replaceChildren();
-        updatedAt.textContent = new Date().toLocaleTimeString("pt-BR");
+        tabelaInscricoesCompeticao.replaceChildren();
+        horarioAtualizacao.textContent = new Date().toLocaleTimeString("pt-BR");
         return;
     }
 
@@ -74,62 +74,62 @@ function atualizarOcupacao() {
         ? "Maratona Urbana"
         : competicao.modalidade;
 
-    capacityName.textContent = competicao.nome;
-    capacityModality.textContent = `${modalidade} • ${competicao.local}`;
-    capacityCount.textContent = `${inscritos} / ${limite} inscritos`;
-    capacitySummary.textContent =
+    nomeCompeticaoVagas.textContent = competicao.nome;
+    modalidadeCompeticaoVagas.textContent = `${modalidade} • ${competicao.local}`;
+    quantidadeInscritosVagas.textContent = `${inscritos} / ${limite} inscritos`;
+    resumoOcupacaoVagas.textContent =
         `${ocupacao.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}% da capacidade • ` +
         (vagasEsgotadas
             ? "nenhuma vaga disponível"
             : `${vagasDisponiveis} ${vagasDisponiveis === 1 ? "vaga disponível" : "vagas disponíveis"}`);
-    capacityProgress.style.width = `${ocupacao}%`;
-    progressTrack.setAttribute("aria-valuenow", String(ocupacao));
-    capacityMessage.textContent = vagasEsgotadas
+    barraProgressoVagas.style.width = `${ocupacao}%`;
+    trilhoProgresso.setAttribute("aria-valuenow", String(ocupacao));
+    mensagemVagas.textContent = vagasEsgotadas
         ? "O limite de inscrições foi atingido."
         : "As inscrições permanecem abertas enquanto houver capacidade disponível.";
-    statusCard.classList.toggle("status-card--danger", vagasEsgotadas);
-    statusCard.classList.toggle("status-card--ok", !vagasEsgotadas);
-    capacityStatus.textContent = status;
-    statusDescription.textContent = vagasEsgotadas
+    cartaoStatusCompeticao.classList.toggle("status-card--danger", vagasEsgotadas);
+    cartaoStatusCompeticao.classList.toggle("status-card--ok", !vagasEsgotadas);
+    statusVagas.textContent = status;
+    descricaoStatusCompeticao.textContent = vagasEsgotadas
         ? "A prova atingiu o limite máximo de inscrições."
         : `A prova aceita novas inscrições. Restam ${vagasDisponiveis} ` +
           `${vagasDisponiveis === 1 ? "vaga" : "vagas"} para atingir o limite.`;
 
     const inscritosAtuais = competicao.listarAtletasInscritos();
-    registrationsTable.replaceChildren();
+    tabelaInscricoesCompeticao.replaceChildren();
     if (inscritosAtuais.length === 0) {
-        const row = document.createElement("tr");
-        const cell = document.createElement("td");
-        cell.colSpan = 2;
-        cell.textContent = "Nenhum atleta inscrito nesta competição.";
-        row.appendChild(cell);
-        registrationsTable.appendChild(row);
+        const linha = document.createElement("tr");
+        const celula = document.createElement("td");
+        celula.colSpan = 2;
+        celula.textContent = "Nenhum atleta inscrito nesta competição.";
+        linha.appendChild(celula);
+        tabelaInscricoesCompeticao.appendChild(linha);
     } else {
         inscritosAtuais.forEach((atleta) => {
-            const row = document.createElement("tr");
-            const nameCell = document.createElement("td");
-            const statusCell = document.createElement("td");
-            const registrationStatus = document.createElement("span");
-            nameCell.textContent = atleta.nome;
-            registrationStatus.className = "status status--ok";
-            registrationStatus.textContent = "Confirmada";
-            statusCell.appendChild(registrationStatus);
-            row.append(nameCell, statusCell);
-            registrationsTable.appendChild(row);
+            const linha = document.createElement("tr");
+            const celulaNome = document.createElement("td");
+            const celulaStatus = document.createElement("td");
+            const statusInscricao = document.createElement("span");
+            celulaNome.textContent = atleta.nome;
+            statusInscricao.className = "status status--ok";
+            statusInscricao.textContent = "Confirmada";
+            celulaStatus.appendChild(statusInscricao);
+            linha.append(celulaNome, celulaStatus);
+            tabelaInscricoesCompeticao.appendChild(linha);
         });
     }
 
-    updatedAt.textContent = new Date().toLocaleTimeString("pt-BR");
+    horarioAtualizacao.textContent = new Date().toLocaleTimeString("pt-BR");
 }
 
-competitionSelect.addEventListener("change", atualizarOcupacao);
-window.addEventListener("storage", (event) => {
-    if (event.key === "competicoes") {
-        carregarCompeticoes(competitionSelect.value);
+seletorCompeticaoVagas.addEventListener("change", atualizarOcupacao);
+window.addEventListener("storage", (evento) => {
+    if (evento.key === "competicoes") {
+        carregarCompeticoes(seletorCompeticaoVagas.value);
     }
 });
 window.addEventListener("competicoesAtualizadas", () => {
-    carregarCompeticoes(competitionSelect.value);
+    carregarCompeticoes(seletorCompeticaoVagas.value);
 });
 
 carregarCompeticoes();

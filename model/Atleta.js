@@ -1,17 +1,17 @@
 export class Atleta {
-    static qtAtletas = 0;
+    static quantidadeAtletas = 0;
     #id;
     #nome;
     #cpf;
-    #dtNascimento;
+    #dataNascimento;
     #nacionalidade;
     #modalidade;
-    constructor(nome, cpf, dtNascimento, nacionalidade, modalidade, id) {
-        this.#id = id ?? ++Atleta.qtAtletas;
-        Atleta.qtAtletas = Math.max(Atleta.qtAtletas, this.#id);
+    constructor(nome, cpf, dataNascimento, nacionalidade, modalidade, id) {
+        this.#id = id ?? ++Atleta.quantidadeAtletas;
+        Atleta.quantidadeAtletas = Math.max(Atleta.quantidadeAtletas, this.#id);
         this.#nome = nome;
         this.#cpf = cpf;
-        this.#dtNascimento = dtNascimento;
+        this.#dataNascimento = dataNascimento;
         this.#nacionalidade = nacionalidade;
         this.#modalidade = modalidade;
     }
@@ -25,7 +25,7 @@ export class Atleta {
         return this.#cpf;
     }
     get dtNascimento() {
-        return this.#dtNascimento;
+        return this.#dataNascimento;
     }
     get nacionalidade() {
         return this.#nacionalidade;
@@ -42,10 +42,10 @@ export class Atleta {
 
     calcularIdade() {
         const hoje = new Date();
-        const nasc = new Date(this.#dtNascimento);
-        let idade = hoje.getFullYear() - nasc.getFullYear();
-        const mes = hoje.getMonth() - nasc.getMonth();
-        if (mes < 0 || (mes === 0 && hoje.getDate() < nasc.getDate())) {
+        const dataNascimento = new Date(this.#dataNascimento);
+        let idade = hoje.getFullYear() - dataNascimento.getFullYear();
+        const mes = hoje.getMonth() - dataNascimento.getMonth();
+        if (mes < 0 || (mes === 0 && hoje.getDate() < dataNascimento.getDate())) {
             idade--;
         }
         return idade;
@@ -60,15 +60,15 @@ export class Atleta {
         return `ID: ${this.#id},
          Nome: ${this.#nome},
          CPF: ${this.#cpf},
-         Data de Nascimento: ${this.#dtNascimento},
+         Data de Nascimento: ${this.#dataNascimento},
          Nacionalidade: ${this.#nacionalidade},
          Modalidade: ${this.#modalidade}`;
     }
-    stringfy() {
+    serializarTexto() {
         return `${this.#id};
         ${this.#nome};
         ${this.#cpf};
-        ${this.#dtNascimento};
+        ${this.#dataNascimento};
         ${this.#nacionalidade};
         ${this.#modalidade}`;
     }
