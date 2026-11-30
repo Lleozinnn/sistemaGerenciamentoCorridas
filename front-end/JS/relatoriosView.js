@@ -272,65 +272,60 @@ class VisualizacaoRelatorios {
 
     // Preenche o seletor com as competições e restaura a opção selecionada.
     #carregarSeletorCompeticoes(competicaoSelecionada = '') {
-        if (!this.#seletorCompeticaoRelatorio) {
-            return;
+        if (this.#seletorCompeticaoRelatorio) {
+            const { competicoes } = this.#obterDados();
+            this.#seletorCompeticaoRelatorio.innerHTML = '<option value="">Selecione uma competição...</option>';
+
+            competicoes.forEach((competicao, indice) => {
+                // Alguns registros legados não têm ID; o índice serve apenas como identificador de exibição.
+                const identificador = competicao.id ?? indice;
+                const nome = competicao.nome || `Competição #${indice + 1}`;
+                const modalidade = competicao.modalidade || 'Geral';
+                const opcao = document.createElement('option');
+
+                opcao.value = String(identificador);
+                opcao.textContent = `${nome} (${modalidade})`;
+                opcao.selected = String(identificador) === String(competicaoSelecionada);
+                this.#seletorCompeticaoRelatorio.appendChild(opcao);
+            });
         }
-
-        const { competicoes } = this.#obterDados();
-        this.#seletorCompeticaoRelatorio.innerHTML = '<option value="">Selecione uma competição...</option>';
-
-        competicoes.forEach((competicao, indice) => {
-            // Alguns registros legados não têm ID; o índice serve apenas como identificador de exibição.
-            const identificador = competicao.id ?? indice;
-            const nome = competicao.nome || `Competição #${indice + 1}`;
-            const modalidade = competicao.modalidade || 'Geral';
-            const opcao = document.createElement('option');
-
-            opcao.value = String(identificador);
-            opcao.textContent = `${nome} (${modalidade})`;
-            opcao.selected = String(identificador) === String(competicaoSelecionada);
-            this.#seletorCompeticaoRelatorio.appendChild(opcao);
-        });
     }
 
     // Calcula e renderiza os indicadores gerais de todas as competições.
     #gerarRelatorioGeral() {
-        if (!this.#conteinerRelatorioGeral) {
-            return;
-        }
+        if (this.#conteinerRelatorioGeral) {
+            const { competicoes, atletas } = this.#obterDados();
+            const totalCompeticoes = competicoes.length;
+            const totalAtletas = atletas.length;
 
-        const { competicoes, atletas } = this.#obterDados();
-        const totalCompeticoes = competicoes.length;
-        const totalAtletas = atletas.length;
+            let totalInscricoes = 0;
+            let totalLimiteVagas = 0;
+            let totalVagasDisponiveis = 0;
+            let competicoesUrbanas = 0;
+            let competicoesTrailRunning = 0;
 
-        let totalInscricoes = 0;
-        let totalLimiteVagas = 0;
-        let totalVagasDisponiveis = 0;
-        let competicoesUrbanas = 0;
-        let competicoesTrailRunning = 0;
+            competicoes.forEach((competicao) => {
+                const quantidadeInscritos = this.#calcularInscritos(competicao);
+                const limiteVagas = this.#obterLimiteVagas(competicao);
+                const vagasDisponiveis = Math.max(0, limiteVagas - quantidadeInscritos);
 
-        competicoes.forEach((competicao) => {
-            const quantidadeInscritos = this.#calcularInscritos(competicao);
-            const limiteVagas = this.#obterLimiteVagas(competicao);
-            const vagasDisponiveis = Math.max(0, limiteVagas - quantidadeInscritos);
+                totalInscricoes += quantidadeInscritos;
+                totalLimiteVagas += limiteVagas;
+                totalVagasDisponiveis += vagasDisponiveis;
 
-            totalInscricoes += quantidadeInscritos;
-            totalLimiteVagas += limiteVagas;
-            totalVagasDisponiveis += vagasDisponiveis;
+                const modalidade = String(competicao.modalidade || '').toLowerCase();
+                if (modalidade.includes('trail')) {
+                    competicoesTrailRunning += 1;
+                } else if (modalidade.includes('urbano')) {
+                    competicoesUrbanas += 1;
+                }
+            });
 
-            const modalidade = String(competicao.modalidade || '').toLowerCase();
-            if (modalidade.includes('trail')) {
-                competicoesTrailRunning += 1;
-            } else if (modalidade.includes('urbano')) {
-                competicoesUrbanas += 1;
-            }
-        });
+            const percentualOcupacao = totalLimiteVagas > 0
+                ? ((totalInscricoes / totalLimiteVagas) * 100).toFixed(1)
+                : '0.0';
 
-        const percentualOcupacao = totalLimiteVagas > 0
-            ? ((totalInscricoes / totalLimiteVagas) * 100).toFixed(1)
-            : '0.0';
-
-        this.#conteinerRelatorioGeral.innerHTML = `
+            this.#conteinerRelatorioGeral.innerHTML = `
             <div class="relatorioCard relatorioGeral">
                 <h2>Relatório Geral das Competições</h2>
                 <div class="resumoMetricas">
@@ -368,6 +363,7 @@ class VisualizacaoRelatorios {
                 ${this.#renderizarTabelaResumoCompeticoes(competicoes)}
             </div>
         `;
+        }
     }
 
     // Gera as linhas da tabela-resumo ou uma mensagem quando não há competições.
