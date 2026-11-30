@@ -340,8 +340,8 @@ Na primeira execução, os dados de `front-end/data/` são copiados para o `loca
 
 | Recurso | Link |
 |---|---|
-| 📌 Quadro no Trello | _adicionar link_ |
-| 🎨 Protótipo no Figma | _adicionar link_ |
+| 📌 Quadro no Trello | [Trello](https://trello.com/b/i2asG3eO/projeto-integrador-ifes-tsi-2026-2) |
+| 🎨 Protótipo no Figma | [Figma](https://www.figma.com/proto/UmpdsFO05jHmeLrGRYb9hW/Projeto-Integrador-Ifes-TRI2?node-id=79-9&t=GC6vLo7vLho6nUU2-1) |
 | 📊 Diagrama de classes (UML) | _adicionar link_ |
 
 ---
@@ -352,10 +352,10 @@ Na primeira execução, os dados de `front-end/data/` são copiados para o `loca
 
 | Integrante |
 |:---:|
-| **Leonardo Silva Beling** · [@leonardo](https://github.com/Lleozinnn)|
+| **Leonardo Silva Beling** · [@Lleozinnn](https://github.com/Lleozinnn)|
 | **Gabriel Zanotti Ratunde Westfal** · [@gabrielwestfal](https://github.com/gabrielwestfal) |
-| **Miguel Perini Broetto** · [@miguel](https://github.com/MiguelBroetto)|
-| **José Henrique Pereira Loose** · [@jose](https://github.com/Josecra)|
+| **Miguel Perini Broetto** · [@Miguelbroetto](https://github.com/MiguelBroetto)|
+| **José Henrique Pereira Loose** · [@Josecra](https://github.com/Josecra)|
 
 **Professores:** Archimedes Detoni (POO) · Bruno Clemente (Análise de Sistemas e UX Design)
 
