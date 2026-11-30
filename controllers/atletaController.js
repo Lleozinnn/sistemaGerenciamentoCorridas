@@ -1,7 +1,7 @@
 import { Atleta } from "../model/Atleta.js";
 import { carregarDadosMockados } from "./carregarDadosMockados.js";
 
-await carregarDadosMockados();
+carregarDadosMockados();
 
 export class AtletaController {
     #atletas;
