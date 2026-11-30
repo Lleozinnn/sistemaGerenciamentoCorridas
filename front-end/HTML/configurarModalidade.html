@@ -62,9 +62,9 @@
           </div>
 
           <div class="field modality-select">
-            <label for="modality">Modalidade *</label>
+            <label for="modalidade">Modalidade *</label>
             <!-- JS: carregar as modalidades disponíveis e atualizar os campos específicos ao selecionar. -->
-            <select id="modality" name="modality" required>
+            <select id="modalidade" name="modalidade" required>
               <option value="maratona-urbana" selected>Maratona Urbana</option>
             </select>
             <small>
@@ -72,18 +72,18 @@
             </small>
           </div>
 
-          <section class="specific-fields" aria-labelledby="urban-title">
+          <section class="specific-fields" aria-labelledby="tituloUrbano">
             <!-- JS: renderizar aqui os campos correspondentes à modalidade escolhida. -->
             <div class="section-heading">
-              <h3 id="urban-title">Maratona Urbana</h3>
+              <h3 id="tituloUrbano">Maratona Urbana</h3>
               <p>Campos exibidos para esta modalidade. Todos são obrigatórios.</p>
             </div>
 
             <div class="field">
-              <label for="elevation">Altimetria acumulada (m) *</label>
+              <label for="altimetriaAcumulada">Altimetria acumulada (m) *</label>
               <input
-                id="elevation"
-                name="elevation"
+                id="altimetriaAcumulada"
+                name="altimetriaAcumulada"
                 type="number"
                 min="0"
                 step="any"
@@ -94,10 +94,10 @@
             </div>
 
             <div class="field">
-              <label for="route">Percurso Urbano (vias/ruas principais) *</label>
+              <label for="percursoUrbano">Percurso Urbano (vias/ruas principais) *</label>
               <input
-                id="route"
-                name="route"
+                id="percursoUrbano"
+                name="percursoUrbano"
                 type="text"
                 placeholder="Informe as avenidas, ruas e vias principais"
                 required
@@ -106,10 +106,10 @@
             </div>
 
             <div class="field">
-              <label for="route-description">Descrição detalhada do trajeto *</label>
+              <label for="descricaoTrajeto">Descrição detalhada do trajeto *</label>
               <textarea
-                id="route-description"
-                name="route-description"
+                id="descricaoTrajeto"
+                name="descricaoTrajeto"
                 rows="3"
                 placeholder="Descreva o trajeto da largada à chegada, incluindo cruzamentos, curvas, retornos e características do piso."
                 required
@@ -118,10 +118,10 @@
 
             <div class="field-pair">
               <div class="field">
-                <label for="start-point">Ponto de largada *</label>
+                <label for="pontoLargada">Ponto de largada *</label>
                 <input
-                  id="start-point"
-                  name="start-point"
+                  id="pontoLargada"
+                  name="pontoLargada"
                   type="text"
                   placeholder="Informe o ponto e o endereço"
                   required
@@ -129,10 +129,10 @@
                 <small>Indique o posicionamento inicial para saída fluida.</small>
               </div>
               <div class="field">
-                <label for="finish-point">Linha de chegada *</label>
+                <label for="pontoChegada">Linha de chegada *</label>
                 <input
-                  id="finish-point"
-                  name="finish-point"
+                  id="pontoChegada"
+                  name="pontoChegada"
                   type="text"
                   placeholder="Informe o ponto e o endereço"
                   required
@@ -142,10 +142,10 @@
             </div>
 
             <div class="field">
-              <label for="speed-zones">Zonas de velocidade *</label>
+              <label for="zonasVelocidade">Zonas de velocidade *</label>
               <textarea
-                id="speed-zones"
-                name="speed-zones"
+                id="zonasVelocidade"
+                name="zonasVelocidade"
                 rows="2"
                 placeholder="Indique os trechos por quilômetro ou referência urbana, com foco em aceleração, ritmo e sprint final."
                 required

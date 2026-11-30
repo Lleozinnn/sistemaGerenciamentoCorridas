@@ -50,34 +50,34 @@
     </div>
 
     <div class="enrollment-layout">
-      <form class="panel enrollment-form" id="enrollment-form">
+      <form class="panel enrollment-form" id="formularioInscricao">
         <h2>Dados da inscrição</h2>
         <!-- JS: carregar competições disponíveis e atualizar o resumo ao selecionar. -->
         <div class="field">
-          <label for="enrollment-competition">Competição *</label>
-          <select id="enrollment-competition" name="competition" required>
+          <label for="competicaoInscricao">Competição *</label>
+          <select id="competicaoInscricao" name="competicao" required>
             <option value="" selected>Selecione uma competição</option>
           </select>
         </div>
         <!-- JS: carregar atletas cadastrados e suas modalidades na lista. -->
         <div class="field">
-          <label for="enrollment-athlete">Atleta cadastrado *</label>
-          <select id="enrollment-athlete" name="athlete" required>
+          <label for="atletaInscricao">Atleta cadastrado *</label>
+          <select id="atletaInscricao" name="atleta" required>
             <option value="">Selecione um atleta</option>
           </select>
         </div>
 
         <!-- JS: atualizar este resumo conforme atleta e competição selecionados. -->
-        <section class="selection-summary" aria-labelledby="selection-title">
-          <h3 id="selection-title">Resumo da seleção</h3>
-          <p id="athlete-summary">Modalidade do atleta: não selecionada</p>
-          <p id="competition-summary">Modalidade da competição: não selecionada</p>
+        <section class="selection-summary" aria-labelledby="tituloSelecao">
+          <h3 id="tituloSelecao">Resumo da seleção</h3>
+          <p id="resumoAtleta">Modalidade do atleta: não selecionada</p>
+          <p id="resumoCompeticao">Modalidade da competição: não selecionada</p>
         </section>
 
         <div class="form-actions">
-          <button class="button button--primary" id="btInscricao">Inscrever</button>
+          <button class="button button--primary" id="botaoInscricao">Inscrever</button>
         </div>
-        <p id="mensagem-inscricao" class="notice notice--neutral" role="status" aria-live="polite" hidden></p>
+        <p id="mensagemInscricao" class="notice notice--neutral" role="status" aria-live="polite" hidden></p>
       </form>
     </div>
     <p class="page-note">* Campos obrigatórios. A inscrição é confirmada no ato da validação, sem etapa intermediária de
