@@ -62,11 +62,6 @@ export class Atleta {
         return idade;
     }
 
-    // Indica se o CPF é válido; a validação real ainda não está implementada.
-    validarCPF() {
-        // TODO: implementar a validação real do CPF.
-        return true;
-    }
 
     // Formata os dados do atleta em texto legível.
     toString() {
@@ -76,14 +71,5 @@ export class Atleta {
          Data de Nascimento: ${this.#dataNascimento},
          Nacionalidade: ${this.#nacionalidade},
          Modalidade: ${this.#modalidade}`;
-    }
-    // Serializa os dados do atleta em texto separado por ponto e vírgula.
-    serializarTexto() {
-        return `${this.#id};
-        ${this.#nome};
-        ${this.#cpf};
-        ${this.#dataNascimento};
-        ${this.#nacionalidade};
-        ${this.#modalidade}`;
     }
 }
