@@ -48,23 +48,28 @@ function formatarDataHorario(dataHorario) {
 
 // Seleciona os campos adicionais de acordo com a modalidade da competição.
 function obterDetalhesModalidade(competicao) {
-    const opcoes = competicao.opMod || {};
-
     if (competicao.modalidade === "Urbano") {
+        const altimetria =
+            competicao.altimetria === undefined ||
+            competicao.altimetria === null ||
+            competicao.altimetria === ""
+                ? undefined
+                : `${competicao.altimetria} m`;
+
         return [
-            ["Altimetria acumulada", `${opcoes.altimetria ?? "Não informado"} m`],
-            ["Percurso urbano", opcoes.percursoUrbano],
-            ["Descrição do trajeto", opcoes.descricaoTrajeto],
-            ["Largada e chegada", opcoes.pontosLargadaChegada],
+            ["Altimetria acumulada", altimetria],
+            ["Percurso urbano", competicao.percursoUrbano],
+            ["Descrição do trajeto", competicao.descricaoTrajeto],
+            ["Largada e chegada", competicao.pontosLargadaChegada],
         ];
     }
 
     return [
-        ["Tipo de terreno", opcoes.tipoTerreno],
-        ["Nível de dificuldade", opcoes.nivel ?? opcoes.nivelDificuldade],
-        ["Quantidade de checkpoints", opcoes.quantidadeCheckpoints],
-        ["Localização dos checkpoints", opcoes.localizacaoCheckpoints],
-        ["Tipo de prova", opcoes.tipoProva],
+        ["Tipo de terreno", competicao.tipoTerreno],
+        ["Nível de dificuldade", competicao.nivelDificuldade],
+        ["Quantidade de checkpoints", competicao.quantidadeCheckpoints],
+        ["Localização dos checkpoints", competicao.localizacaoCheckpoints],
+        ["Tipo de prova", competicao.tipoProva],
     ];
 }
 
