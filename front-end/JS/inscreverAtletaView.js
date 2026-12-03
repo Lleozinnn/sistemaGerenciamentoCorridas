@@ -92,11 +92,29 @@ seletorCompeticao.addEventListener("change", atualizarResumoCompeticao);
 atualizarResumoAtleta();
 atualizarResumoCompeticao();
 
+export const MENSAGENS_COMPETICAO = {
+    INSCRICAO_REALIZADA: "Inscrição realizada com sucesso.",
+    ATLETA_OU_COMPETICAO_NAO_ENCONTRADO: "Competição ou atleta não encontrado.",
+    INSCRICOES_ENCERRADAS: "As inscrições desta competição estão encerradas.",
+    TEM_VAGAS: "Essa competição possui vagas",
+    SEM_VAGAS: "Essa competição não tem mais vagas.",
+    ERRO_INSCRICAO: "Houve erro ao realizar a inscrição.",
+    ERRO_COMPETICAO: "Houve um erro interno ao criar a competição",
+    COMPETICAO_CRIADA: "Competição criada com sucesso.",
+    MODALIDADE_INVALIDA: "Modalidade de competição inválida.",
+    STATUS_ATUALIZADO: "Status da competição atualizado com sucesso.",
+    STATUS_INVALIDO: "Informe um status válido para a competição.",
+    COMPETICAO_ENCONTRADA: "Competição encontrada.",
+    COMPETICAO_NAO_ENCONTRADA: "Competição não encontrada.",
+    COMPETICAO_EDITADA: "Competição editada com sucesso.",
+    COMPETICAO_EXCLUIDA: "Competição excluída com sucesso.",
+    VAGAS_CONSULTADAS: "Vagas consultadas com sucesso.",
+};
 
 // Exibe o retorno da inscrição e informa se ela foi concluída.
 function exibirResultadoInscricao(resultadoControlador) {
     const inscricaoRealizada = resultadoControlador.tipo === "SUCESSO";
-    const mensagem = resultadoControlador.mensagem;
+    const mensagem = MENSAGENS_COMPETICAO [resultadoControlador.codigo] || resultadoControlador.codigo;
 
     mensagemInscricao.textContent =
         `${inscricaoRealizada ? "Inscrição realizada" : "Inscrição não realizada"}: ${mensagem}`;
