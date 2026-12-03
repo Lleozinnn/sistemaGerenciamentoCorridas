@@ -11,6 +11,7 @@ export class CompeticaoController {
     // Inicializa as competições a partir dos dados persistidos.
     constructor() {
         this.#carregarDados();
+        this.listarCompeticoes();
     }
 
     // Inscreve um atleta se ambos existirem e a competição ainda aceitar inscrições.
@@ -26,38 +27,36 @@ export class CompeticaoController {
         let competicao = this.#competicoes.find(
             (competicao) => competicao.id == idCompeticao,
         );
-        if (competicao == undefined) {
-            return {
-                tipo: "ERRO",
-                mensagem: "A competição selecionada não foi encontrada.",
-            };
+        if (atleta !== undefined && competicao !== undefined) {
+            if (String(competicao.status).trim().toLowerCase() !== "aberta") {
+                return {
+                    tipo: "ERRO",
+                    codigo: "INSCRICOES_ENCERRADAS",
+                };
+            }
+            if (competicao.vagasDisponiveis() == 0) {
+                return {
+                    tipo: "ERRO",
+                    codigo: "SEM_VAGAS",
+                };
+            }
+            else if (competicao.inscreverAtleta(atleta)) {
+                this.#salvarDados();
+                return {
+                    tipo: "SUCESSO",
+                    codigo: "INSCRICAO_REALIZADA",
+                };
+            }
+            else {
+                return {
+                    tipo: "ERRO",
+                    codigo: "ERRO_INSCRICAO",
+                };
+            }
         }
-
-        if (String(competicao.status).trim().toLowerCase() != "aberta") {
-            return {
-                tipo: "ERRO",
-                mensagem: "As inscrições desta competição estão encerradas.",
-            };
-        }
-
-        if (competicao.vagasDisponiveis() == 0) {
-            return {
-                tipo: "ERRO",
-                mensagem: "Essa competição não tem mais vagas.",
-            };
-        }
-
-        if (competicao.inscreverAtleta(atleta)) {
-            this.#salvarDados();
-            return {
-                tipo: "SUCESSO",
-                mensagem: "Inscrição realizada com sucesso.",
-            };
-        }
-
         return {
             tipo: "ERRO",
-            mensagem: "Houve erro ao realizar a inscrição.",
+            codigo: "ATLETA_OU_COMPETICAO_NAO_ENCONTRADO",
         };
     }
     // Realiza o cadasro da competição de Maratona Urbana
@@ -102,7 +101,7 @@ export class CompeticaoController {
         this.#salvarDados();
         return {
             tipo: "SUCESSO",
-            mensagem: `${nome} foi criado com sucesso e está ativo.`,
+            codigo: "COMPETICAO_CRIADA"
         };
     }
 
@@ -150,38 +149,119 @@ export class CompeticaoController {
         this.#salvarDados();
         return {
             tipo: "SUCESSO",
-            mensagem: `${nome} foi criado com sucesso e está ativo.`,
+            codigo: "COMPETICAO_CRIADA"
         };
+    }
+    // Cria uma competição da modalidade escolhida e salva seus dados.
+    cadastrarCompeticao(
+        nome,
+        local,
+        dataHorario,
+        distanciaKm,
+        limiteVagas,
+        valorInscricao,
+        modalidade,
+        opcoesModalidade,
+        id,
+    ) {
+        // As opções variam de acordo com a modalidade de competição escolhida.
+        if (this.#modalidadesAceitas.includes(modalidade)) {
+            let competicao;
+            const idCompeticao = id ?? this.#proximoIdCompeticao();
+            // Cada subclasse recebe somente as opções específicas da modalidade escolhida.
+            switch (modalidade) {
+                case "Trail Running":
+                    competicao = new TrailRunning(
+                        nome,
+                        local,
+                        dataHorario,
+                        distanciaKm,
+                        valorInscricao,
+                        limiteVagas,
+                        opcoesModalidade.tipoTerreno,
+                        opcoesModalidade.nivelDificuldade,
+                        opcoesModalidade.quantidadeCheckpoints,
+                        opcoesModalidade.localizacaoCheckpoints,
+                        opcoesModalidade.tipoProva,
+                        idCompeticao,
+                    );
+                    break;
+                case "Urbano":
+                    competicao = new Urbano(
+                        nome,
+                        local,
+                        dataHorario,
+                        distanciaKm,
+                        valorInscricao,
+                        limiteVagas,
+                        opcoesModalidade.altimetria,
+                        opcoesModalidade.percursoUrbano,
+                        opcoesModalidade.descricaoTrajeto,
+                        opcoesModalidade.pontosLargadaChegada,
+                        idCompeticao,
+                    );
+                    break;
+            }
+            this.#competicoes.push(competicao);
+            const ultimoIdSalvo = Number(
+                localStorage.getItem("ultimoIdCompeticao") || 0,
+            );
+            localStorage.setItem(
+                "ultimoIdCompeticao",
+                String(Math.max(ultimoIdSalvo, competicao.id)),
+            );
+            this.#salvarDados();
+            return {
+                tipo: "SUCESSO",
+                codigo: "COMPETICAO_CRIADA"
+            };
+        } else {
+            return {
+                tipo: "ERRO",
+                codigo: "ERRO_COMPETICAO"
+            };
+        }
     }
     // Valida e atualiza o status da competição.
     atualizarStatusCompeticao(competicao, status) {
-        const resultadoBusca = this.buscarCompeticaoPorId(competicao.id);
-        if (resultadoBusca.tipo === "ERRO") {
-            return resultadoBusca;
-        }
-        if (typeof status !== "string" || status.trim() === "") {
+        const idAlvo = typeof competicao === "object" ? competicao?.id : competicao;
+        const instanciaCompeticao = this.#competicoes.find(
+            (item) => item.id == idAlvo,
+        );
+
+        if (!instanciaCompeticao) {
             return {
                 tipo: "ERRO",
-                mensagem: "Informe um status válido para a competição.",
+                codigo: "COMPETICAO_NAO_ENCONTRADA",
             };
         }
 
-        resultadoBusca.competicao.status = status.trim();
+        if (typeof status !== "string" || status.trim() === "") {
+            return {
+                tipo: "ERRO",
+                codigo: "STATUS_INVALIDO",
+            };
+        }
+
+        instanciaCompeticao.status = status.trim();
         this.#salvarDados();
+
         return {
             tipo: "SUCESSO",
-            mensagem: "Status da competição atualizado com sucesso.",
+            codigo: "STATUS_ATUALIZADO",
         };
     }
     // Retorna os dados básicos dos atletas inscritos na competição.
     listarInscricoesCompeticao(idCompeticao) {
-        const resultadoBusca = this.buscarCompeticaoPorId(idCompeticao);
+        const competicao = this.#competicoes.find(
+            (item) => item.id == idCompeticao,
+        );
 
-        if (resultadoBusca.tipo !== "SUCESSO") {
+        if (!competicao) {
             return [];
         }
 
-        return resultadoBusca.competicao.listarAtletasInscritos().map((atleta) => ({
+        return competicao.listarAtletasInscritos().map((atleta) => ({
             nome: atleta.nome,
             cpf: atleta.cpf,
             dtNascimento: atleta.dtNascimento,
@@ -193,34 +273,35 @@ export class CompeticaoController {
         if (resultadoBusca.tipo == "SUCESSO") {
             return {
                 tipo: "SUCESSO",
-                mensagem: "Vagas disponíveis.",
+                codigo: "TEM_VAGAS",
                 vagas: resultadoBusca.competicao.vagasDisponiveis(),
             };
         } else {
             return {
                 tipo: "ERRO",
-                mensagem: "Vagas esgotadas.",
+                codigo: "SEM_VAGAS"
             };
         }
     }
 
     // Localiza uma competição pelo identificador e informa o resultado da busca.
     buscarCompeticaoPorId(idCompeticao) {
-        let competicao = this.#competicoes.find(
-            (competicao) => competicao.id == idCompeticao,
+        const competicao = this.#competicoes.find(
+            (item) => item.id == idCompeticao,
         );
-        if (competicao != undefined) {
-            return {
-                tipo: "SUCESSO",
-                mensagem: "Competição encontrada.",
-                competicao,
-            };
-        } else {
+
+        if (!competicao) {
             return {
                 tipo: "ERRO",
-                mensagem: "Competição não encontrada.",
+                codigo: "COMPETICAO_NAO_ENCONTRADA",
             };
         }
+
+        return {
+            tipo: "SUCESSO",
+            codigo: "COMPETICAO_ENCONTRADA",
+            competicao: this.#toDTO(competicao),
+        };
     }
     // Atualiza os dados gerais e o status de uma competição existente.
     editarCompeticao(
@@ -233,18 +314,24 @@ export class CompeticaoController {
         valorInscricao,
         status,
     ) {
-        const resultadoBusca = this.buscarCompeticaoPorId(idCompeticao);
-        if (resultadoBusca.tipo === "ERRO") {
-            return resultadoBusca;
-        }
-        if (typeof status !== "string" || status.trim() === "") {
+        const competicao = this.#competicoes.find(
+            (item) => item.id == idCompeticao,
+        );
+
+        if (!competicao) {
             return {
                 tipo: "ERRO",
-                mensagem: "Informe um status válido para a competição.",
+                codigo: "COMPETICAO_NAO_ENCONTRADA",
             };
         }
 
-        const competicao = resultadoBusca.competicao;
+        if (typeof status !== "string" || status.trim() === "") {
+            return {
+                tipo: "ERRO",
+                codigo: "STATUS_INVALIDO",
+            };
+        }
+
         competicao.nome = nome;
         competicao.local = local;
         competicao.dataHorario = dataHorario;
@@ -256,8 +343,8 @@ export class CompeticaoController {
 
         return {
             tipo: "SUCESSO",
-            mensagem: "Competição editada com sucesso.",
-            competicao,
+            codigo: "COMPETICAO_EDITADA",
+            competicao: this.#toDTO(competicao),
         };
     }
     // Exclui uma competição pelo identificador e persiste a lista atualizada.
@@ -268,7 +355,7 @@ export class CompeticaoController {
         if (indiceCompeticao === -1) {
             return {
                 tipo: "ERRO",
-                mensagem: "Competição não encontrada.",
+                codigo: "COMPETICAO_NAO_ENCONTRADA",
             };
         }
 
@@ -276,41 +363,18 @@ export class CompeticaoController {
         this.#salvarDados();
         return {
             tipo: "SUCESSO",
-            mensagem: "Competição excluída com sucesso.",
+            codigo: "COMPETICAO_EXCLUIDA",
         };
     }
     // Retorna um resumo das competições para exibição nas telas.
     listarCompeticoes() {
-        return this.#competicoes.map((competicao) => {
-            let comp = {
-                id: competicao.id,
-                nome: competicao.nome,
-                local: competicao.local,
-                dataHorario: competicao.dataHorario,
-                distanciaKm: competicao.distanciaKm,
-                limiteVagas: competicao.limiteVagas,
-                vagasDisponiveis: competicao.vagasDisponiveis(),
-                valorInscricao: competicao.valorInscricao,
-                modalidade: competicao.modalidade,
-                qtdInscritos: competicao.quantidadeAtletasInscritos(),
-                statusProva: competicao.status,
-            };
-            if (competicao.modalidade == "Urbano") {
-                comp.altimetria = competicao.altimetriaAcumulada;
-                comp.percursoUrbano = competicao.percursoUrbano;
-                comp.descricaoTrajeto = competicao.descricaoTrajeto;
-                comp.pontosLargadaChegada = competicao.pontosLargadaChegada;
-            }
-            else {
-                comp.tipoProva = competicao.tipoProva;
-                comp.nivelDificuldade = competicao.nivelDificuldade;
-                comp.quantidadeCheckpoints = competicao.quantidadeCheckpoints;
-                comp.localizacaoCheckpoints = competicao.localizacaoCheckpoints;
-                comp.tipoTerreno = competicao.tipoTerreno;
-            }
-            console.log(comp)
-            return comp;
+        const listaCompeticoes = [];
+        this.#competicoes.forEach((competicao) => {
+            listaCompeticoes.push(
+                this.#toDTO(competicao)
+            )
         });
+        return listaCompeticoes;
     }
 
     // Recupera competições salvas e restaura inscrições.
@@ -355,11 +419,16 @@ export class CompeticaoController {
                     competicao.id,
                 )
             }
-            // Carregamento das inscrições
+            // Restaura as inscrições de atletas, criando-os se necessário.
             const competicaoCarregada = this.#competicoes.find(
                 (comp) => comp.id == competicao.id,
             );
             const inscritosSalvos = Array.isArray(competicao.inscritos) ? competicao.inscritos : [];
+
+            const statusSalvo = competicao.statusProva ?? competicao.status;
+            if (competicaoCarregada && statusSalvo) {
+                competicaoCarregada.status = statusSalvo;
+            }
 
             inscritosSalvos.forEach((inscrito) => {
                 // Verifica se o atleta inscrito em uma competição consta no controller
@@ -382,14 +451,6 @@ export class CompeticaoController {
                     competicaoCarregada.inscreverAtleta(atletaInscrito);
                 }
             });
-
-            // Definindo o status da competição
-            if (
-                competicaoCarregada &&
-                typeof competicao.status === "string"
-            ) {
-                competicaoCarregada.status = competicao.status.trim();
-            }
         });
         this.#salvarDados();
     }
@@ -409,16 +470,76 @@ export class CompeticaoController {
     // Converte as instâncias de competição em dados serializáveis e os persiste.
    // Serializa as competições usando polimorfismo e grava no localStorage.
     #salvarDados() {
-        let strJSONVetCompeticoes = "[]";
-
-        if (this.#competicoes.length > 0) {
-            strJSONVetCompeticoes = "[" + this.#competicoes[0].stringify();
-            for (let i = 1; i < this.#competicoes.length; i++) {
-                strJSONVetCompeticoes += "," + this.#competicoes[i].stringify();
+        let competicoes = [];
+        this.#competicoes.forEach((competicao) => {
+            let objetoCompeticao = {
+                id: competicao.id,
+                nome: competicao.nome,
+                local: competicao.local,
+                dataHorario: competicao.dataHorario,
+                distanciaKm: competicao.distanciaKm,
+                valorInscricao: competicao.valorInscricao,
+                limiteVagas: competicao.limiteVagas,
+                statusProva: competicao.status,
+                inscritos: competicao.listarAtletasInscritos().map((atleta) => ({
+                    nome: atleta.nome,
+                    cpf: atleta.cpf,
+                    dtNascimento: atleta.dtNascimento,
+                    nacionalidade: atleta.nacionalidade,
+                    modalidade: atleta.modalidade,
+                })),
+            };
+            // Mantém no armazenamento as opções próprias de cada tipo de competição.
+            if (competicao instanceof Urbano) {
+                objetoCompeticao.modalidade = "Urbano";
+                objetoCompeticao.altimetria = competicao.altimetriaAcumulada;
+                objetoCompeticao.percursoUrbano = competicao.percursoUrbano;
+                objetoCompeticao.descricaoTrajeto = competicao.descricaoTrajeto;
+                objetoCompeticao.pontosLargadaChegada = competicao.pontosLargadaChegada;
+            } else {
+                objetoCompeticao.modalidade = "Trail Running";
+                objetoCompeticao.tipoTerreno = competicao.tipoTerreno;
+                objetoCompeticao.nivelDificuldade = competicao.nivelDificuldade;
+                objetoCompeticao.quantidadeCheckpoints = competicao.quantidadeCheckpoints;
+                objetoCompeticao.localizacaoCheckpoints =
+                    competicao.localizacaoCheckpoints;
+                objetoCompeticao.tipoProva = competicao.tipoProva;
             }
-            strJSONVetCompeticoes += "\n]";
+            competicoes.push(objetoCompeticao);
+        });
+        localStorage.setItem("competicoes", JSON.stringify(competicoes));
+    }
+
+    #toDTO(competicao) {
+        const dto = {
+            id: competicao.id,
+            nome: competicao.nome,
+            local: competicao.local,
+            dataHorario: competicao.dataHorario,
+            distanciaKm: competicao.distanciaKm,
+            limiteVagas: competicao.limiteVagas,
+            vagasDisponiveis: competicao.vagasDisponiveis(),
+            valorInscricao: competicao.valorInscricao,
+            modalidade: competicao.modalidade,
+            qtdInscritos: competicao.quantidadeAtletasInscritos(),
+            statusProva: competicao.status,
+        };
+
+        if (competicao.modalidade === "Urbano") {
+            dto.altimetria = competicao.altimetriaAcumulada;
+            dto.percursoUrbano = competicao.percursoUrbano;
+            dto.descricaoTrajeto = competicao.descricaoTrajeto;
+            dto.pontosLargadaChegada = competicao.pontosLargadaChegada;
+        } else {
+            dto.tipoProva = competicao.tipoProva;
+            dto.nivelDificuldade = competicao.nivelDificuldade;
+            dto.quantidadeCheckpoints = competicao.quantidadeCheckpoints;
+            dto.localizacaoCheckpoints = competicao.localizacaoCheckpoints;
+            dto.tipoTerreno = competicao.tipoTerreno;
         }
 
-        localStorage.setItem("competicoes", strJSONVetCompeticoes);
+        return dto;
     }
+
 }
+

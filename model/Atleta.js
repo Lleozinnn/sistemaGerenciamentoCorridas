@@ -62,11 +62,6 @@ export class Atleta {
         return idade;
     }
 
-    // Indica se o CPF é válido; a validação real ainda não está implementada.
-    validarCPF() {
-        // TODO: implementar a validação real do CPF.
-        return true;
-    }
 
     // Formata os dados do atleta em texto legível.
     toString() {

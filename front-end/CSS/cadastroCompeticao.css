@@ -362,3 +362,22 @@ main > section article span {
     flex-wrap: wrap;
   }
 }
+
+#feedback-competicao {
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+#feedback-competicao[data-tipo="SUCESSO"] {
+    background-color: #e6f4ea;
+    color: #137333;
+    border: 1px solid #137333;
+}
+
+#feedback-competicao[data-tipo="ERRO"] {
+    background-color: #fce8e6;
+    color: #c5221f;
+    border: 1px solid #c5221f;
+}

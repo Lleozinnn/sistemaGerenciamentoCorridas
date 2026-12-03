@@ -7,6 +7,7 @@ export class AtletaController {
     constructor() {
         this.#atletas = [];
         this.carregarAtletas();
+        this.listarAtletas();
     }
     // Valida e registra um atleta, persistindo a lista após o cadastro.
     cadastrarAtleta(nome, cpf, dataNascimento, nacionalidade, modalidade) {
@@ -42,12 +43,17 @@ export class AtletaController {
     }
     // Retorna os dados básicos de todos os atletas.
     listarAtletas() {
-        return this.#atletas.map((atleta) => ({
-            nome: atleta.nome,
-            id: atleta.id,
-            modalidade: atleta.modalidade,
-            cpf: atleta.cpf,
-        }));
+        let listaAtletas = [];
+        this.#atletas.forEach((atleta) => {
+            listaAtletas.push({
+                nome: atleta.nome,
+                id: atleta.id,
+                modalidade: atleta.modalidade,
+                cpf: atleta.cpf,
+                dtNascimento: atleta.dtNascimento,
+            });
+        });
+        return listaAtletas;
     }
     // Busca um atleta e retorna seus dados cadastrais, incluindo a idade calculada.
     consultarAtleta(cpf) {
