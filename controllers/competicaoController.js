@@ -348,32 +348,9 @@ export class CompeticaoController {
     listarCompeticoes() {
         const listaCompeticoes = [];
         this.#competicoes.forEach((competicao) => {
-            let comp = {
-                id: competicao.id,
-                nome: competicao.nome,
-                local: competicao.local,
-                dataHorario: competicao.dataHorario,
-                distanciaKm: competicao.distanciaKm,
-                limiteVagas: competicao.limiteVagas,
-                vagasDisponiveis: competicao.vagasDisponiveis(),
-                valorInscricao: competicao.valorInscricao,
-                modalidade: competicao.modalidade,
-                qtdInscritos: competicao.quantidadeAtletasInscritos(),
-                statusProva: competicao.status,
-            };
-            if (competicao.modalidade == "Urbano") {
-                comp.altimetria = competicao.altimetriaAcumulada;
-                comp.percursoUrbano = competicao.percursoUrbano;
-                comp.descricaoTrajeto = competicao.descricaoTrajeto;
-                comp.pontosLargadaChegada = competicao.pontosLargadaChegada;
-            } else {
-                comp.tipoProva = competicao.tipoProva;
-                comp.nivelDificuldade = competicao.nivelDificuldade;
-                comp.quantidadeCheckpoints = competicao.quantidadeCheckpoints;
-                comp.localizacaoCheckpoints = competicao.localizacaoCheckpoints;
-                comp.tipoTerreno = competicao.tipoTerreno;
-            }
-            listaCompeticoes.push(comp);
+            listaCompeticoes.push(
+                this.#toDTO(competicao)
+            )
         });
         return listaCompeticoes;
     }
@@ -526,4 +503,37 @@ export class CompeticaoController {
         });
         localStorage.setItem("competicoes", JSON.stringify(competicoes));
     }
+
+    #toDTO(competicao) {
+        const dto = {
+            id: competicao.id,
+            nome: competicao.nome,
+            local: competicao.local,
+            dataHorario: competicao.dataHorario,
+            distanciaKm: competicao.distanciaKm,
+            limiteVagas: competicao.limiteVagas,
+            vagasDisponiveis: competicao.vagasDisponiveis(),
+            valorInscricao: competicao.valorInscricao,
+            modalidade: competicao.modalidade,
+            qtdInscritos: competicao.quantidadeAtletasInscritos(),
+            statusProva: competicao.status,
+        };
+
+        if (competicao.modalidade === "Urbano") {
+            dto.altimetria = competicao.altimetriaAcumulada;
+            dto.percursoUrbano = competicao.percursoUrbano;
+            dto.descricaoTrajeto = competicao.descricaoTrajeto;
+            dto.pontosLargadaChegada = competicao.pontosLargadaChegada;
+        } else {
+            dto.tipoProva = competicao.tipoProva;
+            dto.nivelDificuldade = competicao.nivelDificuldade;
+            dto.quantidadeCheckpoints = competicao.quantidadeCheckpoints;
+            dto.localizacaoCheckpoints = competicao.localizacaoCheckpoints;
+            dto.tipoTerreno = competicao.tipoTerreno;
+        }
+
+        return dto;
+    }
+
 }
+
