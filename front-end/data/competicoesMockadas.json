@@ -8,12 +8,10 @@
     "valorInscricao": 50,
     "limiteVagas": 200,
     "modalidade": "Urbano",
-    "opMod": {
-      "altimetria": 45,
-      "percursoUrbano": "Orla de Vitória",
-      "descricaoTrajeto": "Percurso plano pela orla",
-      "pontosLargadaChegada": "Praça do Papa"
-    },
+    "altimetria": 45,
+    "percursoUrbano": "Orla de Vitória",
+    "descricaoTrajeto": "Percurso plano pela orla",
+    "pontosLargadaChegada": "Praça do Papa",
     "inscritos": [
       {
         "nome": "Ana Ribeiro",
@@ -40,13 +38,11 @@
     "valorInscricao": 85,
     "limiteVagas": 120,
     "modalidade": "Trail Running",
-    "opMod": {
-      "tipoTerreno": "Montanha",
-      "nivelDificuldade": "Intermediário",
-      "quantidadeCheckpoints": 4,
-      "localizacaoCheckpoints": "Km 4, Km 8, Km 13 e chegada",
-      "tipoProva": "Resistência"
-    },
+    "tipoTerreno": "Montanha",
+    "nivelDificuldade": "Intermediário",
+    "quantidadeCheckpoints": 4,
+    "localizacaoCheckpoints": "Km 4, Km 8, Km 13 e chegada",
+    "tipoProva": "Resistência",
     "inscritos": [
       {
         "nome": "Bruno Martins",
@@ -73,12 +69,10 @@
     "valorInscricao": 35,
     "limiteVagas": 150,
     "modalidade": "Urbano",
-    "opMod": {
-      "altimetria": 30,
-      "percursoUrbano": "Parque da Cidade",
-      "descricaoTrajeto": "Circuito em vias urbanas e parque",
-      "pontosLargadaChegada": "Parque da Cidade"
-    },
+    "altimetria": 30,
+    "percursoUrbano": "Parque da Cidade",
+    "descricaoTrajeto": "Circuito em vias urbanas e parque",
+    "pontosLargadaChegada": "Parque da Cidade",
     "inscritos": [
       {
         "nome": "Ana Ribeiro",

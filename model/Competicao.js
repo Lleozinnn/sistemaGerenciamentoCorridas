@@ -1,14 +1,5 @@
 import { Atleta } from "./Atleta.js";
 
-export class ErroValidacaoInscricao extends Error {
-    // Cria um erro de inscrição associado à etapa em que ocorreu.
-    constructor(mensagem, etapa) {
-        super(mensagem);
-        this.name = "ErroValidacaoInscricao";
-        this.etapa = etapa;
-    }
-}
-
 export class Competicao {
     static #quantidadeCompeticoes = 0;
     #id;
