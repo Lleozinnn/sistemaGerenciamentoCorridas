@@ -54,20 +54,25 @@ export class TrailRunning extends Competicao {
     get tipoProva() {
         return this.#tipoProva;
     }
-    // Identifica a modalidade desta competição.
+
+    // Sobrescreve a identificação da modalidade na superclasse.
+    get modalidade() {
+        return "Urbano";
+    }
+
+    // Sobrescreve a identificação da modalidade na superclasse.
     get modalidade() {
         return "Trail Running";
     }
-    // Retorna as opções específicas da modalidade em formato serializável.
-    get opMod() {
-        // Mantém o formato de opções consumido pelo controller e pelo armazenamento.
-        return {
-            tipoTerreno: this.#tipoTerreno,
-            nivel: this.#nivelDificuldade,
-            quantidadeCheckpoints: this.#quantidadeCheckpoints,
-            localizacaoCheckpoints: this.#localizacaoCheckpoints,
-            tipoProva: this.#tipoProva,
-        };
-}
-    
+
+    // Sobrescreve a serialização das opções específicas da modalidade Trail Running.
+    stringifyOpcoes() {
+        return `\n\t{` +
+            `\n\t\t"tipoTerreno": "${this.#tipoTerreno}",` +
+            `\n\t\t"nivelDificuldade": "${this.#nivelDificuldade}",` +
+            `\n\t\t"quantidadeCheckpoints": ${this.#quantidadeCheckpoints},` +
+            `\n\t\t"localizacaoCheckpoints": "${this.#localizacaoCheckpoints}",` +
+            `\n\t\t"tipoProva": "${this.#tipoProva}"` +
+            `\n\t}`;
+    }
 }

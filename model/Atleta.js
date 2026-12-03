@@ -78,12 +78,15 @@ export class Atleta {
          Modalidade: ${this.#modalidade}`;
     }
     // Serializa os dados do atleta em texto separado por ponto e vírgula.
-    serializarTexto() {
-        return `${this.#id};
-        ${this.#nome};
-        ${this.#cpf};
-        ${this.#dataNascimento};
-        ${this.#nacionalidade};
-        ${this.#modalidade}`;
+    // Serializa os dados do atleta em formato JSON.
+    stringify() {
+        return `\n{` +
+            `\n\t"id": ${this.#id},` +
+            `\n\t"nome": "${this.#nome}",` +
+            `\n\t"cpf": "${this.#cpf}",` +
+            `\n\t"dtNascimento": "${this.#dataNascimento}",` +
+            `\n\t"nacionalidade": "${this.#nacionalidade}",` +
+            `\n\t"modalidade": "${this.#modalidade}"` +
+            `\n}`;
     }
 }

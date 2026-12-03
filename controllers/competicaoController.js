@@ -1,8 +1,8 @@
 import { Atleta } from "../model/Atleta.js";
 import { AtletaController } from "./atletaController.js";
-import { ErroValidacaoInscricao } from "../model/Competicao.js";
 import { TrailRunning } from "../model/TrailRunning.js";
 import { Urbano } from "../model/Urbano.js";
+
 export class CompeticaoController {
     #competicoes = [];
     #modalidadesAceitas = ["Urbano", "Trail Running"];
@@ -15,41 +15,49 @@ export class CompeticaoController {
 
     // Inscreve um atleta se ambos existirem e a competição ainda aceitar inscrições.
     inscreverAtleta(idCompeticao, cpfAtleta) {
-        const atleta = this.#atletaController.buscarCpf(cpfAtleta);
-        console.log(atleta)
-        const competicao = this.#competicoes.find(
+        let atleta = this.#atletaController.buscarCpf(cpfAtleta);
+        if (atleta == undefined) {
+            return {
+                tipo: "ERRO",
+                mensagem: "O atleta não possui cadastro no sistema.",
+            };
+        }
+
+        let competicao = this.#competicoes.find(
             (competicao) => competicao.id == idCompeticao,
         );
-        if (atleta !== undefined && competicao !== undefined) {
-            if (String(competicao.status).trim().toLowerCase() !== "aberta") {
-                return {
-                    tipo: "ERRO",
-                    mensagem: "As inscrições desta competição estão encerradas.",
-                };
-            }
-            if (competicao.vagasDisponiveis() == 0) {
-                return {
-                    tipo: "ERRO",
-                    mensagem: "Essa competição não tem mais vagas",
-                };
-            }
-            else if (competicao.inscreverAtleta(atleta)) {
-                this.#salvarDados();
-                return {
-                    tipo: "SUCESSO",
-                    mensagem: "Inscrição realizada com sucesso.",
-                };
-            }
-            else {
-                return {
-                    tipo: "ERRO",
-                    mensagem: "Houve erro ao realizar a inscrição",
-                };
-            }
+        if (competicao == undefined) {
+            return {
+                tipo: "ERRO",
+                mensagem: "A competição selecionada não foi encontrada.",
+            };
         }
+
+        if (String(competicao.status).trim().toLowerCase() != "aberta") {
+            return {
+                tipo: "ERRO",
+                mensagem: "As inscrições desta competição estão encerradas.",
+            };
+        }
+
+        if (competicao.vagasDisponiveis() == 0) {
+            return {
+                tipo: "ERRO",
+                mensagem: "Essa competição não tem mais vagas.",
+            };
+        }
+
+        if (competicao.inscreverAtleta(atleta)) {
+            this.#salvarDados();
+            return {
+                tipo: "SUCESSO",
+                mensagem: "Inscrição realizada com sucesso.",
+            };
+        }
+
         return {
             tipo: "ERRO",
-            mensagem: "Competição ou atleta não encontrado",
+            mensagem: "Houve erro ao realizar a inscrição.",
         };
     }
     // Cria uma competição da modalidade escolhida e salva seus dados.
@@ -348,71 +356,19 @@ export class CompeticaoController {
         return Math.max(ultimoIdSalvo, maiorIdEmMemoria) + 1;
     }
 
-    // Localiza o atleta e lança erro de validação se ele não estiver cadastrado.
-    #validarCadastroAtleta(cpfAtleta) {
-        const atleta = this.#atletaController.buscarCpf(cpfAtleta);
-        if (atleta === undefined) {
-            throw new ErroValidacaoInscricao(
-                "O atleta não possui cadastro no sistema.",
-                "cadastro",
-            );
-        }
-        return atleta;
-    }
-
-    // Localiza a competição e lança erro de validação se ela não existir.
-    #buscarCompeticaoParaInscricao(idCompeticao) {
-        const competicao = this.#competicoes.find(
-            (competicao) => competicao.id == idCompeticao,
-        );
-        if (competicao === undefined) {
-            throw new ErroValidacaoInscricao(
-                "A competição selecionada não foi encontrada.",
-                "competicao",
-            );
-        }
-        return competicao;
-    }
-
     // Converte as instâncias de competição em dados serializáveis e os persiste.
+   // Serializa as competições usando polimorfismo e grava no localStorage.
     #salvarDados() {
-        let competicoes = this.#competicoes.map((competicao) => {
-            let objetoCompeticao = {
-                id: competicao.id,
-                nome: competicao.nome,
-                local: competicao.local,
-                dataHorario: competicao.dataHorario,
-                distanciaKm: competicao.distanciaKm,
-                valorInscricao: competicao.valorInscricao,
-                limiteVagas: competicao.limiteVagas,
-                status: competicao.status,
-                inscritos: competicao.listarAtletasInscritos().map((atleta) => ({
-                    nome: atleta.nome,
-                    cpf: atleta.cpf,
-                    dtNascimento: atleta.dtNascimento,
-                    nacionalidade: atleta.nacionalidade,
-                    modalidade: atleta.modalidade,
-                })),
-            };
-            objetoCompeticao.opMod = {};
-            // Mantém no armazenamento as opções próprias de cada tipo de competição.
-            if (competicao instanceof Urbano) {
-                objetoCompeticao.modalidade = "Urbano";
-                objetoCompeticao.opMod.altimetria = competicao.altimetriaAcumulada;
-                objetoCompeticao.opMod.percursoUrbano = competicao.percursoUrbano;
-                objetoCompeticao.opMod.descricaoTrajeto = competicao.descricaoTrajeto;
-                objetoCompeticao.opMod.pontosLargadaChegada = competicao.pontosLargadaChegada;
-            } else {
-                objetoCompeticao.modalidade = "Trail Running";
-                objetoCompeticao.opMod.tipoTerreno = competicao.tipoTerreno;
-                objetoCompeticao.opMod.nivelDificuldade = competicao.nivelDificuldade;
-                objetoCompeticao.opMod.quantidadeCheckpoints = competicao.quantidadeCheckpoints;
-                objetoCompeticao.opMod.localizacaoCheckpoints =
-                    competicao.localizacaoCheckpoints;
-                objetoCompeticao.opMod.tipoProva = competicao.tipoProva;
+        let strJSONVetCompeticoes = "[]";
+
+        if (this.#competicoes.length > 0) {
+            strJSONVetCompeticoes = "[" + this.#competicoes[0].stringify();
+            for (let i = 1; i < this.#competicoes.length; i++) {
+                strJSONVetCompeticoes += "," + this.#competicoes[i].stringify();
             }
-            return objetoCompeticao;
-        });
-        localStorage.setItem("competicoes", JSON.stringify(competicoes));
+            strJSONVetCompeticoes += "\n]";
+        }
+
+        localStorage.setItem("competicoes", strJSONVetCompeticoes);
     }
 }
