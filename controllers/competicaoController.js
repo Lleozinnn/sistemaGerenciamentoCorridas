@@ -13,6 +13,7 @@ export class CompeticaoController {
     // Inicializa as competições a partir dos dados persistidos.
     constructor() {
         this.#carregarDados();
+        this.listarCompeticoes();
     }
 
     // Inscreve um atleta se ambos existirem e a competição ainda aceitar inscrições.
@@ -345,7 +346,8 @@ export class CompeticaoController {
     }
     // Retorna um resumo das competições para exibição nas telas.
     listarCompeticoes() {
-        return this.#competicoes.map((competicao) => {
+        const listaCompeticoes = [];
+        this.#competicoes.forEach((competicao) => {
             let comp = {
                 id: competicao.id,
                 nome: competicao.nome,
@@ -364,17 +366,16 @@ export class CompeticaoController {
                 comp.percursoUrbano = competicao.percursoUrbano;
                 comp.descricaoTrajeto = competicao.descricaoTrajeto;
                 comp.pontosLargadaChegada = competicao.pontosLargadaChegada;
-            }
-            else {
+            } else {
                 comp.tipoProva = competicao.tipoProva;
                 comp.nivelDificuldade = competicao.nivelDificuldade;
                 comp.quantidadeCheckpoints = competicao.quantidadeCheckpoints;
                 comp.localizacaoCheckpoints = competicao.localizacaoCheckpoints;
                 comp.tipoTerreno = competicao.tipoTerreno;
             }
-            console.log(comp)
-            return comp;
+            listaCompeticoes.push(comp);
         });
+        return listaCompeticoes;
     }
 
     // Recupera competições salvas, restaura inscrições e converte dados antigos.
@@ -417,8 +418,8 @@ export class CompeticaoController {
                     competicao.id,
                 )
             }
-            // Carregamento das inscrições
-            const competicaoCarregada = this.#competicoes.find(
+            // Restaura as inscrições de atletas, criando-os se necessário.
+              const competicaoCarregada = this.#competicoes.find(
                 (comp) => comp.id == competicao.id,
             );
             const inscritosSalvos = Array.isArray(competicao.inscritos)
@@ -442,14 +443,6 @@ export class CompeticaoController {
                     competicaoCarregada.inscreverAtleta(atletaInscrito);
                 }
             });
-
-            // Definindo o status da competição
-            if (
-                competicaoCarregada &&
-                typeof competicao.status === "string"
-            ) {
-                competicaoCarregada.status = competicao.status.trim();
-            }
         });
         this.#salvarDados();
     }
@@ -494,7 +487,8 @@ export class CompeticaoController {
 
     // Converte as instâncias de competição em dados serializáveis e os persiste.
     #salvarDados() {
-        let competicoes = this.#competicoes.map((competicao) => {
+      let competicoes = []; 
+      this.#competicoes.forEach((competicao) => {
             let objetoCompeticao = {
                 id: competicao.id,
                 nome: competicao.nome,
@@ -528,7 +522,7 @@ export class CompeticaoController {
                     competicao.localizacaoCheckpoints;
                 objetoCompeticao.tipoProva = competicao.tipoProva;
             }
-            return objetoCompeticao;
+            competicoes.push(objetoCompeticao);
         });
         localStorage.setItem("competicoes", JSON.stringify(competicoes));
     }
