@@ -330,7 +330,9 @@ class VisualizacaoRelatorios {
             return '<p>Nenhuma competição cadastrada até o momento.</p>';
         }
 
-        const linhasTabela = competicoes.map((competicao) => {
+        let linhasTabela = '';
+
+        competicoes.forEach((competicao) => {
             const nome = this.#escaparHtml(competicao.nome || 'Sem nome');
             const modalidade = this.#escaparHtml(competicao.modalidade || '-');
             const dataHorario = this.#escaparHtml(this.#formatarDataHorario(competicao));
@@ -341,7 +343,7 @@ class VisualizacaoRelatorios {
             const vagasDisponiveis = Math.max(0, limiteVagas - quantidadeInscritos);
             const status = this.#escaparHtml(competicao.statusProva || '-');
 
-            return `
+            linhasTabela += `
                 <tr>
                     <td>${nome}</td>
                     <td>${modalidade}</td>
@@ -354,7 +356,7 @@ class VisualizacaoRelatorios {
                     <td>${status}</td>
                 </tr>
             `;
-        }).join('');
+        });
 
         return `
             <table class="tabelaRelatorio">
