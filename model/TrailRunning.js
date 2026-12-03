@@ -58,16 +58,4 @@ export class TrailRunning extends Competicao {
     get modalidade() {
         return "Trail Running";
     }
-    // Retorna as opções específicas da modalidade em formato serializável.
-    get opMod() {
-        // Mantém o formato de opções consumido pelo controller e pelo armazenamento.
-        return {
-            tipoTerreno: this.#tipoTerreno,
-            nivel: this.#nivelDificuldade,
-            quantidadeCheckpoints: this.#quantidadeCheckpoints,
-            localizacaoCheckpoints: this.#localizacaoCheckpoints,
-            tipoProva: this.#tipoProva,
-        };
-}
-    
 }

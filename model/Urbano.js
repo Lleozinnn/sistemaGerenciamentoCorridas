@@ -45,14 +45,4 @@ export class Urbano extends Competicao {
     get modalidade() {
     return "Urbano";
     }
-    // Retorna as opções específicas da modalidade em formato serializável.
-    get opMod() {
-        // Mantém o formato de opções consumido pelo controller e pelo armazenamento.
-        return {
-            altimetria: this.#altimetriaAcumulada,
-            percursoUrbano: this.#percursoUrbano,
-            descricaoTrajeto: this.#descricaoTrajeto,
-            pontosLargadaChegada: this.#pontosLargadaChegada,
-        };
-    }
 }

@@ -171,7 +171,6 @@ classDiagram
         -string descricaoTrajeto
         -string pontosLargadaChegada
         +modalidade string
-        +opMod object
     }
 
     class TrailRunning {
@@ -181,7 +180,6 @@ classDiagram
         -string localizacaoCheckpoints
         -string tipoProva
         +modalidade string
-        +opMod object
     }
 
     class ErroValidacaoInscricao {
@@ -245,7 +243,7 @@ sequenceDiagram
 |---|---|
 | **Encapsulamento** | Atributos privados com `#` e acesso por *getters/setters* em todas as classes de modelo |
 | **Herança** | `Urbano` e `TrailRunning` estendem `Competicao` e usam `super(...)` |
-| **Polimorfismo** | `modalidade` e `opMod` existem nas duas subclasses, cada uma com seu conteúdo |
+| **Polimorfismo** | `modalidade` identifica cada tipo de competição nas subclasses |
 | **Atributos estáticos** | Contadores de ID em `Atleta` e `Competicao` |
 | **Exceções personalizadas** | `ErroValidacaoInscricao` carrega a mensagem e a **etapa** do erro |
 | **Agregação** | `Competicao` mantém a lista de `Atleta` inscritos |
