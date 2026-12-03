@@ -1,7 +1,5 @@
 import { Atleta } from "../model/Atleta.js";
-import { carregarDadosMockados } from "./carregarDadosMockados.js";
-
-carregarDadosMockados();
+import atletasMockadosJSON from "../front-end/data/atletasMockados.json" with { type: "json" };
 
 export class AtletaController {
     #atletas;
@@ -189,10 +187,16 @@ export class AtletaController {
     }
     // Lê os atletas salvos e recria suas instâncias de modelo.
     carregarAtletas() {
-        const atletas = JSON.parse(localStorage.getItem("atletas")) || [];
+        const atletasSalvos = localStorage.getItem("atletas");
+        const atletas = atletasSalvos
+            ? JSON.parse(atletasSalvos)
+            : atletasMockadosJSON;
         // O JSON guarda apenas dados; recriar as instâncias restaura os métodos do modelo.
         this.#atletas = atletas.map((atleta) =>
             new Atleta( atleta.nome, atleta.cpf, atleta.dtNascimento, atleta.nacionalidade, atleta.modalidade, atleta.id)
         );
+        if (!atletasSalvos) {
+            this.salvarAtletas();
+        }
     }
 }

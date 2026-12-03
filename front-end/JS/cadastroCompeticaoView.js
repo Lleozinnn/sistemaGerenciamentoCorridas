@@ -208,16 +208,37 @@ function cadastrar() {
     const dadosCompeticao = validarCadastro();
 
     if (dadosCompeticao) {
-        const resultado = competicaoController.cadastrarCompeticao(
-            dadosCompeticao.nomeCompeticao,
-            dadosCompeticao.localCompeticao,
-            dadosCompeticao.dataHorario,
-            dadosCompeticao.distancia,
-            dadosCompeticao.numeroMaximoVagas,
-            dadosCompeticao.valorInscricao,
-            dadosCompeticao.modalidade,
-            dadosCompeticao.opcoesModalidade,
-        );
+        let resultado, opcoesModalidade;
+        opcoesModalidade = dadosCompeticao.opcoesModalidade;
+        if (dadosCompeticao.modalidade == "Trail Running") {
+            resultado = competicaoController.cadastrarTrailRunning(
+                dadosCompeticao.nomeCompeticao,
+                dadosCompeticao.localCompeticao,
+                dadosCompeticao.dataHorario,
+                dadosCompeticao.distancia,
+                dadosCompeticao.numeroMaximoVagas,
+                dadosCompeticao.valorInscricao,
+                opcoesModalidade.tipoTerreno,
+                opcoesModalidade.nivelDificuldade,
+                opcoesModalidade.quantidadeCheckpoints,
+                opcoesModalidade.localizacaoCheckpoints,
+                opcoesModalidade.tipoProva
+            );
+        }
+        else {
+            resultado = competicaoController.cadastrarUrbana(
+                dadosCompeticao.nomeCompeticao,
+                dadosCompeticao.localCompeticao,
+                dadosCompeticao.dataHorario,
+                dadosCompeticao.distancia,
+                dadosCompeticao.numeroMaximoVagas,
+                dadosCompeticao.valorInscricao,
+                opcoesModalidade.altimetria,
+                opcoesModalidade.percursoUrbano,
+                opcoesModalidade.descricaoTrajeto,
+                opcoesModalidade.pontosLargadaChegada
+            );
+        }
 
         mensagemFormulario.textContent = resultado.mensagem;
         mensagemFormulario.className =
