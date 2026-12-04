@@ -177,7 +177,17 @@ if (formularioFiltroAtletas) {
                            href="inscricoesAtivas.html?cpf=${encodeURIComponent(atleta.cpf)}">Ver inscrições</a>
                     </td>
                 `;
-                linha.querySelector("[data-excluir-atleta]").dataset.cpf = atleta.cpf;
+                const botaoExcluir = linha.querySelector("[data-excluir-atleta]");
+                botaoExcluir.addEventListener("click", () => {
+                    if (window.confirm("Tem certeza de que deseja excluir este atleta?")) {
+                        const resultado = atletaController.excluirAtleta(atleta.cpf);
+                        window.alert(resultado.mensagem);
+
+                        if (resultado.tipo === "SUCESSO") {
+                            formularioFiltroAtletas.dispatchEvent(new Event("submit", { cancelable: true }));
+                        }
+                    }
+                });
                 corpoTabelaAtletas.appendChild(linha);
             });
         }
@@ -187,23 +197,6 @@ if (formularioFiltroAtletas) {
         resumoTabelaAtletas.textContent =
             `${atletas.length} ${atletas.length === 1 ? "atleta listado" : "atletas listados"}`;
     };
-
-    // O listener no tbody também atende aos botões criados novamente ao renderizar a tabela.
-    corpoTabelaAtletas.addEventListener("click", (evento) => {
-        const botao = evento.target.closest("[data-excluir-atleta]");
-
-        if (botao && window.confirm("Tem certeza de que deseja excluir este atleta?")) {
-            const cpf = botao.dataset.cpf;
-            const resultado = atletaController.excluirAtleta(cpf);
-
-            if (resultado.tipo === "SUCESSO") {
-                window.alert(resultado.mensagem);
-                formularioFiltroAtletas.dispatchEvent(new Event("submit", { cancelable: true }));
-            } else {
-                window.alert(resultado.mensagem);
-            }
-        }
-    });
 
     // Aplica o filtro por CPF ou modalidade e atualiza os detalhes exibidos.
     formularioFiltroAtletas.addEventListener("submit", (evento) => {
@@ -250,5 +243,3 @@ if (formularioFiltroAtletas) {
 
     renderizarAtletas(atletaController.listarAtletas());
 }
-
-

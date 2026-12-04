@@ -28,6 +28,12 @@ export class CompeticaoController {
             (competicao) => competicao.id == idCompeticao,
         );
         if (atleta !== undefined && competicao !== undefined) {
+            if (atleta.modalidade !== competicao.modalidade) {
+                return {
+                    tipo: "ERRO",
+                    mensagem: "O atleta não treina a modalidade desta competição.",
+                };
+            }
             if (String(competicao.status).trim().toLowerCase() !== "aberta") {
                 return {
                     tipo: "ERRO",
