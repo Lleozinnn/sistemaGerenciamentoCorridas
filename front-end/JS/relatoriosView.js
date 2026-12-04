@@ -51,76 +51,34 @@ class VisualizacaoRelatorios {
         });
     }
 
-    // Lê uma lista do armazenamento local, registrando erros de JSON inválido.
-    #lerListaLocalStorage(chave) {
-        try {
-            const dados = JSON.parse(localStorage.getItem(chave) || '[]');
-            return Array.isArray(dados) ? dados : [];
-        } catch (erro) {
-            // Um armazenamento inválido é registrado e tratado como lista vazia para esta leitura.
-            console.error(`Não foi possível ler a chave "${chave}" do localStorage.`, erro);
-            return [];
-        }
-    }
-
     // Combina dados persistidos e dados dos controllers para uso nos relatórios.
     #obterDados() {
-        // Combina os registros detalhados do armazenamento com os resumos calculados pelos controllers.
-        const competicoesSalvas = this.#lerListaLocalStorage('competicoes');
-        const atletasSalvos = this.#lerListaLocalStorage('atletas');
+        const competicoesBase = this.#competicaoController.listarCompeticoes() || [];
+        const atletas = this.#atletaController.listarAtletas() || [];
+        let competicoes = [];
 
-        const competicoesResumo = typeof this.#competicaoController.listarCompeticoes === 'function'
-            ? this.#competicaoController.listarCompeticoes()
-            : [];
-
-        const atletasDoController = typeof this.#atletaController.listarAtletas === 'function'
-            ? this.#atletaController.listarAtletas()
-            : [];
-
-        const fonteCompeticoes = competicoesSalvas.length > 0
-            ? competicoesSalvas
-            : (Array.isArray(competicoesResumo) ? competicoesResumo : []);
-
-        const atletas = atletasSalvos.length > 0
-            ? atletasSalvos
-            : (Array.isArray(atletasDoController) ? atletasDoController : []);
-
-        const competicoes = fonteCompeticoes.map((competicao) => {
-            const competicaoResumo = Array.isArray(competicoesResumo)
-                ? competicoesResumo.find(
-                    (item) => String(item.id) === String(competicao.id)
-                )
-                : undefined;
-
-            let inscritos = Array.isArray(competicao.inscritos)
-                ? competicao.inscritos
-                : null;
-
-            if (inscritos === null && typeof this.#competicaoController.listarInscricoesCompeticao === 'function') {
-                try {
-                    const inscricoesController = this.#competicaoController.listarInscricoesCompeticao(competicao.id);
-                    inscritos = Array.isArray(inscricoesController) ? inscricoesController : [];
-                } catch (erro) {
-                    console.error('Não foi possível carregar as inscrições da competição.', erro);
-                    inscritos = [];
-                }
-            }
-
-            inscritos = inscritos || [];
-
-            return {
-                ...(competicaoResumo || {}),
-                ...competicao,
-                inscritos,
-                qtdInscritos: inscritos.length > 0
-                    ? inscritos.length
-                    : Number(competicaoResumo?.qtdInscritos ?? 0)
-            };
+        competicoesBase.forEach((competicao) => {
+            const inscricoes = this.#competicaoController.listarInscricoesCompeticao(competicao.id) || [];
+            competicoes.push({
+                id: competicao.id,
+                nome: competicao.nome,
+                modalidade: competicao.modalidade,
+                dataHorario: competicao.dataHorario,
+                local: competicao.local,
+                distanciaKm: competicao.distanciaKm,
+                valorInscricao: competicao.valorInscricao,
+                limiteVagas: competicao.limiteVagas,
+                statusProva: competicao.statusProva,
+                inscritos: inscricoes,
+                qtdInscritos: inscricoes.length > 0
+                    ? inscricoes.length
+                    : Number(competicao.qtdInscritos ?? 0),
+                localizacaoCheckpoints: competicao.localizacaoCheckpoints
+            })
         });
-
+        
         return { competicoes, atletas };
     }
-
     // Escapa caracteres especiais para inserir valores com segurança em HTML.
     #escaparHtml(valor) {
         // Os relatórios usam templates em innerHTML; os dados precisam ser escapados antes da interpolação.
@@ -372,7 +330,9 @@ class VisualizacaoRelatorios {
             return '<p>Nenhuma competição cadastrada até o momento.</p>';
         }
 
-        const linhasTabela = competicoes.map((competicao) => {
+        let linhasTabela = '';
+
+        competicoes.forEach((competicao) => {
             const nome = this.#escaparHtml(competicao.nome || 'Sem nome');
             const modalidade = this.#escaparHtml(competicao.modalidade || '-');
             const dataHorario = this.#escaparHtml(this.#formatarDataHorario(competicao));
@@ -381,8 +341,9 @@ class VisualizacaoRelatorios {
             const quantidadeInscritos = this.#calcularInscritos(competicao);
             const limiteVagas = this.#obterLimiteVagas(competicao);
             const vagasDisponiveis = Math.max(0, limiteVagas - quantidadeInscritos);
+            const status = this.#escaparHtml(competicao.statusProva || '-');
 
-            return `
+            linhasTabela += `
                 <tr>
                     <td>${nome}</td>
                     <td>${modalidade}</td>
@@ -392,9 +353,10 @@ class VisualizacaoRelatorios {
                     <td>${quantidadeInscritos}</td>
                     <td>${limiteVagas}</td>
                     <td>${vagasDisponiveis}</td>
+                    <td>${status}</td>
                 </tr>
             `;
-        }).join('');
+        });
 
         return `
             <table class="tabelaRelatorio">
@@ -408,6 +370,7 @@ class VisualizacaoRelatorios {
                         <th>Inscritos</th>
                         <th>Limite de Vagas</th>
                         <th>Vagas Restantes</th>
+                        <th>Status</th>
                     </tr>
                 </thead>
                 <tbody>${linhasTabela}</tbody>
@@ -443,6 +406,7 @@ class VisualizacaoRelatorios {
             : this.#calcularInscritos(competicaoEncontrada);
         const limiteVagas = this.#obterLimiteVagas(competicaoEncontrada);
         const vagasDisponiveis = Math.max(0, limiteVagas - quantidadeInscritosAtual);
+        const status = this.#escaparHtml(competicaoEncontrada.statusProva || '-');
         const percentualOcupacao = limiteVagas > 0
             ? ((quantidadeInscritosAtual / limiteVagas) * 100).toFixed(1)
             : '0.0';
@@ -470,6 +434,7 @@ class VisualizacaoRelatorios {
                     <li><strong>Número atual de inscritos:</strong> ${quantidadeInscritosAtual}</li>
                     <li><strong>Limite de vagas:</strong> ${limiteVagas}</li>
                     <li><strong>Vagas disponíveis:</strong> ${vagasDisponiveis} (${percentualOcupacao}% de ocupação)</li>
+                    <li><strong>Status:</strong> ${status}</li>
                 </ul>
 
                 <h3>Atletas Inscritos</h3>
