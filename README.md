@@ -171,7 +171,6 @@ classDiagram
         -string descricaoTrajeto
         -string pontosLargadaChegada
         +modalidade string
-        +opMod object
     }
 
     class TrailRunning {
@@ -181,11 +180,6 @@ classDiagram
         -string localizacaoCheckpoints
         -string tipoProva
         +modalidade string
-        +opMod object
-    }
-
-    class ErroValidacaoInscricao {
-        +string etapa
     }
 
     class AtletaController {
@@ -210,11 +204,9 @@ classDiagram
     Competicao <|-- Urbano
     Competicao <|-- TrailRunning
     Competicao "1" o-- "0..*" Atleta : inscritos
-    Error <|-- ErroValidacaoInscricao
     AtletaController ..> Atleta : gerencia
     CompeticaoController ..> Competicao : gerencia
     CompeticaoController ..> AtletaController : consulta
-    CompeticaoController ..> ErroValidacaoInscricao : lança
 ```
 
 ### Fluxo de inscrição
@@ -245,9 +237,9 @@ sequenceDiagram
 |---|---|
 | **Encapsulamento** | Atributos privados com `#` e acesso por *getters/setters* em todas as classes de modelo |
 | **Herança** | `Urbano` e `TrailRunning` estendem `Competicao` e usam `super(...)` |
-| **Polimorfismo** | `modalidade` e `opMod` existem nas duas subclasses, cada uma com seu conteúdo |
+| **Polimorfismo** | `modalidade` identifica cada tipo de competição nas subclasses |
 | **Atributos estáticos** | Contadores de ID em `Atleta` e `Competicao` |
-| **Exceções personalizadas** | `ErroValidacaoInscricao` carrega a mensagem e a **etapa** do erro |
+| **Retorno de erros** | Os controllers retornam objetos literais com `tipo` e `mensagem` |
 | **Agregação** | `Competicao` mantém a lista de `Atleta` inscritos |
 
 ---
@@ -288,7 +280,7 @@ sistemaGerenciamentoCorridas/
 │   └── carregarDadosMockados.js     # Carga inicial dos dados de exemplo
 ├── model/
 │   ├── Atleta.js
-│   ├── Competicao.js                # Superclasse + ErroValidacaoInscricao
+│   ├── Competicao.js                # Superclasse das competições
 │   ├── Urbano.js
 │   └── TrailRunning.js
 ├── front-end/

@@ -1,14 +1,5 @@
 import { Atleta } from "./Atleta.js";
 
-export class ErroValidacaoInscricao extends Error {
-    // Cria um erro de inscrição associado à etapa em que ocorreu.
-    constructor(mensagem, etapa) {
-        super(mensagem);
-        this.name = "ErroValidacaoInscricao";
-        this.etapa = etapa;
-    }
-}
-
 export class Competicao {
     static #quantidadeCompeticoes = 0;
     #id;
@@ -31,11 +22,17 @@ export class Competicao {
         this.#limiteVagas = limiteVagas;
         this.#status = "Aberta";
         this.#atletasInscritos = [];
-        // Reutiliza o ID persistido ou avança o contador para uma competição nova.
-        this.#id = Number.isSafeInteger(Number(id)) && Number(id) > 0
-            ? Number(id)
-            : ++Competicao.#quantidadeCompeticoes;
-        Competicao.#quantidadeCompeticoes = Math.max(Competicao.#quantidadeCompeticoes, this.#id);
+
+        if (id != undefined && id > 0) {
+            this.#id = Number(id);
+            if (this.#id > Competicao.#quantidadeCompeticoes) {
+                Competicao.#quantidadeCompeticoes = this.#id;
+            }
+        } else {
+            Competicao.#quantidadeCompeticoes++;
+            this.#id = Competicao.#quantidadeCompeticoes;
+        }
+
         this.atualizarStatusCompeticao();
     }
     // Retorna o identificador da competição.
@@ -74,6 +71,43 @@ export class Competicao {
     get atletasInscritos() {
         return this.#atletasInscritos.slice();
     }
+
+    // Identifica a modalidade da competição (sobrescrito nas subclasses).
+    get modalidade() {
+        return "";
+    }
+
+    // Serializa as opções específicas da modalidade (sobrescrito nas subclasses).
+    stringifyOpcoes() {
+        return "{}";
+    }
+
+    // Serializa a competição em formato JSON usando polimorfismo.
+    stringify() {
+        let strCompeticao = `\n{` +
+            `\n\t"id": ${this.#id},` +
+            `\n\t"nome": "${this.#nome}",` +
+            `\n\t"local": "${this.#local}",` +
+            `\n\t"dataHorario": "${this.#dataHorario}",` +
+            `\n\t"distanciaKm": ${this.#distanciaKm},` +
+            `\n\t"valorInscricao": ${this.#valorInscricao},` +
+            `\n\t"limiteVagas": ${this.#limiteVagas},` +
+            `\n\t"status": "${this.#status}",` +
+            `\n\t"modalidade": "${this.modalidade}",` +
+            `\n\t"opMod": ${this.stringifyOpcoes()},` +
+            `\n\t"inscritos": [`;
+
+        if (this.#atletasInscritos.length > 0) {
+            this.#atletasInscritos.forEach((atleta) => {
+                strCompeticao += atleta.stringify() + ",";
+            });
+            strCompeticao = strCompeticao.slice(0, -1); // remove a última vírgula
+        }
+
+        strCompeticao += `]\n}`;
+        return strCompeticao;
+    }
+
     // Atualiza o nome da competição.
     set nome(nome) {
         this.#nome = nome;
@@ -145,7 +179,7 @@ export class Competicao {
         return relatorio;
     }
     // Inscreve o atleta se for uma instância válida e ainda não estiver cadastrado.
-    inscreverAtleta (atleta) {
+    inscreverAtleta(atleta) {
         if (atleta instanceof Atleta) {
             // A inscrição é única por CPF; true indica que o atleta foi incluído.
             const jaInscrito = this.#atletasInscritos.find(atletaInscrito => atletaInscrito.cpf == atleta.cpf);
